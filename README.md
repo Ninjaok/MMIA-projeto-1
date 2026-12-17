@@ -1,34 +1,50 @@
-# MMIA-projeto-1
+# MMIA - Métodos Matemáticos em Inteligência Artificial
 
-Repositório do Projeto 1 da disciplina MMIA.
+<p align="center">
+  <img src="documents/logo/ISEL.png" alt="Logótipo do ISEL" width="420">
+</p>
+
+---
+
+**Instituição:** [Instituto Politécnico de Lisboa](https://www.ipl.pt/)  
+**Escola:** [ISEL - Instituto Superior de Engenharia de Lisboa](https://www.isel.pt/)  
+**Repositório:** [MMIA-projeto-1](https://github.com/Ninjaok/MMIA-projeto-1)  
+**Curso:** [Mestrado em Matemática Aplicada para a Indústria](https://www.isel.pt/curso/mestrado/mestrado-em-matematica-aplicada-para-industria)  
+**Unidade Curricular:** [MMIA - Métodos Matemáticos em Inteligência Artificial](https://www.isel.pt/mmai/metodos-matematicos-em-inteligencia-artificial)  
+**Semestre:** 2026/2027 - 1.º ano, 1.º semestre
+
+## Índice
+
+- [Elementos da Equipa](#elementos-da-equipa)
+- [Palavras-Chave](#palavras-chave)
+- [Descrição](#descrição)
+- [Como Executar o Projeto](#como-executar-o-projeto)
+- [Motivação](#motivação)
+- [Pesquisa](#pesquisa)
+- [Enquadramento das Unidades Curriculares](#enquadramento-das-unidades-curriculares)
+- [Solução](#solução)
+- [Plano de Trabalho](#plano-de-trabalho)
+- [Conclusão](#conclusão)
+
+## Elementos da Equipa
+
+- [Luan Ribeiro](https://github.com/Ninjaok) - 54993
+- [Artur Albuquerque](https://github.com/Artur-Albuquerque) - 55793
+
+## Palavras-Chave
 
 ## Descrição
 
-_Descreva aqui o objetivo do projeto, o problema abordado e a abordagem adotada._
+## Como Executar o Projeto
 
-## Estrutura do repositório
+## Motivação
 
-```
-MMIA-projeto-1/
-└── README.md
-```
+## Pesquisa
 
-## Requisitos
+## Enquadramento das Unidades Curriculares
 
-_Liste as dependências necessárias (linguagem, versões, bibliotecas)._
+## Solução
 
-## Como executar
+## Plano de Trabalho
 
-```bash
-git clone <url-do-repositorio>
-cd MMIA-projeto-1
-# instruções de instalação e execução
-```
-
-## Resultados
-
-_Resuma os principais resultados obtidos._
-
-## Autores
-
-- _Nome do autor_
+## Conclusão

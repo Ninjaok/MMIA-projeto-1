@@ -1,0 +1,16 @@
+# Ambiente virtual
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dados (versione apenas o necessário)
+data/*
+!data/.gitkeep
+
+# macOS
+.DS_Store
