@@ -1,7 +1,7 @@
 # MMIA - Métodos Matemáticos em Inteligência Artificial
 
 <p align="center">
-  <img src="documents/logo/ISEL.png" alt="Logótipo do ISEL" width="420">
+  <img src="documents/logo/ISEL.png" alt="Logótipo do ISEL" width="100%">
 </p>
 
 ---
