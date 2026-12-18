@@ -106,6 +106,7 @@ else:
 # %%
 explotatoria = df.describe().T
 explotatoria["amplitude"]= explotatoria["max"] - explotatoria["min"]
+explotatoria["curtose"] = df.kurt()   # curtose em excesso (Fisher): 0 na normal
 
 explotatoria = explotatoria.round(4)
 
