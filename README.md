@@ -242,6 +242,24 @@ As 9568 observações foram baralhadas com `np.random.default_rng(42).permutatio
 | Validação | 1435 | 15 % | 1435 × 4 | 1435 | 454,77 | 16,99 | escolher os hiperparâmetros (η, B, decaimento) |
 | Teste | 1435 | 15 % | 1435 × 4 | 1435 | 453,76 | 16,93 | avaliação final, usado uma única vez |
 
+Os três boxplots combinados mostram as cinco variáveis de cada conjunto no mesmo eixo. Como as escalas são muito diferentes (o AP anda perto de 1013 mbar e o AT perto de 20 °C), cada variável é padronizada com a média e o desvio-padrão do **treino**, $z = (x - \mu_{\text{treino}}) / \sigma_{\text{treino}}$. Assim cabem todas no mesmo gráfico, os três gráficos têm a mesma escala e qualquer desvio da validação ou do teste em relação ao treino aparece como um afastamento da linha $z = 0$. Por baixo de cada gráfico estão o tamanho, a proporção e, para cada variável, a média, o desvio-padrão, o mínimo e o máximo na unidade original.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="figures/boxplots/04_boxplot_combinado_1_treino.png" width="100%">
+    </td>
+    <td width="50%" valign="top">
+      <img src="figures/boxplots/04_boxplot_combinado_2_validacao.png" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center" valign="top">
+      <img src="figures/boxplots/04_boxplot_combinado_3_teste.png" width="50%">
+    </td>
+  </tr>
+</table>
+
 - **Reprodutível.** A semente 42 fixa a permutação: correr o script outra vez dá exatamente os mesmos três conjuntos.
 - **Sem perdas nem sobreposições.** O teste é calculado por subtração, para que os três tamanhos somem sempre 9568. As interseções treino ∩ validação, treino ∩ teste e validação ∩ teste têm 0 linhas, e a união tem 9568 linhas diferentes.
 - **X e y alinhados.** Em cada conjunto, X e y saem dos mesmos índices, por isso cada linha de X corresponde ao seu valor de PE.

@@ -44,14 +44,21 @@ Cada variável do CCPP tem sempre a mesma cor, em todos os gráficos onde aparec
 - Banda de predição de 95 % a preto com transparência 0,10: $\hat y \pm 1{,}96\, s \sqrt{1 + 1/n + (x - \bar x)^2 / S_{xx}}$. A banda de confiança da reta não é usada porque, com n = 9568, teria só ±0,3 a ±1 MW.
 - Por baixo do gráfico, centrado: correlação com PE, r² e classificação (**rótulo:** valor) e, na linha seguinte, a legenda da reta e da banda, com a meia-largura da banda na média de x (por exemplo, ± 10.6 MW no AT); por baixo, uma nota em itálico, com alpha 0,5, a explicar que MW (megawatt) é a unidade da PE.
 
+## Estilo dos boxplots combinados (`04_boxplot_combinado_*.png`)
+
+- Um gráfico por conjunto (treino, validação e teste), com as cinco variáveis lado a lado, cada uma na sua cor.
+- Valores padronizados com μ e σ do treino, $z = (x - \mu_{\text{treino}})/\sigma_{\text{treino}}$, e o mesmo eixo y nos três gráficos, para se poderem comparar; linha tracejada cinzenta em $z = 0$.
+- Título centrado, a negrito, 13,8 pt: `Boxplot combinado do conjunto de <nome>`.
+- Por baixo, centrado: tamanho, proporção e, por variável, média, desvio-padrão, mínimo e máximo na unidade original (**rótulo:** valor), e a legenda dos símbolos.
+
 ## Organização das pastas
 
 Cada tipo de gráfico tem a sua subpasta. Os ficheiros chamam-se `NN_descricao.png`, numerados pela ordem em que aparecem no trabalho.
 
 | Pasta | Tipo de gráfico | Figuras |
 | --- | --- | --- |
-| `boxplots/` | boxplot | `01_boxplot_at` … `01_boxplot_pe`, `13_variabilidade_rmse_sementes` |
+| `boxplots/` | boxplot | `01_boxplot_at` … `01_boxplot_pe`, `04_boxplot_combinado_1_treino` … `04_boxplot_combinado_3_teste`, `14_variabilidade_rmse_sementes` |
 | `heatmaps/` | mapa de calor | `02_matriz_correlacoes` |
-| `surfaces/` | superfície 3D e curvas de nível | `04_superficie_e_curvas_de_nivel_de_j` |
-| `line_charts/` | gráfico de linhas | `05_cortes_de_j_em_theta_zero` a `12_comparacao_gd_sgd_mini_batch` |
-| `scatter_plots/` | gráfico de dispersão | `03_correlacao_pe_at` … `03_correlacao_pe_rh`, `14_observado_vs_previsto_teste`, `15_residuos_teste` |
+| `surfaces/` | superfície 3D e curvas de nível | `05_superficie_e_curvas_de_nivel_de_j` |
+| `line_charts/` | gráfico de linhas | `06_cortes_de_j_em_theta_zero` a `13_comparacao_gd_sgd_mini_batch` |
+| `scatter_plots/` | gráfico de dispersão | `03_correlacao_pe_at` … `03_correlacao_pe_rh`, `15_observado_vs_previsto_teste`, `16_residuos_teste` |

@@ -403,6 +403,80 @@ print("Validação ∩ teste: ", len(validacao & teste))
 print("Total de linhas diferentes:", len(treino | validacao | teste))
 
 
+# %%
+# Boxplot combinado das 5 variáveis em cada conjunto (treino, validação e teste).
+# As variáveis têm escalas muito diferentes (AP ≈ 1013 mbar, AT ≈ 20 °C), por isso são
+# padronizadas com μ e σ do treino: z = (x − μ_treino) / σ_treino. Assim cabem todas no
+# mesmo eixo e os três gráficos usam a mesma escala, o que permite compará-los.
+variaveis = ["AT", "V", "AP", "RH", "PE"]
+dados_treino = df.iloc[idx_train][variaveis]
+mu_z, sigma_z = dados_treino.mean(), dados_treino.std(ddof=0)
+conjuntos = [("treino", "Treino", idx_train), ("validacao", "Validação", idx_valid),
+             ("teste", "Teste", idx_test)]
+z_todos = (df[variaveis] - mu_z) / sigma_z
+limite_y = (np.floor(z_todos.min().min()) - 0.5, np.ceil(z_todos.max().max()) + 0.5)
+
+for numero, (chave, nome, indices) in enumerate(conjuntos):
+    dados = df.iloc[indices][variaveis]
+    z = (dados - mu_z) / sigma_z
+
+    fig, eixo = plt.subplots(figsize=(10, 5.2))
+    for k, c in enumerate(variaveis):
+        cor = CORES_VARIAVEIS[c]
+        eixo.boxplot([z[c]], positions=[k], widths=0.55, whis=1.5, patch_artist=True,
+                     boxprops=dict(facecolor=cor + "33", edgecolor=cor, linewidth=1.5),
+                     medianprops=dict(color=cor, linewidth=2.5),
+                     whiskerprops=dict(color=cor, linewidth=1.5),
+                     capprops=dict(color=cor, linewidth=1.5),
+                     flierprops=dict(marker="o", markersize=4, markerfacecolor="none",
+                                     markeredgecolor=cor, alpha=0.6))
+        eixo.scatter([k], [z[c].mean()], marker="D", s=40, color="#191919",
+                     edgecolor="white", linewidth=1.5, zorder=3)
+
+    eixo.set_xticks(range(len(variaveis)),
+                    [f"{c}\n{NOMES_VARIAVEIS[c]}" if c != "PE" else "PE\nProdução de energia"
+                     for c in variaveis], fontsize=9, color="#191919")
+    eixo.axhline(0, color="#999999", linewidth=1, linestyle="--", zorder=0)
+    eixo.set_ylim(limite_y)
+    eixo.set_ylabel("valor padronizado z (μ e σ do treino)", color="#666666", fontsize=10)
+    for lado in ("top", "right"):
+        eixo.spines[lado].set_visible(False)
+    for lado in ("bottom", "left"):
+        eixo.spines[lado].set_color("#666666")
+    eixo.tick_params(axis="y", colors="#666666", labelsize=9)
+    eixo.tick_params(axis="x", length=0)
+    eixo.grid(axis="y", color="#e6e6e6", linewidth=0.8)
+    eixo.set_axisbelow(True)
+    eixo.set_title(f"Boxplot combinado do conjunto de {nome.lower()}", loc="center",
+                   fontsize=13.8, color="#191919", fontweight="bold", pad=14)
+
+    # Por baixo: tamanho, proporção e, para cada variável, média e desvio-padrão
+    # na unidade original (rótulo em negrito, valor normal).
+    linhas = [[("tamanho:", f"{len(indices)} observações"),
+               ("proporção:", f"{len(indices) / n:.0%} de {n}"),
+               ("variáveis:", "5")]]
+    for c in variaveis:
+        linhas.append([(f"{c}:", f"média {dados[c].mean():.2f} {UNIDADES[c]}"),
+                       ("", f"desvio-padrão {dados[c].std(ddof=0):.2f}"),
+                       ("", f"mín {dados[c].min():.2f}"), ("", f"máx {dados[c].max():.2f}")])
+    blocos = []
+    for pares in linhas:
+        pedacos = []
+        for rotulo, valor in pares:
+            if rotulo:
+                pedacos.append(TextArea(rotulo, textprops=dict(fontsize=9.5, color="#666666",
+                                                               fontweight="bold")))
+            pedacos.append(TextArea(valor + "   ", textprops=dict(fontsize=9.5, color="#666666")))
+        blocos.append(HPacker(children=pedacos, align="baseline", pad=0, sep=4))
+    legenda = HPacker(children=[TextArea("◆ média      ○ outlier      - - -  média do treino (z = 0)",
+                                         textprops=dict(fontsize=9, color="#666666"))],
+                      align="baseline", pad=0, sep=0)
+    eixo.add_artist(AnnotationBbox(VPacker(children=blocos + [legenda], align="center", pad=0, sep=6),
+                                   (0.5, -0.2), xycoords="axes fraction", box_alignment=(0.5, 1),
+                                   frameon=False))
+    guardar_e_mostrar(f"boxplots/04_boxplot_combinado_{numero + 1}_{chave}")
+
+
 # %% Conclusões da divisão dos dados
 
 
@@ -683,7 +757,7 @@ for linha, (titulo, Xtil, theta_ref, largura_b, largura_ap) in enumerate(versoes
     fig.colorbar(curvas, ax=ax2d, label="J")
 
 plt.tight_layout()
-guardar_e_mostrar("surfaces/04_superficie_e_curvas_de_nivel_de_j")
+guardar_e_mostrar("surfaces/05_superficie_e_curvas_de_nivel_de_j")
 
 
 # %% Visualização de J em ℝ³
@@ -737,7 +811,7 @@ for k in range(5):
 eixos[0].set_ylabel("ΔJ = J(θ) − J(0)")
 eixos[0].legend()
 plt.tight_layout()
-guardar_e_mostrar("line_charts/05_cortes_de_j_em_theta_zero")
+guardar_e_mostrar("line_charts/06_cortes_de_j_em_theta_zero")
 
 
 # %% Cortes de J no ponto de partida θ = 0
@@ -1309,7 +1383,7 @@ for eixo, (nome, tamanho_lote, epocas_maximas, taxas) in zip(eixos_B1, variantes
 
 figura_B1.suptitle("B1 · Efeito da taxa de aprendizagem em cada variante (dados padronizados; média de 5 sementes no mini-batch e no SGD)")
 figura_B1.tight_layout()
-guardar_e_mostrar("line_charts/06_taxa_aprendizagem_padronizado")
+guardar_e_mostrar("line_charts/07_taxa_aprendizagem_padronizado")
 
 
 # %%
@@ -1373,7 +1447,7 @@ eixo_B1pb.set_ylabel("J (treino)")
 eixo_B1pb.legend()
 eixo_B1pb.grid(True, which="both", alpha=0.3)
 figura_B1pb.tight_layout()
-guardar_e_mostrar("line_charts/07_padronizado_vs_bruto")
+guardar_e_mostrar("line_charts/08_padronizado_vs_bruto")
 
 # Grelha de η nos dados brutos para as três variantes. O limite teórico é
 # η < 2/λmax ≈ 1,9e-6; o último valor fica de propósito acima dele.
@@ -1461,7 +1535,7 @@ for eixo, (nome, tamanho_lote, epocas_maximas) in zip(eixos_bruto, variantes_bru
 
 figura_bruto.suptitle("B1 · Taxa de aprendizagem nos dados brutos, nas três variantes")
 figura_bruto.tight_layout()
-guardar_e_mostrar("line_charts/08_taxa_aprendizagem_bruto")
+guardar_e_mostrar("line_charts/09_taxa_aprendizagem_bruto")
 
 
 # %% Conclusões da taxa de aprendizagem
@@ -1564,7 +1638,7 @@ for eixo, titulo, rotulo_x, escala_x in [
 
 figura_B2.suptitle("B2 · Mesma taxa, lotes diferentes: por época vs por atualização")
 figura_B2.tight_layout()
-guardar_e_mostrar("line_charts/09_dimensao_mini_batch")
+guardar_e_mostrar("line_charts/10_dimensao_mini_batch")
 
 
 # %% Conclusões da dimensão do mini-batch
@@ -1657,7 +1731,7 @@ for eixo, (nome, tamanho_lote, taxa, epocas_maximas) in zip(eixos_B3, variantes_
 
 figura_B3.suptitle("B3 · Convexidade: inicializações diferentes, mesmo mínimo")
 figura_B3.tight_layout()
-guardar_e_mostrar("line_charts/10_inicializacao")
+guardar_e_mostrar("line_charts/11_inicializacao")
 
 
 # %% Conclusões da inicialização
@@ -1750,7 +1824,7 @@ eixo_B4_zoom.grid(True, alpha=0.3)
 
 figura_B4.suptitle("B4 · η constante vs decaimento (SGD, 5 sementes)")
 figura_B4.tight_layout()
-guardar_e_mostrar("line_charts/11_decaimento_taxa_aprendizagem")
+guardar_e_mostrar("line_charts/12_decaimento_taxa_aprendizagem")
 
 
 # %% Conclusões do decaimento
@@ -1855,7 +1929,7 @@ for eixo, titulo, rotulo_x, escala_x in [
 
 figura_B5.suptitle("B5 · GD vs mini-batch vs SGD (semente 0): a escala muda a leitura")
 figura_B5.tight_layout()
-guardar_e_mostrar("line_charts/12_comparacao_gd_sgd_mini_batch")
+guardar_e_mostrar("line_charts/13_comparacao_gd_sgd_mini_batch")
 
 
 # %%
@@ -1912,7 +1986,7 @@ eixo_B6a.set_ylabel("RMSE validação (MW)")
 eixo_B6a.legend()
 eixo_B6a.grid(True, alpha=0.3)
 figura_B6a.tight_layout()
-guardar_e_mostrar("boxplots/13_variabilidade_rmse_sementes")
+guardar_e_mostrar("boxplots/14_variabilidade_rmse_sementes")
 
 
 # %%
@@ -1930,7 +2004,7 @@ eixo_B6b.set_ylabel("PE previsto (MW)")
 eixo_B6b.legend()
 eixo_B6b.grid(True, alpha=0.3)
 figura_B6b.tight_layout()
-guardar_e_mostrar("scatter_plots/14_observado_vs_previsto_teste")
+guardar_e_mostrar("scatter_plots/15_observado_vs_previsto_teste")
 
 
 # %%
@@ -1957,7 +2031,7 @@ figura_B6c.suptitle(
     f"desvio-padrão = {residuos_teste.std():.3f} MW)"
 )
 figura_B6c.tight_layout()
-guardar_e_mostrar("scatter_plots/15_residuos_teste")
+guardar_e_mostrar("scatter_plots/16_residuos_teste")
 
 
 # %%
