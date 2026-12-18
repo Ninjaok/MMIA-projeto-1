@@ -158,12 +158,26 @@ for c in ["AT", "V", "AP", "RH", "PE"]:
     eixo.grid(axis="x", color="#e6e6e6", linewidth=0.8)
     eixo.set_axisbelow(True)
     eixo.set_xlabel(UNIDADES[c], color="#666666", fontsize=10)
-    eixo.text(0, -0.24,
-              f"média {estat_c['mean']:.2f}    desvio-padrão {estat_c['std']:.2f}    amplitude {estat_c['amplitude']:.2f}\n"
-              f"mín {estat_c['min']:.2f}    Q1 {estat_c['25%']:.2f}    mediana {estat_c['50%']:.2f}    "
-              f"Q3 {estat_c['75%']:.2f}    máx {estat_c['max']:.2f}\n"
-              f"outliers (regra 1,5·IQR): {n_outliers}    N = {int(estat_c['count'])}",
-              transform=eixo.transAxes, va="top", fontsize=9.5, color="#666666", linespacing=1.6)
+    # Estatísticas por baixo da unidade: rótulo em negrito, valor normal.
+    linhas = [
+        [("média:", f"{estat_c['mean']:.2f}"), ("desvio-padrão:", f"{estat_c['std']:.2f}"),
+         ("amplitude:", f"{estat_c['amplitude']:.2f}")],
+        [("mín:", f"{estat_c['min']:.2f}"), ("Q1:", f"{estat_c['25%']:.2f}"),
+         ("mediana:", f"{estat_c['50%']:.2f}"), ("Q3:", f"{estat_c['75%']:.2f}"),
+         ("máx:", f"{estat_c['max']:.2f}")],
+        [("outliers (regra 1,5·IQR):", f"{n_outliers}"), ("N:", f"{int(estat_c['count'])}")],
+    ]
+    for k, pares in enumerate(linhas):
+        anterior = None
+        for rotulo, valor in pares:
+            for texto, peso in ((rotulo, "bold"), (" " + valor + "    ", "normal")):
+                if anterior is None:
+                    anterior = eixo.text(0, -0.24 - 0.1 * k, texto, transform=eixo.transAxes,
+                                         va="top", fontsize=9.5, color="#666666", fontweight=peso)
+                else:
+                    # Cada pedaço começa onde o anterior acaba.
+                    anterior = eixo.annotate(texto, xy=(1, 0), xycoords=anterior, va="bottom",
+                                             fontsize=9.5, color="#666666", fontweight=peso)
     guardar_e_mostrar(f"01_boxplot_{c.lower()}")
 
 
