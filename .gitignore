@@ -5,12 +5,9 @@
 __pycache__/
 *.pyc
 
-# Jupyter
+# Notebooks: o código vive em projeto_gd_ccpp.py
+*.ipynb
 .ipynb_checkpoints/
-
-# Dados (versione apenas o necessário)
-data/*
-!data/.gitkeep
 
 # macOS
 .DS_Store
