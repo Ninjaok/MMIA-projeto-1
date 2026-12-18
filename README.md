@@ -236,29 +236,29 @@ As 9568 observações foram baralhadas com `np.random.default_rng(42).permutatio
 
 > Fórmula **[F03](documents/formulas.md#f03-tamanhos-dos-conjuntos-de-treino-validação-e-teste)**: Tamanhos dos conjuntos de treino, validação e teste.
 
-| Conjunto | Observações | Proporção | X | y | Média da PE (MW) | Desvio-padrão da PE (MW) | Uso |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | --- |
-| Treino | 6698 | 70 % | 6698 × 4 | 6698 | 454,41 | 17,11 | ajustar os pesos θ e calcular μ e σ da padronização |
-| Validação | 1435 | 15 % | 1435 × 4 | 1435 | 454,77 | 16,99 | escolher os hiperparâmetros (η, B, decaimento) |
-| Teste | 1435 | 15 % | 1435 × 4 | 1435 | 453,76 | 16,93 | avaliação final, usado uma única vez |
-
-Os três boxplots combinados mostram as cinco variáveis de cada conjunto no mesmo eixo, cada uma com o violino da sua distribuição por trás. Como as escalas são muito diferentes (o AP anda perto de 1013 mbar e o AT perto de 20 °C), cada variável é padronizada com a média e o desvio-padrão do **treino**, $z = (x - \mu_{\text{treino}}) / \sigma_{\text{treino}}$. Assim cabem todas no mesmo gráfico, os três gráficos têm a mesma escala e qualquer desvio da validação ou do teste em relação ao treino aparece como um afastamento da linha $z = 0$. Por baixo de cada gráfico estão o tamanho, a proporção e, para cada variável, a média, o desvio-padrão, o mínimo e o máximo na unidade original.
-
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <img src="figures/boxplots/04_boxplot_combinado_1_treino.png" width="100%">
+    <td colspan="2" align="center" valign="top">
+      <img src="figures/boxplots/04_boxplot_combinado_1_treino.png" width="80%">
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <img src="figures/boxplots/04_boxplot_combinado_2_validacao.png" width="100%">
     </td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center" valign="top">
-      <img src="figures/boxplots/04_boxplot_combinado_3_teste.png" width="50%">
+    <td width="50%" valign="top">
+      <img src="figures/boxplots/04_boxplot_combinado_3_teste.png" width="100%">
     </td>
   </tr>
 </table>
+
+Cada gráfico mostra as cinco variáveis de um conjunto, padronizadas com μ e σ do **treino** para caberem no mesmo eixo; a linha $z = 0$ é a média do treino. Os três conjuntos têm caixas e violinos quase iguais, ou seja, a divisão ao acaso manteve a mesma distribuição em todos.
+
+| Conjunto | n | % | Média da PE (MW) | Uso |
+| --- | :---: | :---: | :---: | --- |
+| Treino | 6698 | 70 % | 454,41 | ajustar θ e calcular μ e σ |
+| Validação | 1435 | 15 % | 454,77 | escolher η, B e decaimento |
+| Teste | 1435 | 15 % | 453,76 | avaliação final |
 
 - **Reprodutível.** A semente 42 fixa a permutação: correr o script outra vez dá exatamente os mesmos três conjuntos.
 - **Sem perdas nem sobreposições.** O teste é calculado por subtração, para que os três tamanhos somem sempre 9568. As interseções treino ∩ validação, treino ∩ teste e validação ∩ teste têm 0 linhas, e a união tem 9568 linhas diferentes.
