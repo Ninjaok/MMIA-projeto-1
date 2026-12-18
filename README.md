@@ -184,13 +184,6 @@ Perto de 1, as duas variáveis sobem juntas; perto de −1, quando uma sobe a ou
 
 A tabela classifica a correlação de cada variável explicativa com a PE. O quadrado $r^2$ indica a fração da variação da PE que essa variável, sozinha, explica por uma reta.
 
-| Variável | Correlação com PE | $r^2$ | Classificação |
-| --- | --- | --- | --- |
-| AT | −0,9481 | 0,899 | forte negativa |
-| V | −0,8698 | 0,757 | forte negativa |
-| AP | 0,5184 | 0,269 | moderada positiva |
-| RH | 0,3898 | 0,152 | moderada positiva |
-
 <table>
   <tr>
     <td width="50%" valign="top">
@@ -209,6 +202,23 @@ A tabela classifica a correlação de cada variável explicativa com a PE. O qua
     </td>
   </tr>
 </table>
+
+Cada gráfico mostra a nuvem de pontos da PE contra uma variável explicativa, a reta dos mínimos quadrados (a verde, a cor da PE) e a **banda de predição de 95 %** (a cinzento). A banda indica onde se espera que caia uma nova observação de PE para cada valor da variável:
+
+$$\hat y(x) \pm t_{0{,}975;\,n-2}\; s\, \sqrt{1 + \frac{1}{n} + \frac{(x - \bar x)^2}{S_{xx}}}, \qquad s = \sqrt{\frac{\sum_i (y_i - \hat y_i)^2}{n - 2}}, \qquad S_{xx} = \sum_i (x_i - \bar x)^2,$$
+
+com $t_{0{,}975;\,n-2} \approx 1{,}96$, porque $n = 9568$. O termo $1$ dentro da raiz é o ruído de cada observação; os outros dois são a incerteza da própria reta.
+
+| Variável | Meia-largura da banda (na média de x) | Pontos dentro da banda |
+| :---: | :---: | :---: |
+| AT | ± 10,6 MW | 95,3 % |
+| V | ± 16,5 MW | 94,2 % |
+| AP | ± 28,6 MW | 95,8 % |
+| RH | ± 30,8 MW | 97,5 % |
+
+- **A largura da banda acompanha a força da correlação.** Com o AT, uma reta prevê a PE com um erro de cerca de ±10,6 MW; com a RH, o erro chega a ±30,8 MW, quase a amplitude da PE inteira (75,5 MW). Uma correlação fraca deixa a PE quase por explicar.
+- **A cobertura confirma a banda.** Entre 94,2 % e 97,5 % dos pontos ficam dentro dela, perto dos 95 % esperados. Os desvios vêm de os resíduos não serem exatamente normais nem terem a mesma dispersão ao longo de x: no V, por exemplo, os pontos formam grupos verticais.
+- **Porque não a banda de confiança.** A banda de confiança mostra só a incerteza da reta (sem o termo $1$). Com 9568 observações é muito estreita, de ±0,3 MW no AT a ±1 MW no AP, e ficaria escondida por baixo da linha.
 
 - **AT é a variável com a relação linear mais forte** com a energia produzida: quando a temperatura sobe, a PE tende a descer. Sozinha, explica cerca de 90 % da variação da PE. Os boxplots mostram o mesmo: os picos principais do AT e da PE ficam em lados opostos da escala, a temperatura nos valores altos e a energia nos baixos.
 - **V tem uma relação do mesmo sentido, um pouco mais fraca**, e explica cerca de 76 % da variação da PE.
