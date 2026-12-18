@@ -15,34 +15,34 @@
 
 ## Índice
 
-1. [Elementos da Equipa](#elementos-da-equipa)
-2. [Palavras-Chave](#palavras-chave)
-3. [Descrição](#descrição)
-4. [Como Executar o Projeto](#como-executar-o-projeto)
-   - [Windows](#windows)
-   - [Linux / macOS](#linux--macos)
-5. [Objetivo](#objetivo)
-6. [Solução](#solução)
-   - [Preparação e validação do dataset](#preparação-e-validação-do-dataset)
-   - [Análise das estatísticas descritivas](#análise-estatísticas-descritivas)
-   - [Correlações](#correlações)
-      - [Correlação com a PE](#correlação-com-a-pe)
-   - [Divisão do dataset](#divisão-do-dataset)
-   - [Padronização e matriz X̃](#padronização-e-matriz-x̃)
-   - [Gradiente, Hessiana e convexidade](#fundamentação-teórica)
-   - [Solução de referência θ\*](#solução-de-referência-θ)
-   - [Implementação de GD, SGD e mini-batch](#implementação-de-gd-sgd-e-mini-batch)
-   - [Critérios de paragem e métricas](#critérios-de-paragem-e-métricas)
-   - [Taxa de aprendizagem](#taxa-de-aprendizagem-com-e-sem-padronização)
-   - [Dimensão do mini-batch](#dimensão-do-mini-batch)
-   - [Inicialização](#inicialização)
-   - [Decaimento da taxa de aprendizagem](#decaimento-da-taxa-de-aprendizagem)
-   - [Comparação experimental](#comparação-experimental)
-   - [Resultados obrigatórios](#resultados-obrigatórios)
-   - [Integração e validação](#integração-e-validação)
-7. [Conclusão](#conclusão)
-8. [Plano de Trabalho](#plano-de-trabalho)
-9. [Referências](#referências)
+1\. [Elementos da Equipa](#elementos-da-equipa)  
+2\. [Palavras-Chave](#palavras-chave)  
+3\. [Descrição](#descrição)  
+4\. [Como Executar o Projeto](#como-executar-o-projeto)  
+&emsp;4.1 [Windows](#windows)  
+&emsp;4.2 [Linux / macOS](#linux--macos)  
+5\. [Objetivo](#objetivo)  
+6\. [Introducao](#introducao)  
+&emsp;6.1 [Preparação e validação do dataset](#preparação-e-validação-do-dataset)  
+&emsp;6.2 [Análise das estatísticas descritivas](#análise-estatísticas-descritivas)  
+&emsp;6.3 [Correlações](#correlações)  
+&emsp;&emsp;6.3.1 [Correlação com a PE](#correlação-com-a-pe)  
+&emsp;6.4 [Divisão do dataset](#divisão-do-dataset)  
+&emsp;6.5 [Padronização e matriz X̃](#padronização-e-matriz-x̃)  
+&emsp;6.6 [Gradiente, Hessiana e convexidade](#fundamentação-teórica)  
+&emsp;6.7 [Solução de referência θ\*](#solução-de-referência-θ)  
+&emsp;6.8 [Implementação de GD, SGD e mini-batch](#implementação-de-gd-sgd-e-mini-batch)  
+&emsp;6.9 [Critérios de paragem e métricas](#critérios-de-paragem-e-métricas)  
+&emsp;6.10 [Taxa de aprendizagem](#taxa-de-aprendizagem-com-e-sem-padronização)  
+&emsp;6.11 [Dimensão do mini-batch](#dimensão-do-mini-batch)  
+&emsp;6.12 [Inicialização](#inicialização)  
+&emsp;6.13 [Decaimento da taxa de aprendizagem](#decaimento-da-taxa-de-aprendizagem)  
+&emsp;6.14 [Comparação experimental](#comparação-experimental)  
+&emsp;6.15 [Resultados obrigatórios](#resultados-obrigatórios)  
+&emsp;6.16 [Integração e validação](#integração-e-validação)  
+7\. [Conclusão](#conclusão)  
+8\. [Plano de Trabalho](#plano-de-trabalho)  
+9\. [Referências](#referências)
 
 ## Elementos da Equipa
 
@@ -59,7 +59,7 @@ O projeto de [MMIA-projeto-1](https://github.com/Ninjaok/MMIA-projeto-1) tem com
 
 ## Como Executar o Projeto
 
-O projeto corre localmente, sem Google Colab nem Jupyter. Todo o código está em [`projeto_gd_ccpp.py`](projeto_gd_ccpp.py), dividido em células `# %%` que também se podem correr uma a uma no VS Code ou no Spyder. As anotações e conclusões de cada secção estão na [Solução](#solução). O enunciado está em [`documents/enunciado_trabalho_computacional.pdf`](documents/enunciado_trabalho_computacional.pdf).
+O projeto corre localmente, sem Google Colab nem Jupyter. Todo o código está em [`projeto_gd_ccpp.py`](projeto_gd_ccpp.py), dividido em células `# %%` que também se podem correr uma a uma no VS Code ou no Spyder. As anotações e conclusões de cada secção estão na [Introducao](#introducao). O enunciado está em [`documents/enunciado_trabalho_computacional.pdf`](documents/enunciado_trabalho_computacional.pdf).
 
 **Requisitos:** Python 3.9 ou superior, com `numpy`, `pandas` e `matplotlib` (ver [`requirements.txt`](requirements.txt)).
 
@@ -104,7 +104,7 @@ O projeto tem como objetivo compreender o comportamento dos métodos de gradient
 
 Adicionalmente, procura-se avaliar a influência dos diferentes hiperparâmetros no processo de aprendizagem, identificando as condições que favorecem uma convergência eficiente e estável. Por fim, pretende-se comparar os resultados obtidos pelas três variantes, analisando as diferenças no desempenho computacional, na qualidade das soluções e na capacidade de generalização, de forma a identificar as vantagens e limitações de cada abordagem.
 
-## Solução
+## Introducao
 
 As fórmulas desta secção estão reunidas em [`documents/formulas.md`](documents/formulas.md), cada uma com um identificador (F01, F02, …). No texto, cada fórmula aparece como uma referência para a entrada correspondente.
 
