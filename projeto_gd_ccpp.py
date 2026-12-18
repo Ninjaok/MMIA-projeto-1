@@ -39,6 +39,18 @@ CAMINHO_DOS_DADOS = os.path.join(PASTA_DO_PROJETO, "data", "dados_ccpp.csv")
 print("Pasta do projeto:", PASTA_DO_PROJETO)
 print("Ficheiro de dados:", CAMINHO_DOS_DADOS)
 
+# Todas as figuras são guardadas em figures/ (PNG) antes de serem mostradas.
+PASTA_FIGURAS = os.path.join(PASTA_DO_PROJETO, "figures")
+os.makedirs(PASTA_FIGURAS, exist_ok=True)
+
+
+def guardar_e_mostrar(nome_ficheiro):
+    import matplotlib.pyplot as plt
+    caminho = os.path.join(PASTA_FIGURAS, nome_ficheiro + ".png")
+    plt.savefig(caminho, dpi=150, bbox_inches="tight")
+    print("Figura guardada em:", caminho)
+    plt.show()
+
 
 # %%
 import time
@@ -109,7 +121,7 @@ for i in df.columns:
     plt.title(f"Distribuição de {i}")
     plt.xlabel(f"{i} ({unidades[i]})")
     plt.ylabel("Número de observações")
-    plt.show()
+    guardar_e_mostrar(f"01_histograma_{i.lower()}")
 
 
 # %% Conclusões dos histogramas
@@ -164,7 +176,7 @@ for linha in range(len(nomes)):
         plt.text(coluna, linha, f"{valor:.2f}", ha="center", va="center")
 
 plt.title("Matriz de correlações")
-plt.show()
+guardar_e_mostrar("02_matriz_correlacoes")
 
 
 # %% Correlação com a PE · Correlação entre as variáveis explicativas
@@ -513,7 +525,7 @@ for linha, (titulo, Xtil, theta_ref, largura_b, largura_ap) in enumerate(versoes
     fig.colorbar(curvas, ax=ax2d, label="J")
 
 plt.tight_layout()
-plt.show()
+guardar_e_mostrar("03_superficie_e_curvas_de_nivel_de_j")
 
 
 # %% Visualização de J em ℝ³
@@ -567,7 +579,7 @@ for k in range(5):
 eixos[0].set_ylabel("ΔJ = J(θ) − J(0)")
 eixos[0].legend()
 plt.tight_layout()
-plt.show()
+guardar_e_mostrar("04_cortes_de_j_em_theta_zero")
 
 
 # %% Cortes de J no ponto de partida θ = 0
@@ -1139,7 +1151,7 @@ for eixo, (nome, tamanho_lote, epocas_maximas, taxas) in zip(eixos_B1, variantes
 
 figura_B1.suptitle("B1 · Efeito da taxa de aprendizagem em cada variante (dados padronizados; média de 5 sementes no mini-batch e no SGD)")
 figura_B1.tight_layout()
-plt.show()
+guardar_e_mostrar("05_taxa_aprendizagem_padronizado")
 
 
 # %%
@@ -1203,7 +1215,7 @@ eixo_B1pb.set_ylabel("J (treino)")
 eixo_B1pb.legend()
 eixo_B1pb.grid(True, which="both", alpha=0.3)
 figura_B1pb.tight_layout()
-plt.show()
+guardar_e_mostrar("06_padronizado_vs_bruto")
 
 # Grelha de η nos dados brutos para as três variantes. O limite teórico é
 # η < 2/λmax ≈ 1,9e-6; o último valor fica de propósito acima dele.
@@ -1291,7 +1303,7 @@ for eixo, (nome, tamanho_lote, epocas_maximas) in zip(eixos_bruto, variantes_bru
 
 figura_bruto.suptitle("B1 · Taxa de aprendizagem nos dados brutos, nas três variantes")
 figura_bruto.tight_layout()
-plt.show()
+guardar_e_mostrar("07_taxa_aprendizagem_bruto")
 
 
 # %% Conclusões da taxa de aprendizagem
@@ -1394,7 +1406,7 @@ for eixo, titulo, rotulo_x, escala_x in [
 
 figura_B2.suptitle("B2 · Mesma taxa, lotes diferentes: por época vs por atualização")
 figura_B2.tight_layout()
-plt.show()
+guardar_e_mostrar("08_dimensao_mini_batch")
 
 
 # %% Conclusões da dimensão do mini-batch
@@ -1487,7 +1499,7 @@ for eixo, (nome, tamanho_lote, taxa, epocas_maximas) in zip(eixos_B3, variantes_
 
 figura_B3.suptitle("B3 · Convexidade: inicializações diferentes, mesmo mínimo")
 figura_B3.tight_layout()
-plt.show()
+guardar_e_mostrar("09_inicializacao")
 
 
 # %% Conclusões da inicialização
@@ -1580,7 +1592,7 @@ eixo_B4_zoom.grid(True, alpha=0.3)
 
 figura_B4.suptitle("B4 · η constante vs decaimento (SGD, 5 sementes)")
 figura_B4.tight_layout()
-plt.show()
+guardar_e_mostrar("10_decaimento_taxa_aprendizagem")
 
 
 # %% Conclusões do decaimento
@@ -1685,7 +1697,7 @@ for eixo, titulo, rotulo_x, escala_x in [
 
 figura_B5.suptitle("B5 · GD vs mini-batch vs SGD (semente 0): a escala muda a leitura")
 figura_B5.tight_layout()
-plt.show()
+guardar_e_mostrar("11_comparacao_gd_sgd_mini_batch")
 
 
 # %%
@@ -1742,7 +1754,7 @@ eixo_B6a.set_ylabel("RMSE validação (MW)")
 eixo_B6a.legend()
 eixo_B6a.grid(True, alpha=0.3)
 figura_B6a.tight_layout()
-plt.show()
+guardar_e_mostrar("12_variabilidade_rmse_sementes")
 
 
 # %%
@@ -1760,7 +1772,7 @@ eixo_B6b.set_ylabel("PE previsto (MW)")
 eixo_B6b.legend()
 eixo_B6b.grid(True, alpha=0.3)
 figura_B6b.tight_layout()
-plt.show()
+guardar_e_mostrar("13_observado_vs_previsto_teste")
 
 
 # %%
@@ -1787,7 +1799,7 @@ figura_B6c.suptitle(
     f"desvio-padrão = {residuos_teste.std():.3f} MW)"
 )
 figura_B6c.tight_layout()
-plt.show()
+guardar_e_mostrar("14_residuos_teste")
 
 
 # %%
