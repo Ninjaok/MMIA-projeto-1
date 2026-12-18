@@ -242,7 +242,7 @@ As 9568 observações foram baralhadas com `np.random.default_rng(42).permutatio
 | Validação | 1435 | 15 % | 1435 × 4 | 1435 | 454,77 | 16,99 | escolher os hiperparâmetros (η, B, decaimento) |
 | Teste | 1435 | 15 % | 1435 × 4 | 1435 | 453,76 | 16,93 | avaliação final, usado uma única vez |
 
-Os três boxplots combinados mostram as cinco variáveis de cada conjunto no mesmo eixo. Como as escalas são muito diferentes (o AP anda perto de 1013 mbar e o AT perto de 20 °C), cada variável é padronizada com a média e o desvio-padrão do **treino**, $z = (x - \mu_{\text{treino}}) / \sigma_{\text{treino}}$. Assim cabem todas no mesmo gráfico, os três gráficos têm a mesma escala e qualquer desvio da validação ou do teste em relação ao treino aparece como um afastamento da linha $z = 0$. Por baixo de cada gráfico estão o tamanho, a proporção e, para cada variável, a média, o desvio-padrão, o mínimo e o máximo na unidade original.
+Os três boxplots combinados mostram as cinco variáveis de cada conjunto no mesmo eixo, cada uma com o violino da sua distribuição por trás. Como as escalas são muito diferentes (o AP anda perto de 1013 mbar e o AT perto de 20 °C), cada variável é padronizada com a média e o desvio-padrão do **treino**, $z = (x - \mu_{\text{treino}}) / \sigma_{\text{treino}}$. Assim cabem todas no mesmo gráfico, os três gráficos têm a mesma escala e qualquer desvio da validação ou do teste em relação ao treino aparece como um afastamento da linha $z = 0$. Por baixo de cada gráfico estão o tamanho, a proporção e, para cada variável, a média, o desvio-padrão, o mínimo e o máximo na unidade original.
 
 <table>
   <tr>

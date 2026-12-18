@@ -423,7 +423,19 @@ for numero, (chave, nome, indices) in enumerate(conjuntos):
     fig, eixo = plt.subplots(figsize=(10, 5.2))
     for k, c in enumerate(variaveis):
         cor = CORES_VARIAVEIS[c]
-        eixo.boxplot([z[c]], positions=[k], widths=0.55, whis=1.5, patch_artist=True,
+        # Violino por trás da caixa: densidade (KDE gaussiano, largura de Silverman),
+        # espelhada à volta da posição da variável, num tom claro da sua cor.
+        valores_z = z[c].to_numpy()
+        largura = 1.06 * valores_z.std() * len(valores_z) ** (-1 / 5)
+        grelha_z = np.linspace(valores_z.min(), valores_z.max(), 200)
+        densidade = np.exp(-0.5 * ((grelha_z[:, None] - valores_z[None, :]) / largura) ** 2).sum(axis=1)
+        densidade = 0.42 * densidade / densidade.max()
+        rgb = np.array(matplotlib.colors.to_rgb(cor))
+        eixo.fill_betweenx(grelha_z, k - densidade, k + densidade,
+                           color=tuple(rgb + (1 - rgb) * 0.6) + (0.25,), linewidth=0, zorder=0)
+        eixo.plot(k - densidade, grelha_z, color="#999999", alpha=0.75, linewidth=1, zorder=1)
+        eixo.plot(k + densidade, grelha_z, color="#999999", alpha=0.75, linewidth=1, zorder=1)
+        eixo.boxplot([z[c]], positions=[k], widths=0.3, whis=1.5, patch_artist=True, zorder=2,
                      boxprops=dict(facecolor=cor + "33", edgecolor=cor, linewidth=1.5),
                      medianprops=dict(color=cor, linewidth=2.5),
                      whiskerprops=dict(color=cor, linewidth=1.5),
@@ -468,7 +480,7 @@ for numero, (chave, nome, indices) in enumerate(conjuntos):
                                                                fontweight="bold")))
             pedacos.append(TextArea(valor + "   ", textprops=dict(fontsize=9.5, color="#666666")))
         blocos.append(HPacker(children=pedacos, align="baseline", pad=0, sep=4))
-    legenda = HPacker(children=[TextArea("◆ média      ○ outlier      - - -  média do treino (z = 0)",
+    legenda = HPacker(children=[TextArea("◆ média      ○ outlier      violino: distribuição      - - -  média do treino (z = 0)",
                                          textprops=dict(fontsize=9, color="#666666"))],
                       align="baseline", pad=0, sep=0)
     eixo.add_artist(AnnotationBbox(VPacker(children=blocos + [legenda], align="center", pad=0, sep=6),
