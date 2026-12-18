@@ -147,23 +147,16 @@ Calculamos as estatísticas descritivas, as distribuições das 5 variáveis e a
 </tr>
 </table>
 
-**Curtose.** Usamos a curtose em excesso (de Fisher), $k = \frac{m_4}{m_2^2} - 3$, em que $m_2$ e $m_4$ são os momentos centrais de ordem 2 e 4. A normal tem $k = 0$: com $k < 0$ a distribuição é **platicúrtica** (mais achatada, caudas leves), com $k \approx 0$ é **mesocúrtica** e com $k > 0$ é **leptocúrtica** (mais concentrada, caudas pesadas).
-
-| Variável | Curtose $k$ | Tipo |
-| :---: | :---: | --- |
-| AT | −1,04 | platicúrtica |
-| V | −1,44 | platicúrtica (a mais achatada) |
-| AP | 0,09 | mesocúrtica (próxima da normal) |
-| RH | −0,44 | ligeiramente platicúrtica |
-| PE | −1,05 | platicúrtica |
-
 Os boxplots e a curtose mostram cinco pontos fortes:
 
 - **Escalas muito diferentes.** O AP concentra-se perto de 1013 mbar, enquanto o AT, o V e a RH ficam entre 0 e 100. A média do AP é 51,56 vezes a do AT. Com esta diferença, um passo adequado para um peso pode ser grande demais para outro, e por isso a A4 padroniza os dados.
 - **O AP quase não varia.** A caixa do AP (de Q1 a Q3) tem só 8,16 mbar, e a razão desvio/média é 0,0059, contra 0,1992 a 0,3792 nas outras explicativas. Sem padronização, a coluna do AP fica quase proporcional à coluna de 1s do termo independente b, e o efeito de b mistura-se com o do peso do AP.
 - **Poucos outliers.** Só o AP (88: 15 abaixo e 73 acima) e a RH (12, todos de humidade baixa) os têm. O AT, o V e a PE não têm nenhum. Ao todo são 100 observações, cerca de 1 % dos dados.
 - **Distribuições sem grande assimetria.** Em todas as variáveis a média fica perto da mediana, com uma diferença máxima de 2,82 MW na PE.
-- **Nenhuma variável tem caudas pesadas.** A curtose máxima é 0,09, no AP, e as outras quatro são platicúrticas. Não há valores extremos a dominar o custo quadrático J nem o gradiente. A curtose mais negativa, no AT, no V e na PE, condiz com os dois picos que os histogramas mostram.
+- **Nenhuma variável tem caudas pesadas.** A curtose em excesso, $k = \frac{m_4}{m_2^2} - 3$, vale 0 na normal; abaixo de 0 a distribuição é **platicúrtica** (achatada, caudas leves) e acima de 0 é **leptocúrtica** (pontiaguda, caudas pesadas). Nenhuma variável é leptocúrtica, por isso não há valores extremos a dominar o custo quadrático J nem o gradiente.
+  - **AT, V e PE são platicúrticas** ($k$ = −1,04, −1,44 e −1,05). A distribuição ao fundo dos boxplots é larga e tem dois picos, que achatam a forma. O V é a variável mais achatada.
+  - **AP é mesocúrtica** ($k$ = 0,09), a mais próxima da normal, com um só pico. Os seus 88 outliers não vêm de caudas pesadas, mas de a caixa ser muito estreita, o que encurta os bigodes.
+  - **RH é ligeiramente platicúrtica** ($k$ = −0,44). Tem um só pico e uma cauda mais longa para a humidade baixa, onde estão os seus 12 outliers.
 
 A RH chega a 100,16 %, com 55 observações acima de 100 %, o que não é fisicamente esperado. O dataset não documenta a causa; a explicação mais provável é ruído do sensor.
 
