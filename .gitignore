@@ -11,8 +11,3 @@ __pycache__/
 
 # macOS
 .DS_Store
-
-# Figuras geradas pelo script (a pasta fica no repositório, vazia)
-figures/*
-!figures/.gitkeep
-!figures/temas_graficos.md
