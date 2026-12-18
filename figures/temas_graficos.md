@@ -41,9 +41,8 @@ Cada tipo de gráfico tem a sua subpasta. Os ficheiros chamam-se `NN_descricao.p
 
 | Pasta | Tipo de gráfico | Figuras |
 | --- | --- | --- |
-| `boxplots/` | boxplot | `01_boxplot_at` … `01_boxplot_pe`, `13_variabilidade_rmse_sementes` |
-| `histograms/` | histograma | `02_histograma_at` … `02_histograma_pe` |
-| `heatmaps/` | mapa de calor | `03_matriz_correlacoes` |
-| `surfaces/` | superfície 3D e curvas de nível | `04_superficie_e_curvas_de_nivel_de_j` |
-| `line_charts/` | gráfico de linhas | `05_cortes_de_j_em_theta_zero` a `12_comparacao_gd_sgd_mini_batch` |
-| `scatter_plots/` | gráfico de dispersão | `14_observado_vs_previsto_teste`, `15_residuos_teste` |
+| `boxplots/` | boxplot | `01_boxplot_at` … `01_boxplot_pe`, `12_variabilidade_rmse_sementes` |
+| `heatmaps/` | mapa de calor | `02_matriz_correlacoes` |
+| `surfaces/` | superfície 3D e curvas de nível | `03_superficie_e_curvas_de_nivel_de_j` |
+| `line_charts/` | gráfico de linhas | `04_cortes_de_j_em_theta_zero` a `11_comparacao_gd_sgd_mini_batch` |
+| `scatter_plots/` | gráfico de dispersão | `13_observado_vs_previsto_teste`, `14_residuos_teste` |

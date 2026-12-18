@@ -25,7 +25,6 @@
 6. [Solução](#solução)
    - [Preparação e validação do dataset](#preparação-e-validação-do-dataset)
    - [Análise das estatísticas descritivas](#análise-estatísticas-descritivas)
-   - [Histogramas](#histogramas)
    - [Correlação com a PE](#correlação-com-a-pe)
    - [Correlação entre as variáveis explicativas](#correlação-entre-as-variáveis-explicativas)
    - [Divisão treino / validação / teste](#divisão-treino--validação--teste)
@@ -145,7 +144,7 @@ Calculamos as estatísticas descritivas, as distribuições das 5 variáveis e a
 </tr>
 </table>
 
-Os boxplots e a curtose mostram cinco pontos fortes:
+Os boxplots e a curtose mostram seis pontos fortes:
 
 - **Escalas muito diferentes.** O AP concentra-se perto de 1013 mbar, enquanto o AT, o V e a RH ficam entre 0 e 100. A média do AP é 51,56 vezes a do AT. Com esta diferença, um passo adequado para um peso pode ser grande demais para outro, e por isso a A4 padroniza os dados.
 - **O AP quase não varia.** A caixa do AP (de Q1 a Q3) tem só 8,16 mbar, e a razão desvio/média é 0,0059, contra 0,1992 a 0,3792 nas outras explicativas. Sem padronização, a coluna do AP fica quase proporcional à coluna de 1s do termo independente b, e o efeito de b mistura-se com o do peso do AP.
@@ -155,22 +154,14 @@ Os boxplots e a curtose mostram cinco pontos fortes:
   - **AT, V e PE são platicúrticas** ($k$ = −1,04, −1,44 e −1,05). A distribuição ao fundo dos boxplots é larga e tem dois picos, que achatam a forma. O V é a variável mais achatada.
   - **AP é mesocúrtica** ($k$ = 0,09), a mais próxima da normal, com um só pico. Os seus 88 outliers não vêm de caudas pesadas, mas de a caixa ser muito estreita, o que encurta os bigodes.
   - **RH é ligeiramente platicúrtica** ($k$ = −0,44). Tem um só pico e uma cauda mais longa para a humidade baixa, onde estão os seus 12 outliers.
+- **A distribuição ao fundo mostra formas que a média e a mediana escondem.**
+  - **AT e PE têm dois picos**: no AT, perto de 14 °C e de 25 °C (o maior); na PE, perto de 440 MW (o maior) e de 465 MW. Os picos principais ficam em lados opostos da escala, a temperatura nos valores altos e a energia nos baixos, o que é coerente com a correlação negativa entre as duas (−0,9481).
+  - **O V tem um pico estreito** perto de 41 cm Hg e uma zona larga entre 60 e 72 cm Hg. Há 13 observações entre 25,36 e 27,2 cm Hg, separadas das restantes, que começam acima de 32,8 cm Hg.
+  - **O AP tem um só pico**, perto de 1013 mbar.
+  - **A RH concentra-se entre 60 % e 90 %**, com uma cauda à esquerda até 25,56 %.
+  - A regressão linear não exige variáveis com distribuição normal, por isso nenhuma destas formas impede o ajuste.
 
 A RH chega a 100,16 %, com 55 observações acima de 100 %, o que não é fisicamente esperado. O dataset não documenta a causa; a explicação mais provável é ruído do sensor.
-
-### Histogramas
-
-O AT e a PE têm dois picos. No AT, o pico maior está perto de 25 °C e o menor perto de 14 °C. Na PE, o maior está perto de 440 MW e o segundo perto de 465 MW. A média e a mediana do `describe()` não mostram esta forma.
-
-Os picos principais do AT e da PE ficam em lados opostos da escala: a temperatura concentra-se nos valores altos e a energia nos baixos. Isto é coerente com a correlação negativa entre as duas variáveis (−0,9481).
-
-O V tem um pico estreito perto de 41 cm Hg e uma zona larga entre 60 e 72 cm Hg. Há 13 observações entre 25,36 e 27,2 cm Hg, separadas das restantes, que começam acima de 32,8 cm Hg.
-
-O AP tem um único pico, perto de 1013 mbar, e é a variável mais simétrica.
-
-O RH concentra-se entre 60 % e 90 %, com uma cauda à esquerda até 25,56 %. À direita, termina perto de 100 %, o limite físico da humidade relativa.
-
-A regressão linear não exige variáveis com distribuição normal, por isso estas formas não impedem o ajuste.
 
 ### Correlação com a PE
 
