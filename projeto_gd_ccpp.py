@@ -109,6 +109,63 @@ explotatoria = explotatoria.round(4)
 
 print(explotatoria)
 
+# %%
+# Um boxplot por variável, com as estatísticas descritivas por baixo do gráfico.
+# Bigodes pela regra de Tukey (1,5·IQR); os pontos fora deles são os outliers.
+CORES_VARIAVEIS = {"AT": "#e09b00",   # amarelo
+                   "V": "#e4572e",    # laranja avermelhado
+                   "AP": "#7d5a8c",   # roxo acinzentado
+                   "RH": "#257de0",   # azul
+                   "PE": "#008a17"}   # verde
+UNIDADES = {"AT": "°C", "V": "cm Hg", "AP": "mbar", "RH": "%", "PE": "MW"}
+NOMES_VARIAVEIS = {"AT": "Temperatura ambiente", "V": "Vácuo de exaustão",
+                   "AP": "Pressão ambiente", "RH": "Humidade relativa",
+                   "PE": "Produção líquida de energia elétrica"}
+
+for c in ["AT", "V", "AP", "RH", "PE"]:
+    cor = CORES_VARIAVEIS[c]
+    estat_c = explotatoria.loc[c]
+    iqr = estat_c["75%"] - estat_c["25%"]
+    n_outliers = int(((df[c] < estat_c["25%"] - 1.5 * iqr) | (df[c] > estat_c["75%"] + 1.5 * iqr)).sum())
+
+    fig, eixo = plt.subplots(figsize=(9, 3.4))
+    eixo.boxplot([df[c]], vert=False, widths=0.5, whis=1.5, patch_artist=True,
+                 boxprops=dict(facecolor=cor + "33", edgecolor=cor, linewidth=1.5),
+                 medianprops=dict(color=cor, linewidth=2.5),
+                 whiskerprops=dict(color=cor, linewidth=1.5),
+                 capprops=dict(color=cor, linewidth=1.5),
+                 flierprops=dict(marker="o", markersize=5, markerfacecolor="none",
+                                 markeredgecolor=cor, alpha=0.7))
+    eixo.scatter([estat_c["mean"]], [1], marker="D", s=45, color="#191919",
+                 edgecolor="white", linewidth=1.5, zorder=3)
+    # Legenda só da média e dos outliers, na margem direita.
+    eixo.legend(handles=[
+        plt.Line2D([], [], marker="D", linestyle="none", markersize=7,
+                   color="#191919", markeredgecolor="white", label="média"),
+        plt.Line2D([], [], marker="o", linestyle="none", markersize=6,
+                   markerfacecolor="none", markeredgecolor=cor, label="outlier")],
+        loc="upper left", bbox_to_anchor=(1.01, 1), frameon=False,
+        fontsize=9.5, labelcolor="#666666", handletextpad=0.4)
+
+    eixo.set_title(f"{c} - {NOMES_VARIAVEIS[c]}", loc="left", fontsize=13,
+                   color="#191919", fontweight="bold", pad=10)
+    eixo.set_yticks([])
+    eixo.set_ylim(0.6, 1.4)
+    for lado in ("top", "right", "left"):
+        eixo.spines[lado].set_visible(False)
+    eixo.spines["bottom"].set_color("#666666")
+    eixo.tick_params(colors="#666666", labelsize=10)
+    eixo.grid(axis="x", color="#e6e6e6", linewidth=0.8)
+    eixo.set_axisbelow(True)
+    eixo.set_xlabel(UNIDADES[c], color="#666666", fontsize=10)
+    eixo.text(0, -0.24,
+              f"média {estat_c['mean']:.2f}    desvio-padrão {estat_c['std']:.2f}    amplitude {estat_c['amplitude']:.2f}\n"
+              f"mín {estat_c['min']:.2f}    Q1 {estat_c['25%']:.2f}    mediana {estat_c['50%']:.2f}    "
+              f"Q3 {estat_c['75%']:.2f}    máx {estat_c['max']:.2f}\n"
+              f"outliers (regra 1,5·IQR): {n_outliers}    N = {int(estat_c['count'])}",
+              transform=eixo.transAxes, va="top", fontsize=9.5, color="#666666", linespacing=1.6)
+    guardar_e_mostrar(f"01_boxplot_{c.lower()}")
+
 
 # %% Conclusões das estatísticas descritivas
 
@@ -121,7 +178,7 @@ for i in df.columns:
     plt.title(f"Distribuição de {i}")
     plt.xlabel(f"{i} ({unidades[i]})")
     plt.ylabel("Número de observações")
-    guardar_e_mostrar(f"01_histograma_{i.lower()}")
+    guardar_e_mostrar(f"02_histograma_{i.lower()}")
 
 
 # %% Conclusões dos histogramas
@@ -176,7 +233,7 @@ for linha in range(len(nomes)):
         plt.text(coluna, linha, f"{valor:.2f}", ha="center", va="center")
 
 plt.title("Matriz de correlações")
-guardar_e_mostrar("02_matriz_correlacoes")
+guardar_e_mostrar("03_matriz_correlacoes")
 
 
 # %% Correlação com a PE · Correlação entre as variáveis explicativas
@@ -525,7 +582,7 @@ for linha, (titulo, Xtil, theta_ref, largura_b, largura_ap) in enumerate(versoes
     fig.colorbar(curvas, ax=ax2d, label="J")
 
 plt.tight_layout()
-guardar_e_mostrar("03_superficie_e_curvas_de_nivel_de_j")
+guardar_e_mostrar("04_superficie_e_curvas_de_nivel_de_j")
 
 
 # %% Visualização de J em ℝ³
@@ -579,7 +636,7 @@ for k in range(5):
 eixos[0].set_ylabel("ΔJ = J(θ) − J(0)")
 eixos[0].legend()
 plt.tight_layout()
-guardar_e_mostrar("04_cortes_de_j_em_theta_zero")
+guardar_e_mostrar("05_cortes_de_j_em_theta_zero")
 
 
 # %% Cortes de J no ponto de partida θ = 0
@@ -1151,7 +1208,7 @@ for eixo, (nome, tamanho_lote, epocas_maximas, taxas) in zip(eixos_B1, variantes
 
 figura_B1.suptitle("B1 · Efeito da taxa de aprendizagem em cada variante (dados padronizados; média de 5 sementes no mini-batch e no SGD)")
 figura_B1.tight_layout()
-guardar_e_mostrar("05_taxa_aprendizagem_padronizado")
+guardar_e_mostrar("06_taxa_aprendizagem_padronizado")
 
 
 # %%
@@ -1215,7 +1272,7 @@ eixo_B1pb.set_ylabel("J (treino)")
 eixo_B1pb.legend()
 eixo_B1pb.grid(True, which="both", alpha=0.3)
 figura_B1pb.tight_layout()
-guardar_e_mostrar("06_padronizado_vs_bruto")
+guardar_e_mostrar("07_padronizado_vs_bruto")
 
 # Grelha de η nos dados brutos para as três variantes. O limite teórico é
 # η < 2/λmax ≈ 1,9e-6; o último valor fica de propósito acima dele.
@@ -1303,7 +1360,7 @@ for eixo, (nome, tamanho_lote, epocas_maximas) in zip(eixos_bruto, variantes_bru
 
 figura_bruto.suptitle("B1 · Taxa de aprendizagem nos dados brutos, nas três variantes")
 figura_bruto.tight_layout()
-guardar_e_mostrar("07_taxa_aprendizagem_bruto")
+guardar_e_mostrar("08_taxa_aprendizagem_bruto")
 
 
 # %% Conclusões da taxa de aprendizagem
@@ -1406,7 +1463,7 @@ for eixo, titulo, rotulo_x, escala_x in [
 
 figura_B2.suptitle("B2 · Mesma taxa, lotes diferentes: por época vs por atualização")
 figura_B2.tight_layout()
-guardar_e_mostrar("08_dimensao_mini_batch")
+guardar_e_mostrar("09_dimensao_mini_batch")
 
 
 # %% Conclusões da dimensão do mini-batch
@@ -1499,7 +1556,7 @@ for eixo, (nome, tamanho_lote, taxa, epocas_maximas) in zip(eixos_B3, variantes_
 
 figura_B3.suptitle("B3 · Convexidade: inicializações diferentes, mesmo mínimo")
 figura_B3.tight_layout()
-guardar_e_mostrar("09_inicializacao")
+guardar_e_mostrar("10_inicializacao")
 
 
 # %% Conclusões da inicialização
@@ -1592,7 +1649,7 @@ eixo_B4_zoom.grid(True, alpha=0.3)
 
 figura_B4.suptitle("B4 · η constante vs decaimento (SGD, 5 sementes)")
 figura_B4.tight_layout()
-guardar_e_mostrar("10_decaimento_taxa_aprendizagem")
+guardar_e_mostrar("11_decaimento_taxa_aprendizagem")
 
 
 # %% Conclusões do decaimento
@@ -1697,7 +1754,7 @@ for eixo, titulo, rotulo_x, escala_x in [
 
 figura_B5.suptitle("B5 · GD vs mini-batch vs SGD (semente 0): a escala muda a leitura")
 figura_B5.tight_layout()
-guardar_e_mostrar("11_comparacao_gd_sgd_mini_batch")
+guardar_e_mostrar("12_comparacao_gd_sgd_mini_batch")
 
 
 # %%
@@ -1754,7 +1811,7 @@ eixo_B6a.set_ylabel("RMSE validação (MW)")
 eixo_B6a.legend()
 eixo_B6a.grid(True, alpha=0.3)
 figura_B6a.tight_layout()
-guardar_e_mostrar("12_variabilidade_rmse_sementes")
+guardar_e_mostrar("13_variabilidade_rmse_sementes")
 
 
 # %%
@@ -1772,7 +1829,7 @@ eixo_B6b.set_ylabel("PE previsto (MW)")
 eixo_B6b.legend()
 eixo_B6b.grid(True, alpha=0.3)
 figura_B6b.tight_layout()
-guardar_e_mostrar("13_observado_vs_previsto_teste")
+guardar_e_mostrar("14_observado_vs_previsto_teste")
 
 
 # %%
@@ -1799,7 +1856,7 @@ figura_B6c.suptitle(
     f"desvio-padrão = {residuos_teste.std():.3f} MW)"
 )
 figura_B6c.tight_layout()
-guardar_e_mostrar("14_residuos_teste")
+guardar_e_mostrar("15_residuos_teste")
 
 
 # %%

@@ -1,0 +1,38 @@
+# Temas dos gráficos
+
+Cores e estilo padronizados para as figuras geradas por [`projeto_gd_ccpp.py`](../projeto_gd_ccpp.py). As figuras são gravadas nesta pasta, em PNG (150 dpi), ao correr o script.
+
+## Cor de cada variável
+
+Cada variável do CCPP tem sempre a mesma cor, em todos os gráficos onde aparece sozinha. No código, as cores estão em `CORES_VARIAVEIS`.
+
+| Variável | Nome | Unidade | Cor | Hex |
+| :---: | --- | :---: | --- | :---: |
+| AT | Temperatura ambiente | °C | amarelo | `#e09b00` |
+| V | Vácuo de exaustão | cm Hg | laranja avermelhado | `#e4572e` |
+| AP | Pressão ambiente | mbar | roxo acinzentado | `#7d5a8c` |
+| RH | Humidade relativa | % | azul | `#257de0` |
+| PE | Produção líquida de energia elétrica | MW | verde | `#008a17` |
+
+## Cores neutras
+
+| Uso | Hex |
+| --- | :---: |
+| Títulos, média (◆) | `#191919` |
+| Eixos, unidades, textos de apoio | `#666666` |
+| Grelha | `#e6e6e6` |
+| Fundo | `#ffffff` |
+
+## Estilo dos boxplots (`01_boxplot_*.png`)
+
+- Título por cima, alinhado à esquerda, no formato `sigla - nome` (por exemplo, `AT - Temperatura ambiente`).
+- Caixa de Q1 a Q3 com a cor da variável e preenchimento a 20 % de opacidade (sufixo `33` no hex); a mediana é um traço mais grosso na mesma cor.
+- Bigodes pela regra de Tukey (1,5·IQR); os outliers são círculos vazios na cor da variável.
+- A média é um losango ◆ escuro com contorno branco.
+- Só a grelha vertical; sem as margens de cima, da direita e da esquerda.
+- Legenda só da média (◆) e dos outliers (○), na margem direita, fora do gráfico.
+- Por baixo da unidade: média, desvio-padrão, amplitude, mínimo, Q1, mediana, Q3, máximo, número de outliers e N.
+
+## Nomes dos ficheiros
+
+`NN_descricao.png`, numerados pela ordem em que aparecem no trabalho (`01_boxplot_at.png`, `02_histograma_at.png`, …, `15_residuos_teste.png`).
