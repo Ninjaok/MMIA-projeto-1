@@ -329,31 +329,29 @@ A tabela-resumo fecha o trabalho: nos dados padronizados, GD, mini-batch e SGD i
 
 ## Plano de Trabalho
 
-O trabalho está dividido em três partes. A Parte A prepara os dados e implementa os algoritmos, a Parte B usa essa base nas experiências e a Parte C junta tudo e fecha o trabalho.
+| Aluno | Foco |
+| :---: | --- |
+| Artur | Dados, fundamentação teórica e implementação de raiz |
+| Luan | Exploração de hiperparâmetros e comparação experimental |
+| Artur e Luan | Integração, validação e conclusões |
 
-| Parte | Quem | Secções | Foco |
-| :---: | :---: | :---: | --- |
-| A | Artur | A1–A8 | Dados, fundamentação teórica e implementação de raiz |
-| B | Luan | B1–B6 | Exploração de hiperparâmetros e comparação experimental |
-| C | Artur e Luan | C1–C2 | Integração, validação e conclusões |
-
-| Aluno | Secção | Responsabilidade |
-| :---: | :---: | --- |
-| Artur | A1 | **Carregar os dados:** ler o dataset CCPP, confirmar N = 9568 e a ausência de valores em falta, e analisar as linhas duplicadas |
-| Artur | A2 | **Análise exploratória:** estatísticas descritivas, histogramas das cinco variáveis e matriz de correlações; identificar as diferenças de escala e o seu efeito na otimização |
-| Artur | A3 | **Divisão dos dados:** separar treino, validação e teste (70 / 15 / 15 %) de forma reprodutível, com a semente 42 |
-| Artur | A4 | **Padronização e matriz X̃:** padronizar as variáveis explicativas com μ e σ do treino e construir X̃, com a coluna de 1s, nas versões bruta e padronizada |
-| Artur | A5 | **Fundamentação teórica:** deduzir o gradiente e a Hessiana de J, provar a convexidade e discutir a unicidade do mínimo |
-| Artur | A6 | **Solução de referência θ\*:** calcular θ\* por decomposição QR, confirmar com `lstsq` e analisar os valores próprios da Hessiana e o número de condição κ |
-| Artur | A7 | **Implementação de GD, SGD e mini-batch:** uma função de treino em NumPy, sem otimizadores prontos, com taxa de aprendizagem, épocas, inicialização, tamanho do lote, embaralhamento e semente |
-| Artur | A8 | **Critérios de paragem e métricas:** paragem pela variação de J e pela norma do gradiente; métricas MSE, RMSE, R² e ‖θ − θ\*‖ |
-| Luan | B1 | **Taxa de aprendizagem:** comparar pelo menos cinco valores de η, com e sem padronização, e relacionar a convergência e a divergência com o limite η < 2/λmax |
-| Luan | B2 | **Dimensão do mini-batch:** comparar B ∈ {1, 8, 32, 128, N_treino} em épocas, atualizações, tempo, J final, erro de validação e variabilidade |
-| Luan | B3 | **Inicialização:** comparar θ₀ = 0 com inicializações aleatórias pequena e grande, à luz da convexidade |
-| Luan | B4 | **Decaimento da taxa de aprendizagem:** comparar η constante com ηₖ = η₀ / (1 + γk) em rapidez, estabilidade e validação |
-| Luan | B5 | **Comparação experimental:** evolução de J por época, por atualização e por tempo; métricas em treino, validação e teste com 5 sementes (média, desvio-padrão, melhor e pior) |
-| Luan | B6 | **Resultados obrigatórios:** boxplots entre sementes, observado vs previsto no teste, análise dos resíduos e tabela-resumo final |
-| Artur e Luan | C1 | **Integração e validação:** juntar as partes e garantir que o código corre do início ao fim, sem alterações manuais |
-| Artur e Luan | C2 | **Conclusões:** síntese dos resultados e redação final do relatório e do README |
+| Aluno | Responsabilidade |
+| :---: | --- |
+| Artur | **Carregar os dados:** ler o dataset CCPP, confirmar N = 9568 e a ausência de valores em falta, e analisar as linhas duplicadas |
+| Artur | **Análise exploratória:** estatísticas descritivas, histogramas das cinco variáveis e matriz de correlações; identificar as diferenças de escala e o seu efeito na otimização |
+| Artur | **Divisão dos dados:** separar treino, validação e teste (70 / 15 / 15 %) de forma reprodutível, com a semente 42 |
+| Artur | **Padronização e matriz X̃:** padronizar as variáveis explicativas com μ e σ do treino e construir X̃, com a coluna de 1s, nas versões bruta e padronizada |
+| Artur | **Fundamentação teórica:** deduzir o gradiente e a Hessiana de J, provar a convexidade e discutir a unicidade do mínimo |
+| Artur | **Solução de referência θ\*:** calcular θ\* por decomposição QR, confirmar com `lstsq` e analisar os valores próprios da Hessiana e o número de condição κ |
+| Artur | **Implementação de GD, SGD e mini-batch:** uma função de treino em NumPy, sem otimizadores prontos, com taxa de aprendizagem, épocas, inicialização, tamanho do lote, embaralhamento e semente |
+| Artur | **Critérios de paragem e métricas:** paragem pela variação de J e pela norma do gradiente; métricas MSE, RMSE, R² e ‖θ − θ\*‖ |
+| Luan | **Taxa de aprendizagem:** comparar pelo menos cinco valores de η, com e sem padronização, e relacionar a convergência e a divergência com o limite η < 2/λmax |
+| Luan | **Dimensão do mini-batch:** comparar B ∈ {1, 8, 32, 128, N_treino} em épocas, atualizações, tempo, J final, erro de validação e variabilidade |
+| Luan | **Inicialização:** comparar θ₀ = 0 com inicializações aleatórias pequena e grande, à luz da convexidade |
+| Luan | **Decaimento da taxa de aprendizagem:** comparar η constante com ηₖ = η₀ / (1 + γk) em rapidez, estabilidade e validação |
+| Luan | **Comparação experimental:** evolução de J por época, por atualização e por tempo; métricas em treino, validação e teste com 5 sementes (média, desvio-padrão, melhor e pior) |
+| Luan | **Resultados obrigatórios:** boxplots entre sementes, observado vs previsto no teste, análise dos resíduos e tabela-resumo final |
+| Artur e Luan | **Integração e validação:** juntar as partes e garantir que o código corre do início ao fim, sem alterações manuais |
+| Artur e Luan | **Conclusões:** síntese dos resultados e redação final do relatório e do README |
 
 ## Conclusão
