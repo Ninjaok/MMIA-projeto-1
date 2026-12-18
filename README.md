@@ -11,7 +11,7 @@
 **Repositório:** [MMIA-projeto-1](https://github.com/Ninjaok/MMIA-projeto-1)  
 **Curso:** [Mestrado em Matemática Aplicada para a Indústria](https://www.isel.pt/curso/mestrado/mestrado-em-matematica-aplicada-para-industria)  
 **Unidade Curricular:** [MMIA - Métodos Matemáticos em Inteligência Artificial](https://www.isel.pt/mmai/metodos-matematicos-em-inteligencia-artificial)  
-**Professor:** [Luís Silva](https://www.isel.pt/docentes/luis-manuel-ferreira-da-silva)
+**Professor:** [Luís Silva](https://www.isel.pt/docentes/luis-manuel-ferreira-da-silva)  
 **Semestre:** 2026/2027 - 1.º ano, 1.º semestre
 
 ## Índice
@@ -19,13 +19,13 @@
 1. [Elementos da Equipa](#elementos-da-equipa)
 2. [Palavras-Chave](#palavras-chave)
 3. [Descrição](#descrição)
-4. [Objetivo](#objetivo)
-5. [Como Executar o Projeto](#como-executar-o-projeto)
+4. [Como Executar o Projeto](#como-executar-o-projeto)
    - [Windows](#windows)
    - [Linux / macOS](#linux--macos)
+5. [Objetivo](#objetivo)
 6. [Solução](#solução)
    - **Dados**
-     - [Preparação do dataset](#preparação-do-dataset)
+     - [Preparação e validação do dataset](#preparação-e-validação-do-dataset)
      - [Análise exploratória](#análise-exploratória): [Histogramas](#histogramas) · [Correlação com a PE](#correlação-com-a-pe) · [Correlação entre explicativas](#correlação-entre-as-variáveis-explicativas)
      - [Divisão treino / validação / teste](#divisão-treino--validação--teste)
      - [Padronização e matriz X̃](#padronização-e-matriz-x̃)
@@ -51,7 +51,7 @@
 ## Elementos da Equipa
 
 - [Luan Ribeiro](https://github.com/Ninjaok) - 54993
-- [Artur Albuquerque](https://github.com/Artur-Albuquerque) - 55793
+- [Artur Albuquerque](https://www.linkedin.com/in/artur-albuquerque/) - 55793
 
 ## Palavras-Chave
 
@@ -101,11 +101,9 @@ Adicionalmente, procura-se avaliar a influência dos diferentes hiperparâmetros
 
 ## Solução
 
-### Preparação do dataset
+### Preparação e validação do dataset
 
 Carregamos o dataset CCPP e confirmamos que N = 9568 e que não há valores em falta.
-
-**Conclusões do carregamento e da validação.**
 
 Os dados vêm da primeira folha do ficheiro original Folds5x2_pp.xlsx, exportada para [`data/dados_ccpp.csv`](data/dados_ccpp.csv). Segundo o README do dataset, as cinco folhas têm as mesmas observações por ordens diferentes, por isso basta uma. A tabela tem 9568 linhas e 5 colunas (AT, V, AP, RH e PE), como indica o enunciado. Nenhuma coluna tem valores em falta.
 
@@ -693,7 +691,7 @@ Neste problema, com 6698 exemplos e 5 parâmetros, o GD com dados padronizados �
 
 1. **Aggarwal, C. C.** (2020). *Linear Algebra and Optimization for Machine Learning*. Springer. Livro de referência da unidade curricular, usado sobretudo nos capítulos de álgebra linear, valores próprios e otimização.
 2. **Bishop, C. M.** (2006). *Pattern Recognition and Machine Learning*. Springer. Capítulo 3, sobre modelos de regressão linear.
-3. **Silva, L.** (2026). *Métodos Matemáticos em Inteligência Artificial*: slides das aulas. ISEL, Departamento de Matemática.
-4. **Silva, L.** (2026). *Fichas de exercícios de Métodos Matemáticos em Inteligência Artificial*. ISEL, Departamento de Matemática.
+3. [Silva, L.](https://www.isel.pt/docentes/luis-manuel-ferreira-da-silva) (2026). *Métodos Matemáticos em Inteligência Artificial*: slides das aulas. ISEL, Departamento de Matemática.
+4. [Silva, L.](https://www.isel.pt/docentes/luis-manuel-ferreira-da-silva) (2026). *Fichas de exercícios de Métodos Matemáticos em Inteligência Artificial*. ISEL, Departamento de Matemática.
 5. **Tüfekci, P. e Kaya, H.** (2014). *Combined Cycle Power Plant* [conjunto de dados]. UCI Machine Learning Repository. Disponível em <https://doi.org/10.24432/C5002N>.
-6. **Tüfekci, P.** (2014). Prediction of full load electrical power output of a base load operated combined cycle power plant using machine learning methods. *International Journal of Electrical Power & Energy Systems*, 60, 126–140.
+6. **Tüfekci, P.** (2014). Prediction of full load electrical power output of a base load operated combined cycle power plant using machine learning methods. *International Journal of Electrical Power & Energy Systems*, 60, 126-140.
