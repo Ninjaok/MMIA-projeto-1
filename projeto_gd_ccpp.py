@@ -136,6 +136,8 @@ def tipo_curtose(k, tolerancia=0.25):
     return "mesocúrtica"
 
 
+import matplotlib.colors
+
 for c in ["AT", "V", "AP", "RH", "PE"]:
     cor = CORES_VARIAVEIS[c]
     estat_c = explotatoria.loc[c]
@@ -151,8 +153,12 @@ for c in ["AT", "V", "AP", "RH", "PE"]:
     densidade = np.exp(-0.5 * ((grelha[:, None] - valores_c[None, :]) / largura) ** 2).sum(axis=1)
     densidade = 0.75 * densidade / densidade.max()          # altura máxima da curva
     # Só para cima, a partir da base do gráfico (sem espelho).
-    eixo.fill_between(grelha, 0.6, 0.6 + densidade, color="#d9d9d9",
-                      alpha=0.6, linewidth=0, zorder=0)
+    # Preenchimento num tom claro da cor da variável (mistura com branco) com alpha 0,7,
+    # e contorno a cinzento.
+    rgb = np.array(matplotlib.colors.to_rgb(cor))
+    cor_clara = tuple(rgb + (1 - rgb) * 0.6) + (0.7,)
+    eixo.fill_between(grelha, 0.6, 0.6 + densidade, color=cor_clara, linewidth=0, zorder=0)
+    eixo.plot(grelha, 0.6 + densidade, color="#999999", linewidth=1.2, zorder=1)
     eixo.boxplot([df[c]], vert=False, widths=0.5, whis=1.5, patch_artist=True, zorder=2,
                  boxprops=dict(facecolor=cor + "33", edgecolor=cor, linewidth=1.5),
                  medianprops=dict(color=cor, linewidth=2.5),
@@ -168,7 +174,7 @@ for c in ["AT", "V", "AP", "RH", "PE"]:
                    color="#191919", markeredgecolor="white", label="média"),
         plt.Line2D([], [], marker="o", linestyle="none", markersize=6,
                    markerfacecolor="none", markeredgecolor=cor, label="outlier"),
-        plt.Rectangle((0, 0), 1, 1, facecolor="#d9d9d9", alpha=0.6, label="distribuição")],
+        plt.Rectangle((0, 0), 1, 1, facecolor=cor_clara, edgecolor="#999999", label="distribuição")],
         loc="upper right", bbox_to_anchor=(1, -0.445), ncol=3, frameon=False,
         fontsize=9.5, labelcolor="#666666", handletextpad=0.4, columnspacing=1.2,
         borderaxespad=0, borderpad=0)
