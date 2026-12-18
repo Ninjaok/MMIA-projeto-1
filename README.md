@@ -55,7 +55,15 @@
 
 ## Palavras-Chave
 
-Gradient Descent (GD); Stochastic Gradient Descent (SGD); Mini-batch Gradient Descent; Linear Regression; Convex Optimization; Data Preprocessing; Model Evaluation; Python; NumPy; Pandas; Matplotlib.
+**Optimization:** Gradient Descent (GD); Stochastic Gradient Descent (SGD); Mini-batch Gradient Descent; Convex Optimization; Strict Convexity; Learning Rate; Learning Rate Decay; Stopping Criteria; Convergence Analysis.
+
+**Linear Algebra:** Least Squares; Normal Equations; QR Decomposition; Back Substitution; Moore-Penrose Pseudoinverse; Eigenvalues and Eigenvectors; Spectral Theorem; Positive Definite Matrices; Condition Number; Matrix Rank.
+
+**Calculus:** Gradient; Hessian Matrix; Matrix Calculus; Chain Rule; Quadratic Functions.
+
+**Statistics and Machine Learning:** Linear Regression; Mean Squared Error (MSE); Root Mean Squared Error (RMSE); Coefficient of Determination (R²); Correlation; Feature Standardization; Train/Validation/Test Split; Hyperparameter Tuning; Residual Analysis; Model Evaluation.
+
+**Tools:** Python; NumPy; Pandas; Matplotlib.
 
 ## Descrição
 
