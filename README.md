@@ -17,12 +17,13 @@
 
 1. [Elementos da Equipa](#elementos-da-equipa)
 2. [Palavras-Chave](#palavras-chave)
-3. [Descrição](#descrição)
-4. [Como Executar o Projeto](#como-executar-o-projeto)
+3. [Tecnologias Utilizadas](#tecnologias-utilizadas)
+4. [Descrição](#descrição)
+5. [Como Executar o Projeto](#como-executar-o-projeto)
    - [Windows](#windows)
    - [Linux / macOS](#linux--macos)
-5. [Objetivo](#objetivo)
-6. [Solução](#solução)
+6. [Objetivo](#objetivo)
+7. [Solução](#solução)
    - **Dados**
      - [Preparação e validação do dataset](#preparação-e-validação-do-dataset)
      - [Análise exploratória](#análise-exploratória): [Histogramas](#histogramas) · [Correlação com a PE](#correlação-com-a-pe) · [Correlação entre explicativas](#correlação-entre-as-variáveis-explicativas)
@@ -43,9 +44,9 @@
      - [Resultados obrigatórios](#resultados-obrigatórios)
    - **Integração**
      - [Integração e validação](#integração-e-validação)
-7. [Plano de Trabalho](#plano-de-trabalho)
-8. [Conclusão](#conclusão)
-9. [Referências](#referências)
+8. [Plano de Trabalho](#plano-de-trabalho)
+9. [Conclusão](#conclusão)
+10. [Referências](#referências)
 
 ## Elementos da Equipa
 
@@ -69,7 +70,7 @@ O projeto corre localmente, sem Google Colab nem Jupyter. Todo o código está e
   <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
   <img alt="NumPy" src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white">
   <img alt="Pandas" src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white">
-  <img alt="Matplotlib" src="https://img.shields.io/badge/Matplotlib-11557C?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2Ij4KPGcgZmlsbD0ibm9uZSI%2BCjxjaXJjbGUgY3g9IjEyOCIgY3k9IjEyOCIgcj0iMTEyIiBmaWxsPSIjZmZmIi8%2BCjxnIHN0cm9rZT0iI2U2ZTZlNiIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSIgc3Ryb2tlLXdpZHRoPSIyIj4KPHBhdGggZD0iTTEyOCAxMjhoMTA1TTEyOCAxMjhsNzQuMi03NC4yTTEyOCAxMjhWMjNNMTI4IDEyOCA1My44IDUzLjhNMTI4IDEyOEgyM00xMjggMTI4bC03NC4yIDc0LjJNMTI4IDEyOHYxMDVNMTI4IDEyOGw3NC4yIDc0LjJNMTM5LjcgMTI4YTExLjcgMTEuNyAwIDEgMC0yMy40IDAgMTEuNyAxMS43IDAgMCAwIDIzLjQgMCIvPgo8cGF0aCBkPSJNMTY0IDEyOGEzNiAzNiAwIDEgMC03MiAwIDM2IDM2IDAgMCAwIDcyIDAiLz4KPHBhdGggZD0iTTE4NyAxMjhhNTkgNTkgMCAxIDAtMTE4IDAgNTkgNTkgMCAwIDAgMTE4IDAiLz4KPHBhdGggZD0iTTIxMCAxMjhhODIgODIgMCAxIDAtMTY0IDAgODIgODIgMCAwIDAgMTY0IDAiLz4KPC9nPgo8ZyBvcGFjaXR5PSIuNiI%2BCjxwYXRoIGZpbGw9IiNmZjY4MDAiIGQ9Im0xMDcuOCAzNiAuMS43IDIwLjggOTEuMS0xLjMuNy01OS45LTcxLjgtLjUtLjYuNi0uNUE5NCA5NCAwIDAgMSAxMDcgMzYuMXoiLz4KPHBhdGggZmlsbD0iI2ZmYzQwMCIgZD0ibTU0IDkxLjUuNi4zIDczLjcgMzUuNS0uMiAxLjQtODAuNSAxNC42LS43LjItLjEtLjhhODMgODMgMCAwIDEgNi44LTUwLjV6Ii8%2BCjxwYXRoIGZpbGw9IiMyOWZmY2UiIGQ9Im0xMjcuNyAxMjcuMy43IDEuM0w5MCAxNTUuMmwtLjYuNS0uNC0uNmE0OCA0OCAwIDAgMS0zLjgtNi41bC0uMy0uNy43LS4zeiIvPgo8cGF0aCBmaWxsPSIjN2RmZjdhIiBkPSJtMTI4LjcgMTI3LjkgOS44IDU3LjYuMi43LS44LjJhNTkgNTkgMCAwIDEtMjMtLjdsLS44LS4yLjItLjcgMTMtNTd6Ii8%2BCjxwYXRoIGZpbGw9IiNmZjY4MDAiIGQ9Im0xMjguNSAxMjcuNCA3My43IDU3LjUuNi40LS41LjZhOTQgOTQgMCAwIDEtMTUuNSAxNS44bC0uNi41LS41LS42LTU4LjMtNzMuMXoiLz4KPHBhdGggZmlsbD0iIzAwNGNmZiIgZD0ibTE1MC43IDExOS44LjIuN2EyNCAyNCAwIDAgMSAxLjIgNy41di44aC0yMy42bC4xLTEuOCAyMS40LTd6Ii8%2BCjxwYXRoIGZpbGw9IiNjZWZmMjkiIGQ9Im0xNTIuMiA2MS40LjcuMmE3MSA3MSAwIDAgMSAxOS4zIDExbC42LjUtLjUuNS00My43IDU0LjktMS4zLS44IDI0LjYtNjUuNnoiLz4KPC9nPgo8ZyBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuNyI%2BCjxwYXRoIGQ9Im0xMDcuOCAzNiAuMS43IDIwLjggOTEuMS0xLjMuNy01OS45LTcxLjgtLjUtLjYuNi0uNUE5NCA5NCAwIDAgMSAxMDcgMzYuMXptLTEuMiAxLjctLjMuMWE5MyA5MyAwIDAgMC0zNy43IDE5bC41LS41IDU3LjUgNjguOHoiLz4KPHBhdGggZD0ibTU0IDkxLjUuNi4zIDczLjcgMzUuNS0uMiAxLjQtODAuNSAxNC42LS43LjItLjEtLjhhODMgODMgMCAwIDEgNi44LTUwLjV6bS42IDJ2LjJhODEgODEgMCAwIDAtNi40IDQ4Ljh2LS44bDc3LjQtMTR6Ii8%2BCjxwYXRoIGQ9Im0xMjcuNyAxMjcuMy43IDEuM0w5MCAxNTUuMmwtLjYuNS0uNC0uNmE0OCA0OCAwIDAgMS0zLjgtNi41bC0uMy0uNy43LS4zem0tOCA1LjVMODcgMTQ4LjZ2LjJsLjkgMS42LjQuNyAyIDMuMS0uNC0uNnoiLz4KPHBhdGggZD0ibTEyOC43IDEyOC45IDkuOCA1Ny42LjIuNy0uOC4yYTU5IDU5IDAgMCAxLTIzLS43bC0uOC0uMi4yLS43IDEzLTU3em0tLjggNC0xMiA1Mi41aC4ycTQuNiAxIDkuMyAxLjJoMXE1LjcuMyAxMS4zLS43aC0uOHoiLz4KPHBhdGggZD0ibTEyOC41IDEyNy40IDczLjcgNTcuNS42LjQtLjUuNmE5NCA5NCAwIDAgMS0xNS41IDE1LjhsLS42LjUtLjUtLjYtNTguMy03My4xem00IDUgNTQgNjcuNi4zLS4ycTMuMy0yLjcgNi4zLTUuN2wuOS0uOXEzLjgtMy45IDcuMi04LjJsLS41LjZ6Ii8%2BCjxwYXRoIGQ9Im0xNTAuNyAxMTkuOC4yLjdhMjQgMjQgMCAwIDEgMS4yIDcuNXYuOEgxMjhsLS4yLTEuNUwxNTAgMTIwem0tMSAyLTE3IDUuNGgxOGwtLjEtLjRxMC0uOS0uMi0xLjh2LS41bC0uNS0yLjR6Ii8%2BCjxwYXRoIGQ9Im0xNTIuMiA2MS40LjcuMmE3MSA3MSAwIDAgMSAxOS4zIDExbC42LjUtLjUuNS00My43IDU0LjktMS4zLS44IDI0LjYtNjUuNnptLjkgMi0yMi43IDYwLjQgNDAuMy01MC41LS4yLS4yYTY5IDY5IDAgMCAwLTcuNC01bC0uOS0uNGE2OSA2OSAwIDAgMC05LjgtNC43eiIvPgo8L2c%2BCjxjaXJjbGUgY3g9IjEyOCIgY3k9IjEyOCIgcj0iMyIgZmlsbD0iIzRjNGM0YyIvPgo8cGF0aCBzdHJva2U9IiMxMTU1N2MiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTIzMyAxMjhhMTA1IDEwNSAwIDEgMC0yMTAgMCAxMDUgMTA1IDAgMCAwIDIxMCAwIi8%2BCjwvZz4KPC9zdmc%2BCg%3D%3D">
+  <img alt="Matplotlib" src="https://img.shields.io/badge/Matplotlib-11557C?style=flat-square">
   <img alt="Git" src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white">
   <img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white">
 
@@ -109,27 +110,50 @@ Adicionalmente, procura-se avaliar a influência dos diferentes hiperparâmetros
 
 ### Preparação e validação do dataset
 
-Carregamos o dataset CCPP e confirmamos que N = 9568 e que não há valores em falta.
+Carregámos o dataset CCPP e confirmámos que contém **N = 9568 observações**, sem valores em falta. Os dados foram obtidos a partir da primeira folha do ficheiro original [`Folds5x2_pp.xlsx`](data/Folds5x2_pp.xlsx), tendo sido posteriormente exportados para [`data/dados_ccpp.csv`](data/dados_ccpp.csv).
 
-Os dados vêm da primeira folha do ficheiro original Folds5x2_pp.xlsx, exportada para [`data/dados_ccpp.csv`](data/dados_ccpp.csv). Segundo o README do dataset, as cinco folhas têm as mesmas observações por ordens diferentes, por isso basta uma. A tabela tem 9568 linhas e 5 colunas (AT, V, AP, RH e PE), como indica o enunciado. Nenhuma coluna tem valores em falta.
+Durante o processo de validação, identificámos **41 linhas duplicadas**, correspondentes a aproximadamente **0,43% das observações**. Estas linhas apresentam valores idênticos nas cinco colunas. Verificámos ainda que não existem observações com valores iguais nas variáveis AT, V, AP e RH, mas com valores diferentes na variável PE.
 
-Há 41 linhas duplicadas (0,43 % das observações). Cada uma repete outra nas cinco colunas, e não há linhas com AT, V, AP e RH iguais e PE diferente. Mantivemos as duplicadas porque o enunciado fixa N = 9568 e porque removê-las altera as médias e os desvios-padrão em menos de 0,03.
+Optámos por **não remover as observações duplicadas**, uma vez que, de acordo com o enunciado, a sua remoção altera as médias e os desvios-padrão em menos de 0,03. Esta variação é considerada pouco significativa, pelo que a manutenção de todas as observações não compromete de forma relevante os resultados da análise.
 
 Fontes: [enunciado](documents/enunciado_trabalho_computacional.pdf), secção 2; dados [[5]](#referências).
 
-### Análise exploratória
+### Análise Estatísticas Descritivas
 
 Calculamos as estatísticas descritivas, as distribuições das 5 variáveis e a matriz de correlações. Depois identificamos as diferenças de escala e as suas consequências para a otimização.
 
-**Conclusões das estatísticas descritivas.**
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="figures/boxplots/01_boxplot_ap.png" width="100%">
+    </td>
+    <td width="50%" valign="top">
+      <img src="figures/boxplots/01_boxplot_at.png" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="figures/boxplots/01_boxplot_v.png" width="100%">
+    </td>
+    <td width="50%" valign="top">
+      <img src="figures/boxplots/01_boxplot_rh.png" width="100%">
+    </td>
+  </tr>
+<tr>
+  <td colspan="2" align="center" valign="top">
+    <img src="figures/boxplots/01_boxplot_pe.png" width="50%">
+  </td>
+</tr>
+</table>
 
-As quatro variáveis explicativas têm escalas muito diferentes. A média do AP (1013,2591 mbar) é 51,56 vezes a do AT (19,6512 °C).
+Os boxplots mostram quatro pontos fortes:
 
-O AP varia pouco em relação à média. O desvio-padrão é 5,9388 e a razão desvio/média é 0,0059, contra valores entre 0,1992 e 0,3792 nas outras explicativas. Sem padronização, a coluna do AP fica quase proporcional à coluna de 1s que a A4 junta aos dados para o termo independente b. Torna-se então difícil separar o efeito de b do efeito do peso do AP.
+- **Escalas muito diferentes.** O AP concentra-se perto de 1013 mbar, enquanto o AT, o V e a RH ficam entre 0 e 100. A média do AP é 51,56 vezes a do AT. Com esta diferença, um passo adequado para um peso pode ser grande demais para outro, e por isso a A4 padroniza os dados.
+- **O AP quase não varia.** A caixa do AP (de Q1 a Q3) tem só 8,16 mbar, e a razão desvio/média é 0,0059, contra 0,1992 a 0,3792 nas outras explicativas. Sem padronização, a coluna do AP fica quase proporcional à coluna de 1s do termo independente b, e o efeito de b mistura-se com o do peso do AP.
+- **Poucos outliers.** Só o AP (88: 15 abaixo e 73 acima) e a RH (12, todos de humidade baixa) os têm. O AT, o V e a PE não têm nenhum. Ao todo são 100 observações, cerca de 1 % dos dados.
+- **Distribuições sem grande assimetria.** Em todas as variáveis a média fica perto da mediana, com uma diferença máxima de 2,82 MW na PE.
 
-Com estas diferenças de escala, um tamanho de passo adequado para um peso pode ser demasiado grande para outro. Por isso, a A4 padroniza os dados.
-
-O RH atinge 100,16 %, e 55 observações estão acima de 100 %. Uma humidade relativa acima de 100 % não é fisicamente esperada. O dataset não documenta a causa; a explicação mais provável é ruído do sensor.
+A RH chega a 100,16 %, com 55 observações acima de 100 %, o que não é fisicamente esperado. O dataset não documenta a causa; a explicação mais provável é ruído do sensor.
 
 ### Histogramas
 
