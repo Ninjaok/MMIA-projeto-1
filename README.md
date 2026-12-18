@@ -28,21 +28,21 @@
 7. [Correlações](#correlações)
    - [Correlação com a PE](#correlação-com-a-pe)
 8. [Divisão do dataset](#divisão-do-dataset)
-9. [Padronização e matriz X̃](#padronização-e-matriz-x̃)
-10. [Gradiente, Hessiana e convexidade](#fundamentação-teórica)
-11. [Solução de referência θ\*](#solução-de-referência-θ)
-12. [Implementação de GD, SGD e mini-batch](#implementação-de-gd-sgd-e-mini-batch)
-13. [Critérios de paragem e métricas](#critérios-de-paragem-e-métricas)
-14. [Taxa de aprendizagem](#taxa-de-aprendizagem-com-e-sem-padronização)
-15. [Dimensão do mini-batch](#dimensão-do-mini-batch)
-16. [Inicialização](#inicialização)
-17. [Decaimento da taxa de aprendizagem](#decaimento-da-taxa-de-aprendizagem)
-18. [Comparação experimental](#comparação-experimental)
-19. [Resultados obrigatórios](#resultados-obrigatórios)
-20. [Integração e validação](#integração-e-validação)
-21. [Conclusão](#conclusão)
-22. [Plano de Trabalho](#plano-de-trabalho)
-23. [Referências](#referências)
+   - [Padronização e matriz X̃](#padronização-e-matriz-x̃)
+9. [Gradiente, Hessiana e convexidade](#fundamentação-teórica)
+10. [Solução de referência θ\*](#solução-de-referência-θ)
+11. [Implementação de GD, SGD e mini-batch](#implementação-de-gd-sgd-e-mini-batch)
+12. [Critérios de paragem e métricas](#critérios-de-paragem-e-métricas)
+13. [Taxa de aprendizagem](#taxa-de-aprendizagem-com-e-sem-padronização)
+14. [Dimensão do mini-batch](#dimensão-do-mini-batch)
+15. [Inicialização](#inicialização)
+16. [Decaimento da taxa de aprendizagem](#decaimento-da-taxa-de-aprendizagem)
+17. [Comparação experimental](#comparação-experimental)
+18. [Resultados obrigatórios](#resultados-obrigatórios)
+19. [Integração e validação](#integração-e-validação)
+20. [Conclusão](#conclusão)
+21. [Plano de Trabalho](#plano-de-trabalho)
+22. [Referências](#referências)
 
 ## Elementos da Equipa
 
@@ -296,7 +296,9 @@ Fontes: [enunciado](documents/enunciado_trabalho_computacional.pdf), secções 2
 
 ### Fundamentação teórica
 
-Esta secção responde às cinco alíneas do enunciado:
+Esta secção responde às cinco alíneas do enunciado. As provas completas, passo a passo e com um exemplo de controlo, estão em [`documents/fundamentacao_derivacao.md`](documents/fundamentacao_derivacao.md).
+
+As cinco alíneas:
 
 1. ∇_w J(w,b) e ∂J/∂b
 2. ∇J(θ) na forma matricial

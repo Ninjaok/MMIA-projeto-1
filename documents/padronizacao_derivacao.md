@@ -8,7 +8,7 @@ Este documento guarda a construção matemática da secção [Padronização e m
 
 Nenhuma transformação junta dois passos. Se te perderes, procura o último **T** que percebeste e continua a partir daí.
 
-**Exemplo de controlo.** Cada resultado geral é testado num exemplo pequeno, o mesmo do documento do A6: uma só variável explicativa com três observações,
+**Exemplo de controlo.** Cada resultado geral é testado num exemplo pequeno, o mesmo de [`fundamentacao_derivacao.md`](fundamentacao_derivacao.md): uma só variável explicativa com três observações,
 
 $$
 x = \begin{bmatrix}1\\2\\3\end{bmatrix},\qquad \tilde X_{\text{bruta}} = \begin{bmatrix}1&1\\1&2\\1&3\end{bmatrix},\qquad N = 3.
@@ -34,7 +34,7 @@ Os números do CCPP vêm do conjunto de treino ($N = 6698$), calculados com o c�
 | $\tilde X_{\text{bruta}}$ | matriz aumentada com as variáveis originais: colunas $(\mathbf 1, x_{\cdot 1}, \dots, x_{\cdot p})$ | $6698 \times 5$ |
 | $\tilde X_{\text{pad}}$ | matriz aumentada com as variáveis padronizadas: colunas $(\mathbf 1, z_{\cdot 1}, \dots, z_{\cdot p})$ | $6698 \times 5$ |
 | $\theta = (b, w_1, \dots, w_p)$ | parâmetros (termo independente e pesos) | 5 números |
-| $H = \frac{1}{N}\tilde X^\top \tilde X$ | Hessiana de $J$ (provada no A6) | $5 \times 5$ |
+| $H = \frac{1}{N}\tilde X^\top \tilde X$ | Hessiana de $J$ (provada em [`fundamentacao_derivacao.md`](fundamentacao_derivacao.md#5-alínea-3-a-hessiana), T15 e T16) | $5 \times 5$ |
 | $R$ | matriz de correlações das variáveis explicativas no treino | $4 \times 4$ |
 | $\kappa = \lambda_{\max}/\lambda_{\min}$ | número de condição de $H$ | |
 
@@ -285,7 +285,7 @@ As duas linhas coincidem em todas as casas decimais. ✓
 
 ## 8. Prova: com dados padronizados, a Hessiana é a matriz de correlações
 
-A Hessiana de $J$ é $H = \frac{1}{N}\tilde X^\top \tilde X$ (provado no A6). A entrada $(j, k)$ é o produto interno das colunas $j$ e $k$ dividido por $N$.
+A Hessiana de $J$ é $H = \frac{1}{N}\tilde X^\top \tilde X$ (provado em [`fundamentacao_derivacao.md`](fundamentacao_derivacao.md#5-alínea-3-a-hessiana), T15 e T16). A entrada $(j, k)$ é o produto interno das colunas $j$ e $k$ dividido por $N$.
 
 ### T11 · Entrada $(0, 0)$: coluna de 1s com ela própria
 
@@ -391,4 +391,4 @@ No A6 mostrámos que, no GD, o erro em cada direção própria evolui como $c_{k
 | Com dados padronizados, $H = \begin{bmatrix} 1 & 0 \\ 0 & R \end{bmatrix}$: $b$ desacopla-se dos pesos | T11 a T14 |
 | $\kappa$ passa de $4{,}41 \times 10^{10}$ para 23,84, e o limite de $\eta$ de $1{,}93 \times 10^{-6}$ para 0,82 | T15 e secção 9 |
 
-Fontes: [enunciado](enunciado_trabalho_computacional.pdf), secções 2 e 5.3; Aggarwal [[1]](../README.md#referências), secções 2.9 (matrizes mal condicionadas) e 4.5.5; documento de derivação do A6 (gradiente e Hessiana de $J$).
+Fontes: [enunciado](enunciado_trabalho_computacional.pdf), secções 2 e 5.3; Aggarwal [[1]](../README.md#referências), secções 2.9 (matrizes mal condicionadas) e 4.5.5; [`fundamentacao_derivacao.md`](fundamentacao_derivacao.md) (gradiente e Hessiana de $J$).

@@ -9,8 +9,8 @@ Fórmulas usadas no [README](../README.md) do projeto MMIA-projeto-1, numeradas 
 | [F01](#f01-coeficiente-de-correlação-de-pearson) | Coeficiente de correlação de Pearson | [Correlações](../README.md#correlações) |
 | [F02](#f02-banda-de-predição-de-95-) | Banda de predição de 95 % | [Correlação com a PE](../README.md#correlação-com-a-pe) |
 | [F03](#f03-tamanhos-dos-conjuntos-de-treino-validação-e-teste) | Tamanhos dos conjuntos de treino, validação e teste | [Divisão do dataset](../README.md#divisão-do-dataset) |
-| [F04](#f04-padronização-com-a-média-e-o-desvio-padrão-do-treino) | Padronização com a média e o desvio-padrão do treino | [Conclusões da padronização e da matriz X̃](../README.md#conclusões-da-padronização-e-da-matriz-x̃) |
-| [F05](#f05-matriz-x̃-e-vetor-de-parâmetros-θ) | Matriz X̃ e vetor de parâmetros θ | [Conclusões da padronização e da matriz X̃](../README.md#conclusões-da-padronização-e-da-matriz-x̃) |
+| [F04](#f04-padronização-com-a-média-e-o-desvio-padrão-do-treino) | Padronização com a média e o desvio-padrão do treino | [Padronização e matriz X̃](../README.md#padronização-e-matriz-x̃) |
+| [F05](#f05-matriz-x̃-e-vetor-de-parâmetros-θ) | Matriz X̃ e vetor de parâmetros θ | [Padronização e matriz X̃](../README.md#padronização-e-matriz-x̃) |
 | [F06](#f06-função-de-custo-jw-b) | Função de custo J(w, b) | [Fundamentação teórica](../README.md#fundamentação-teórica) |
 | [F07](#f07-função-de-custo-na-forma-matricial) | Função de custo na forma matricial | [Fundamentação teórica](../README.md#fundamentação-teórica) |
 | [F08](#f08-derivadas-parciais-de-j) | Derivadas parciais de J | [Fundamentação teórica](../README.md#fundamentação-teórica) |
@@ -88,7 +88,7 @@ $$
 \mu_j = \frac{1}{N}\sum_{i=1}^{N} x_{ij}, \qquad \sigma_j = \sqrt{\frac{1}{N}\sum_{i=1}^{N}\left(x_{ij} - \mu_j\right)^2}, \qquad x_{ij}^{\text{pad}} = \frac{x_{ij} - \mu_j}{\sigma_j}
 $$
 
-Usada em: [Conclusões da padronização e da matriz X̃](../README.md#conclusões-da-padronização-e-da-matriz-x̃).
+Usada em: [Padronização e matriz X̃](../README.md#padronização-e-matriz-x̃).
 
 ### F05: Matriz X̃ e vetor de parâmetros θ
 
@@ -96,7 +96,7 @@ $$
 \tilde X = \begin{bmatrix} 1 & AT_1 & V_1 & AP_1 & RH_1 \\ \vdots & \vdots & \vdots & \vdots & \vdots \\ 1 & AT_N & V_N & AP_N & RH_N \end{bmatrix} \in \mathbb{R}^{N \times 5}, \qquad \theta = \begin{bmatrix} b \\ w_1 \\ w_2 \\ w_3 \\ w_4 \end{bmatrix} \in \mathbb{R}^{5}
 $$
 
-Usada em: [Conclusões da padronização e da matriz X̃](../README.md#conclusões-da-padronização-e-da-matriz-x̃).
+Usada em: [Padronização e matriz X̃](../README.md#padronização-e-matriz-x̃).
 
 
 ## Fundamentação teórica
