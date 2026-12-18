@@ -172,14 +172,6 @@ $$r_{xy} = \frac{\sum_i (x_i - \bar x)(y_i - \bar y)}{\sqrt{\sum_i (x_i - \bar x
 
 Perto de 1, as duas variáveis sobem juntas; perto de −1, quando uma sobe a outra desce; perto de 0, não há relação linear. A matriz de correlações das cinco variáveis, calculada nas 9568 observações, é:
 
-| | AT | V | AP | RH | PE |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| **AT** | 1,0000 | 0,8441 | −0,5075 | −0,5425 | −0,9481 |
-| **V** | 0,8441 | 1,0000 | −0,4135 | −0,3122 | −0,8698 |
-| **AP** | −0,5075 | −0,4135 | 1,0000 | 0,0996 | 0,5184 |
-| **RH** | −0,5425 | −0,3122 | 0,0996 | 1,0000 | 0,3898 |
-| **PE** | −0,9481 | −0,8698 | 0,5184 | 0,3898 | 1,0000 |
-
 <table>
   <tr>
     <td align="center">
@@ -198,6 +190,25 @@ A tabela classifica a correlação de cada variável explicativa com a PE. O qua
 | V | −0,8698 | 0,757 | forte negativa |
 | AP | 0,5184 | 0,269 | moderada positiva |
 | RH | 0,3898 | 0,152 | moderada positiva |
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="figures/scatter_plots/03_correlacao_pe_at.png" width="100%">
+    </td>
+    <td width="50%" valign="top">
+      <img src="figures/scatter_plots/03_correlacao_pe_v.png" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="figures/scatter_plots/03_correlacao_pe_ap.png" width="100%">
+    </td>
+    <td width="50%" valign="top">
+      <img src="figures/scatter_plots/03_correlacao_pe_rh.png" width="100%">
+    </td>
+  </tr>
+</table>
 
 - **AT é a variável com a relação linear mais forte** com a energia produzida: quando a temperatura sobe, a PE tende a descer. Sozinha, explica cerca de 90 % da variação da PE. Os boxplots mostram o mesmo: os picos principais do AT e da PE ficam em lados opostos da escala, a temperatura nos valores altos e a energia nos baixos.
 - **V tem uma relação do mesmo sentido, um pouco mais fraca**, e explica cerca de 76 % da variação da PE.

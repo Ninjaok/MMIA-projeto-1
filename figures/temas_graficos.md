@@ -35,14 +35,21 @@ Cada variável do CCPP tem sempre a mesma cor, em todos os gráficos onde aparec
 - Legenda da média (◆), dos outliers (○) e da distribuição, por baixo do gráfico, alinhada à direita na linha dos outliers.
 - Por baixo da unidade: média, desvio-padrão, amplitude, curtose (com o tipo), mínimo, Q1, mediana, Q3, máximo, número de outliers e N, no formato **rótulo:** valor (rótulo em negrito, valor normal).
 
+## Estilo da dispersão PE vs explicativas (`03_correlacao_pe_*.png`)
+
+- Uma figura por variável explicativa (AT, V, AP e RH), com o título `Correlação de PE - Produção líquida de energia elétrica e <sigla> - <nome>`.
+- Pontos na cor da variável (`CORES_VARIAVEIS`), tamanho 6, alpha 0,25, para mostrar a densidade.
+- Reta dos mínimos quadrados a preto (`#191919`).
+- Por baixo do gráfico, no formato **rótulo:** valor: correlação com PE, r² e classificação; na linha de baixo, à direita, a legenda da reta.
+
 ## Organização das pastas
 
 Cada tipo de gráfico tem a sua subpasta. Os ficheiros chamam-se `NN_descricao.png`, numerados pela ordem em que aparecem no trabalho.
 
 | Pasta | Tipo de gráfico | Figuras |
 | --- | --- | --- |
-| `boxplots/` | boxplot | `01_boxplot_at` … `01_boxplot_pe`, `12_variabilidade_rmse_sementes` |
+| `boxplots/` | boxplot | `01_boxplot_at` … `01_boxplot_pe`, `13_variabilidade_rmse_sementes` |
 | `heatmaps/` | mapa de calor | `02_matriz_correlacoes` |
-| `surfaces/` | superfície 3D e curvas de nível | `03_superficie_e_curvas_de_nivel_de_j` |
-| `line_charts/` | gráfico de linhas | `04_cortes_de_j_em_theta_zero` a `11_comparacao_gd_sgd_mini_batch` |
-| `scatter_plots/` | gráfico de dispersão | `13_observado_vs_previsto_teste`, `14_residuos_teste` |
+| `surfaces/` | superfície 3D e curvas de nível | `04_superficie_e_curvas_de_nivel_de_j` |
+| `line_charts/` | gráfico de linhas | `05_cortes_de_j_em_theta_zero` a `12_comparacao_gd_sgd_mini_batch` |
+| `scatter_plots/` | gráfico de dispersão | `03_correlacao_pe_at` … `03_correlacao_pe_rh`, `14_observado_vs_previsto_teste`, `15_residuos_teste` |

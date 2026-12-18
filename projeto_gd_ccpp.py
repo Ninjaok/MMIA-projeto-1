@@ -271,6 +271,53 @@ plt.title("Matriz de correlações")
 guardar_e_mostrar("heatmaps/02_matriz_correlacoes")
 
 
+# %%
+# Dispersão da PE contra cada variável explicativa (uma figura por variável),
+# com a reta dos mínimos quadrados. Os pontos usam a cor da variável (CORES_VARIAVEIS).
+for c in ["AT", "V", "AP", "RH"]:
+    cor = CORES_VARIAVEIS[c]
+    x, y = df[c].to_numpy(), df["PE"].to_numpy()
+    r = matriz_corr.loc[c, "PE"]
+    declive, ordenada = np.polyfit(x, y, 1)
+    grelha_x = np.array([x.min(), x.max()])
+
+    fig, eixo = plt.subplots(figsize=(9, 5.5))
+    eixo.scatter(x, y, s=6, color=cor, alpha=0.25, linewidths=0, zorder=2)
+    eixo.plot(grelha_x, declive * grelha_x + ordenada, color="#191919", linewidth=2, zorder=3)
+
+    eixo.set_title(f"Correlação de PE - {NOMES_VARIAVEIS['PE']} e {c} - {NOMES_VARIAVEIS[c]}",
+                   loc="left", fontsize=12, color="#191919", fontweight="bold", pad=10)
+    for lado in ("top", "right"):
+        eixo.spines[lado].set_visible(False)
+    for lado in ("bottom", "left"):
+        eixo.spines[lado].set_color("#666666")
+    eixo.tick_params(colors="#666666", labelsize=10)
+    eixo.grid(color="#e6e6e6", linewidth=0.8)
+    eixo.set_axisbelow(True)
+    eixo.set_xlabel(f"{c} ({UNIDADES[c]})", color="#666666", fontsize=10)
+    eixo.set_ylabel("PE (MW)", color="#666666", fontsize=10)
+
+    # Por baixo do gráfico: correlação com a PE, r² e classificação (rótulo em negrito),
+    # e a legenda da reta na linha de baixo, à direita.
+    forca = "forte" if abs(r) >= 0.7 else ("moderada" if abs(r) >= 0.3 else "fraca")
+    sentido = "positiva" if r > 0 else "negativa"
+    anterior = None
+    for rotulo, valor in [("correlação com PE:", f"{r:.3f}"), ("r²:", f"{r ** 2:.3f}"),
+                          ("classificação:", f"{forca} {sentido}")]:
+        for texto, peso in ((rotulo, "bold"), (" " + valor + "    ", "normal")):
+            if anterior is None:
+                anterior = eixo.text(0, -0.16, texto, transform=eixo.transAxes, va="top",
+                                     fontsize=10, color="#666666", fontweight=peso)
+            else:
+                anterior = eixo.annotate(texto, xy=(1, 0), xycoords=anterior, va="bottom",
+                                         fontsize=10, color="#666666", fontweight=peso)
+    eixo.legend(handles=[plt.Line2D([], [], color="#191919", linewidth=2,
+                                    label="reta dos mínimos quadrados")],
+                loc="upper right", bbox_to_anchor=(1, -0.215), frameon=False, fontsize=10,
+                labelcolor="#666666", borderaxespad=0, borderpad=0)
+    guardar_e_mostrar(f"scatter_plots/03_correlacao_pe_{c.lower()}")
+
+
 # %% Correlação com a PE · Correlação entre as variáveis explicativas
 
 
@@ -617,7 +664,7 @@ for linha, (titulo, Xtil, theta_ref, largura_b, largura_ap) in enumerate(versoes
     fig.colorbar(curvas, ax=ax2d, label="J")
 
 plt.tight_layout()
-guardar_e_mostrar("surfaces/03_superficie_e_curvas_de_nivel_de_j")
+guardar_e_mostrar("surfaces/04_superficie_e_curvas_de_nivel_de_j")
 
 
 # %% Visualização de J em ℝ³
@@ -671,7 +718,7 @@ for k in range(5):
 eixos[0].set_ylabel("ΔJ = J(θ) − J(0)")
 eixos[0].legend()
 plt.tight_layout()
-guardar_e_mostrar("line_charts/04_cortes_de_j_em_theta_zero")
+guardar_e_mostrar("line_charts/05_cortes_de_j_em_theta_zero")
 
 
 # %% Cortes de J no ponto de partida θ = 0
@@ -1243,7 +1290,7 @@ for eixo, (nome, tamanho_lote, epocas_maximas, taxas) in zip(eixos_B1, variantes
 
 figura_B1.suptitle("B1 · Efeito da taxa de aprendizagem em cada variante (dados padronizados; média de 5 sementes no mini-batch e no SGD)")
 figura_B1.tight_layout()
-guardar_e_mostrar("line_charts/05_taxa_aprendizagem_padronizado")
+guardar_e_mostrar("line_charts/06_taxa_aprendizagem_padronizado")
 
 
 # %%
@@ -1307,7 +1354,7 @@ eixo_B1pb.set_ylabel("J (treino)")
 eixo_B1pb.legend()
 eixo_B1pb.grid(True, which="both", alpha=0.3)
 figura_B1pb.tight_layout()
-guardar_e_mostrar("line_charts/06_padronizado_vs_bruto")
+guardar_e_mostrar("line_charts/07_padronizado_vs_bruto")
 
 # Grelha de η nos dados brutos para as três variantes. O limite teórico é
 # η < 2/λmax ≈ 1,9e-6; o último valor fica de propósito acima dele.
@@ -1395,7 +1442,7 @@ for eixo, (nome, tamanho_lote, epocas_maximas) in zip(eixos_bruto, variantes_bru
 
 figura_bruto.suptitle("B1 · Taxa de aprendizagem nos dados brutos, nas três variantes")
 figura_bruto.tight_layout()
-guardar_e_mostrar("line_charts/07_taxa_aprendizagem_bruto")
+guardar_e_mostrar("line_charts/08_taxa_aprendizagem_bruto")
 
 
 # %% Conclusões da taxa de aprendizagem
@@ -1498,7 +1545,7 @@ for eixo, titulo, rotulo_x, escala_x in [
 
 figura_B2.suptitle("B2 · Mesma taxa, lotes diferentes: por época vs por atualização")
 figura_B2.tight_layout()
-guardar_e_mostrar("line_charts/08_dimensao_mini_batch")
+guardar_e_mostrar("line_charts/09_dimensao_mini_batch")
 
 
 # %% Conclusões da dimensão do mini-batch
@@ -1591,7 +1638,7 @@ for eixo, (nome, tamanho_lote, taxa, epocas_maximas) in zip(eixos_B3, variantes_
 
 figura_B3.suptitle("B3 · Convexidade: inicializações diferentes, mesmo mínimo")
 figura_B3.tight_layout()
-guardar_e_mostrar("line_charts/09_inicializacao")
+guardar_e_mostrar("line_charts/10_inicializacao")
 
 
 # %% Conclusões da inicialização
@@ -1684,7 +1731,7 @@ eixo_B4_zoom.grid(True, alpha=0.3)
 
 figura_B4.suptitle("B4 · η constante vs decaimento (SGD, 5 sementes)")
 figura_B4.tight_layout()
-guardar_e_mostrar("line_charts/10_decaimento_taxa_aprendizagem")
+guardar_e_mostrar("line_charts/11_decaimento_taxa_aprendizagem")
 
 
 # %% Conclusões do decaimento
@@ -1789,7 +1836,7 @@ for eixo, titulo, rotulo_x, escala_x in [
 
 figura_B5.suptitle("B5 · GD vs mini-batch vs SGD (semente 0): a escala muda a leitura")
 figura_B5.tight_layout()
-guardar_e_mostrar("line_charts/11_comparacao_gd_sgd_mini_batch")
+guardar_e_mostrar("line_charts/12_comparacao_gd_sgd_mini_batch")
 
 
 # %%
@@ -1846,7 +1893,7 @@ eixo_B6a.set_ylabel("RMSE validação (MW)")
 eixo_B6a.legend()
 eixo_B6a.grid(True, alpha=0.3)
 figura_B6a.tight_layout()
-guardar_e_mostrar("boxplots/12_variabilidade_rmse_sementes")
+guardar_e_mostrar("boxplots/13_variabilidade_rmse_sementes")
 
 
 # %%
@@ -1864,7 +1911,7 @@ eixo_B6b.set_ylabel("PE previsto (MW)")
 eixo_B6b.legend()
 eixo_B6b.grid(True, alpha=0.3)
 figura_B6b.tight_layout()
-guardar_e_mostrar("scatter_plots/13_observado_vs_previsto_teste")
+guardar_e_mostrar("scatter_plots/14_observado_vs_previsto_teste")
 
 
 # %%
@@ -1891,7 +1938,7 @@ figura_B6c.suptitle(
     f"desvio-padrão = {residuos_teste.std():.3f} MW)"
 )
 figura_B6c.tight_layout()
-guardar_e_mostrar("scatter_plots/14_residuos_teste")
+guardar_e_mostrar("scatter_plots/15_residuos_teste")
 
 
 # %%
