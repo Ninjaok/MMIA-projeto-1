@@ -274,6 +274,8 @@ guardar_e_mostrar("heatmaps/02_matriz_correlacoes")
 # %%
 # Dispersão da PE contra cada variável explicativa (uma figura por variável),
 # com a reta dos mínimos quadrados. Os pontos usam a cor da variável (CORES_VARIAVEIS).
+from matplotlib.offsetbox import AnnotationBbox, DrawingArea, HPacker, TextArea, VPacker
+
 for c in ["AT", "V", "AP", "RH"]:
     cor = CORES_VARIAVEIS[c]
     x, y = df[c].to_numpy(), df["PE"].to_numpy()
@@ -283,10 +285,11 @@ for c in ["AT", "V", "AP", "RH"]:
 
     fig, eixo = plt.subplots(figsize=(9, 5.5))
     eixo.scatter(x, y, s=6, color=cor, alpha=0.25, linewidths=0, zorder=2)
-    eixo.plot(grelha_x, declive * grelha_x + ordenada, color="#191919", linewidth=2, zorder=3)
+    eixo.plot(grelha_x, declive * grelha_x + ordenada, color=CORES_VARIAVEIS["PE"],
+              linewidth=2, zorder=3)   # reta na cor da PE
 
-    eixo.set_title(f"Correlação de PE - {NOMES_VARIAVEIS['PE']} e {c} - {NOMES_VARIAVEIS[c]}",
-                   loc="left", fontsize=12, color="#191919", fontweight="bold", pad=10)
+    eixo.set_title(f"Correlação de PE - {NOMES_VARIAVEIS['PE']}\ne {c} - {NOMES_VARIAVEIS[c]}",
+                   loc="center", fontsize=13.8, color="#191919", fontweight="bold", pad=18)
     for lado in ("top", "right"):
         eixo.spines[lado].set_visible(False)
     for lado in ("bottom", "left"):
@@ -297,24 +300,24 @@ for c in ["AT", "V", "AP", "RH"]:
     eixo.set_xlabel(f"{c} ({UNIDADES[c]})", color="#666666", fontsize=10)
     eixo.set_ylabel("PE (MW)", color="#666666", fontsize=10)
 
-    # Por baixo do gráfico: correlação com a PE, r² e classificação (rótulo em negrito),
-    # e a legenda da reta na linha de baixo, à direita.
+    # Por baixo do gráfico, centrado: correlação com a PE, r² e classificação
+    # (rótulo em negrito, valor normal) e, na linha seguinte, a legenda da reta.
     forca = "forte" if abs(r) >= 0.7 else ("moderada" if abs(r) >= 0.3 else "fraca")
     sentido = "positiva" if r > 0 else "negativa"
-    anterior = None
+    pedacos = []
     for rotulo, valor in [("correlação com PE:", f"{r:.3f}"), ("r²:", f"{r ** 2:.3f}"),
                           ("classificação:", f"{forca} {sentido}")]:
-        for texto, peso in ((rotulo, "bold"), (" " + valor + "    ", "normal")):
-            if anterior is None:
-                anterior = eixo.text(0, -0.16, texto, transform=eixo.transAxes, va="top",
-                                     fontsize=10, color="#666666", fontweight=peso)
-            else:
-                anterior = eixo.annotate(texto, xy=(1, 0), xycoords=anterior, va="bottom",
-                                         fontsize=10, color="#666666", fontweight=peso)
-    eixo.legend(handles=[plt.Line2D([], [], color="#191919", linewidth=2,
-                                    label="reta dos mínimos quadrados")],
-                loc="upper right", bbox_to_anchor=(1, -0.215), frameon=False, fontsize=10,
-                labelcolor="#666666", borderaxespad=0, borderpad=0)
+        pedacos.append(TextArea(rotulo, textprops=dict(fontsize=10, color="#666666", fontweight="bold")))
+        pedacos.append(TextArea(valor + "   ", textprops=dict(fontsize=10, color="#666666")))
+    linha_dados = HPacker(children=pedacos, align="baseline", pad=0, sep=4)
+    traco = DrawingArea(26, 10)
+    traco.add_artist(plt.Line2D([0, 26], [5, 5], color=CORES_VARIAVEIS["PE"], linewidth=2))
+    linha_legenda = HPacker(children=[traco, TextArea("reta dos mínimos quadrados",
+                                      textprops=dict(fontsize=10, color="#666666"))],
+                            align="center", pad=0, sep=6)
+    bloco = VPacker(children=[linha_dados, linha_legenda], align="center", pad=0, sep=8)
+    eixo.add_artist(AnnotationBbox(bloco, (0.5, -0.14), xycoords="axes fraction",
+                                   box_alignment=(0.5, 1), frameon=False))
     guardar_e_mostrar(f"scatter_plots/03_correlacao_pe_{c.lower()}")
 
 

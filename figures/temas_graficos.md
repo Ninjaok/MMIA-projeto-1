@@ -37,10 +37,11 @@ Cada variável do CCPP tem sempre a mesma cor, em todos os gráficos onde aparec
 
 ## Estilo da dispersão PE vs explicativas (`03_correlacao_pe_*.png`)
 
-- Uma figura por variável explicativa (AT, V, AP e RH), com o título `Correlação de PE - Produção líquida de energia elétrica e <sigla> - <nome>`.
+- Uma figura por variável explicativa (AT, V, AP e RH).
+- Título centrado, a negrito, 15 % maior (13,8 pt), quebrado em duas linhas antes da segunda variável: `Correlação de PE - Produção líquida de energia elétrica` / `e <sigla> - <nome>`, com espaço por baixo.
 - Pontos na cor da variável (`CORES_VARIAVEIS`), tamanho 6, alpha 0,25, para mostrar a densidade.
-- Reta dos mínimos quadrados a preto (`#191919`).
-- Por baixo do gráfico, no formato **rótulo:** valor: correlação com PE, r² e classificação; na linha de baixo, à direita, a legenda da reta.
+- Reta dos mínimos quadrados na cor da PE (`#008a17`).
+- Por baixo do gráfico, centrado: correlação com PE, r² e classificação (**rótulo:** valor) e, na linha seguinte, a legenda da reta.
 
 ## Organização das pastas
 
