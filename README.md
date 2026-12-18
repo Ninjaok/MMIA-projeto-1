@@ -12,18 +12,18 @@
 **Curso:** [Mestrado em Matemática Aplicada para a Indústria](https://www.isel.pt/curso/mestrado/mestrado-em-matematica-aplicada-para-industria)  
 **Unidade Curricular:** [MMIA - Métodos Matemáticos em Inteligência Artificial](https://www.isel.pt/mmai/metodos-matematicos-em-inteligencia-artificial)  
 **Professor:** [Luís Silva](https://www.isel.pt/docentes/luis-manuel-ferreira-da-silva)  
-**Semestre:** 2026/2027 - 1.º ano, 1.º semestre
 
 ## Índice
 
 1. [Elementos da Equipa](#elementos-da-equipa)
 2. [Palavras-Chave](#palavras-chave)
-3. [Descrição](#descrição)
-4. [Como Executar o Projeto](#como-executar-o-projeto)
+3. [Tecnologias Utilizadas](#tecnologias-utilizadas)
+4. [Descrição](#descrição)
+5. [Como Executar o Projeto](#como-executar-o-projeto)
    - [Windows](#windows)
    - [Linux / macOS](#linux--macos)
-5. [Objetivo](#objetivo)
-6. [Solução](#solução)
+6. [Objetivo](#objetivo)
+7. [Solução](#solução)
    - **Dados**
      - [Preparação e validação do dataset](#preparação-e-validação-do-dataset)
      - [Análise exploratória](#análise-exploratória): [Histogramas](#histogramas) · [Correlação com a PE](#correlação-com-a-pe) · [Correlação entre explicativas](#correlação-entre-as-variáveis-explicativas)
@@ -44,18 +44,54 @@
      - [Resultados obrigatórios](#resultados-obrigatórios)
    - **Integração**
      - [Integração e validação](#integração-e-validação)
-7. [Plano de Trabalho](#plano-de-trabalho)
-8. [Conclusão](#conclusão)
-9. [Referências](#referências)
+8. [Plano de Trabalho](#plano-de-trabalho)
+9. [Conclusão](#conclusão)
+10. [Referências](#referências)
 
 ## Elementos da Equipa
 
 - [Luan Ribeiro](https://github.com/Ninjaok) - 54993
 - [Artur Albuquerque](https://www.linkedin.com/in/artur-albuquerque/) - 55793
 
+## Tecnologias Utilizadas
+
+<p>
+  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img alt="SQL" src="https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=mysql&logoColor=white">
+  <img alt="Java" src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white">
+  <img alt="C#" src="https://img.shields.io/badge/C%23-239120?style=flat-square&logo=dotnet&logoColor=white">
+  <img alt="C++" src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white">
+  <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white">
+</p>
+<p>
+  <img alt="React" src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black">
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white">
+  <img alt="NestJS" src="https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white">
+  <img alt="ROS 2" src="https://img.shields.io/badge/ROS%202-22314E?style=flat-square&logo=ros&logoColor=white">
+  <img alt="OpenCV" src="https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white">
+  <img alt="ESP32" src="https://img.shields.io/badge/ESP32-E7352C?style=flat-square&logo=espressif&logoColor=white">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white">
+  <img alt="MariaDB" src="https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white">
+</p>
+
 ## Palavras-Chave
 
 Palavras-chave: Gradient Descent; Linear Regression; Convex Optimization; Convergence Analysis; Mean Squared Error (MSE); Stochastic Gradient Descent; Learning Rate; Condition Number; Moore-Penrose Pseudoinverse.
+
+## Tecnologias Utilizadas
+
+<p>
+  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img alt="NumPy" src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white">
+  <img alt="Pandas" src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white">
+  <img alt="Matplotlib" src="https://img.shields.io/badge/Matplotlib-11557C?style=flat-square">
+</p>
+<p>
+  <img alt="Git" src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white">
+  <img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white">
+  <img alt="VS Code" src="https://img.shields.io/badge/VS%20Code-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white">
+</p>
 
 ## Descrição
 
