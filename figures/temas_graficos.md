@@ -42,7 +42,7 @@ Cada variável do CCPP tem sempre a mesma cor, em todos os gráficos onde aparec
 - Pontos na cor da variável (`CORES_VARIAVEIS`), tamanho 6, alpha 0,25, para mostrar a densidade.
 - Reta dos mínimos quadrados na cor da PE (`#008a17`).
 - Banda de predição de 95 % a preto com transparência 0,10: $\hat y \pm 1{,}96\, s \sqrt{1 + 1/n + (x - \bar x)^2 / S_{xx}}$. A banda de confiança da reta não é usada porque, com n = 9568, teria só ±0,3 a ±1 MW.
-- Por baixo do gráfico, centrado: correlação com PE, r² e classificação (**rótulo:** valor) e, na linha seguinte, a legenda da reta e da banda.
+- Por baixo do gráfico, centrado: correlação com PE, r² e classificação (**rótulo:** valor) e, na linha seguinte, a legenda da reta e da banda, com a meia-largura da banda na média de x (por exemplo, ± 10.6 MW no AT).
 
 ## Organização das pastas
 

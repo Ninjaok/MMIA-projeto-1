@@ -326,7 +326,7 @@ for c in ["AT", "V", "AP", "RH"]:
     faixa.add_artist(plt.Rectangle((0, 0), 26, 10, facecolor="black", alpha=0.10, linewidth=0))
     linha_legenda = HPacker(children=[traco, TextArea("reta dos mínimos quadrados      ",
                                       textprops=dict(fontsize=10, color="#666666")),
-                                      faixa, TextArea("banda de predição de 95 %",
+                                      faixa, TextArea(f"banda de predição de 95 % (± {1.96 * s_res * np.sqrt(1 + 1 / n):.1f} MW)",
                                       textprops=dict(fontsize=10, color="#666666"))],
                             align="center", pad=0, sep=6)
     bloco = VPacker(children=[linha_dados, linha_legenda], align="center", pad=0, sep=8)
