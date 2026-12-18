@@ -281,12 +281,22 @@ for c in ["AT", "V", "AP", "RH"]:
     x, y = df[c].to_numpy(), df["PE"].to_numpy()
     r = matriz_corr.loc[c, "PE"]
     declive, ordenada = np.polyfit(x, y, 1)
-    grelha_x = np.array([x.min(), x.max()])
+    grelha_x = np.linspace(x.min(), x.max(), 200)
+
+    # Banda de predição de 95 %: onde se espera uma nova observação de PE para cada x,
+    # ŷ ± t·s·√(1 + 1/n + (x − x̄)² / Sxx). Com n = 9568, t ≈ 1,96.
+    # (A banda de confiança da reta, sem o "1 +", teria só ±0,3 a ±1 MW e não se veria.)
+    n = len(x)
+    s_res = np.sqrt(np.sum((y - (declive * x + ordenada)) ** 2) / (n - 2))
+    Sxx = np.sum((x - x.mean()) ** 2)
+    meia_banda = 1.96 * s_res * np.sqrt(1 + 1 / n + (grelha_x - x.mean()) ** 2 / Sxx)
+    reta = declive * grelha_x + ordenada
 
     fig, eixo = plt.subplots(figsize=(9, 5.5))
     eixo.scatter(x, y, s=6, color=cor, alpha=0.25, linewidths=0, zorder=2)
-    eixo.plot(grelha_x, declive * grelha_x + ordenada, color=CORES_VARIAVEIS["PE"],
-              linewidth=2, zorder=3)   # reta na cor da PE
+    eixo.fill_between(grelha_x, reta - meia_banda, reta + meia_banda, color="black",
+                      alpha=0.15, linewidth=0, zorder=1)
+    eixo.plot(grelha_x, reta, color=CORES_VARIAVEIS["PE"], linewidth=2, zorder=3)   # reta na cor da PE
 
     eixo.set_title(f"Correlação de PE - {NOMES_VARIAVEIS['PE']}\ne {c} - {NOMES_VARIAVEIS[c]}",
                    loc="center", fontsize=13.8, color="#191919", fontweight="bold", pad=18)
@@ -312,7 +322,11 @@ for c in ["AT", "V", "AP", "RH"]:
     linha_dados = HPacker(children=pedacos, align="baseline", pad=0, sep=4)
     traco = DrawingArea(26, 10)
     traco.add_artist(plt.Line2D([0, 26], [5, 5], color=CORES_VARIAVEIS["PE"], linewidth=2))
-    linha_legenda = HPacker(children=[traco, TextArea("reta dos mínimos quadrados",
+    faixa = DrawingArea(26, 10)
+    faixa.add_artist(plt.Rectangle((0, 0), 26, 10, facecolor="black", alpha=0.15, linewidth=0))
+    linha_legenda = HPacker(children=[traco, TextArea("reta dos mínimos quadrados      ",
+                                      textprops=dict(fontsize=10, color="#666666")),
+                                      faixa, TextArea("banda de predição de 95 %",
                                       textprops=dict(fontsize=10, color="#666666"))],
                             align="center", pad=0, sep=6)
     bloco = VPacker(children=[linha_dados, linha_legenda], align="center", pad=0, sep=8)
