@@ -125,6 +125,17 @@ NOMES_VARIAVEIS = {"AT": "Temperatura ambiente", "V": "Vácuo de exaustão",
                    "AP": "Pressão ambiente", "RH": "Humidade relativa",
                    "PE": "Produção líquida de energia elétrica"}
 
+
+
+def tipo_curtose(k, tolerancia=0.25):
+    # Curtose em excesso: perto de 0 é mesocúrtica (como a normal).
+    if k < -tolerancia:
+        return "platicúrtica"
+    if k > tolerancia:
+        return "leptocúrtica"
+    return "mesocúrtica"
+
+
 for c in ["AT", "V", "AP", "RH", "PE"]:
     cor = CORES_VARIAVEIS[c]
     estat_c = explotatoria.loc[c]
@@ -165,7 +176,8 @@ for c in ["AT", "V", "AP", "RH", "PE"]:
     # Estatísticas por baixo da unidade: rótulo em negrito, valor normal.
     linhas = [
         [("média:", f"{estat_c['mean']:.2f}"), ("desvio-padrão:", f"{estat_c['std']:.2f}"),
-         ("amplitude:", f"{estat_c['amplitude']:.2f}")],
+         ("amplitude:", f"{estat_c['amplitude']:.2f}"),
+         ("curtose:", f"{estat_c['curtose']:.2f} ({tipo_curtose(estat_c['curtose'])})")],
         [("mín:", f"{estat_c['min']:.2f}"), ("Q1:", f"{estat_c['25%']:.2f}"),
          ("mediana:", f"{estat_c['50%']:.2f}"), ("Q3:", f"{estat_c['75%']:.2f}"),
          ("máx:", f"{estat_c['max']:.2f}")],

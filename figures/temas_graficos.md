@@ -31,7 +31,7 @@ Cada variável do CCPP tem sempre a mesma cor, em todos os gráficos onde aparec
 - A média é um losango ◆ escuro com contorno branco.
 - Só a grelha vertical; sem as margens de cima, da direita e da esquerda.
 - Legenda só da média (◆) e dos outliers (○), por baixo do gráfico, alinhada à direita na linha dos outliers.
-- Por baixo da unidade: média, desvio-padrão, amplitude, mínimo, Q1, mediana, Q3, máximo, número de outliers e N, no formato **rótulo:** valor (rótulo em negrito, valor normal).
+- Por baixo da unidade: média, desvio-padrão, amplitude, curtose (com o tipo), mínimo, Q1, mediana, Q3, máximo, número de outliers e N, no formato **rótulo:** valor (rótulo em negrito, valor normal).
 
 ## Organização das pastas
 
