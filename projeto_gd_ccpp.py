@@ -329,7 +329,9 @@ for c in ["AT", "V", "AP", "RH"]:
                                       faixa, TextArea(f"banda de predição de 95 % (± {1.96 * s_res * np.sqrt(1 + 1 / n):.1f} MW)",
                                       textprops=dict(fontsize=10, color="#666666"))],
                             align="center", pad=0, sep=6)
-    bloco = VPacker(children=[linha_dados, linha_legenda], align="center", pad=0, sep=8)
+    nota_mw = TextArea("MW: megawatt, a unidade da PE (produção líquida de energia elétrica por hora)",
+                       textprops=dict(fontsize=9, color="#666666", style="italic"))
+    bloco = VPacker(children=[linha_dados, linha_legenda, nota_mw], align="center", pad=0, sep=8)
     eixo.add_artist(AnnotationBbox(bloco, (0.5, -0.14), xycoords="axes fraction",
                                    box_alignment=(0.5, 1), frameon=False))
     guardar_e_mostrar(f"scatter_plots/03_correlacao_pe_{c.lower()}")
