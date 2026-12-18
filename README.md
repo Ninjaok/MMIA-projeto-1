@@ -17,13 +17,12 @@
 
 1. [Elementos da Equipa](#elementos-da-equipa)
 2. [Palavras-Chave](#palavras-chave)
-3. [Tecnologias Utilizadas](#tecnologias-utilizadas)
-4. [Descrição](#descrição)
-5. [Como Executar o Projeto](#como-executar-o-projeto)
+3. [Descrição](#descrição)
+4. [Como Executar o Projeto](#como-executar-o-projeto)
    - [Windows](#windows)
    - [Linux / macOS](#linux--macos)
-6. [Objetivo](#objetivo)
-7. [Solução](#solução)
+5. [Objetivo](#objetivo)
+6. [Solução](#solução)
    - **Dados**
      - [Preparação e validação do dataset](#preparação-e-validação-do-dataset)
      - [Análise exploratória](#análise-exploratória): [Histogramas](#histogramas) · [Correlação com a PE](#correlação-com-a-pe) · [Correlação entre explicativas](#correlação-entre-as-variáveis-explicativas)
@@ -44,54 +43,18 @@
      - [Resultados obrigatórios](#resultados-obrigatórios)
    - **Integração**
      - [Integração e validação](#integração-e-validação)
-8. [Plano de Trabalho](#plano-de-trabalho)
-9. [Conclusão](#conclusão)
-10. [Referências](#referências)
+7. [Plano de Trabalho](#plano-de-trabalho)
+8. [Conclusão](#conclusão)
+9. [Referências](#referências)
 
 ## Elementos da Equipa
 
 - [Luan Ribeiro](https://github.com/Ninjaok) - 54993
 - [Artur Albuquerque](https://www.linkedin.com/in/artur-albuquerque/) - 55793
 
-## Tecnologias Utilizadas
-
-<p>
-  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
-  <img alt="SQL" src="https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=mysql&logoColor=white">
-  <img alt="Java" src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white">
-  <img alt="C#" src="https://img.shields.io/badge/C%23-239120?style=flat-square&logo=dotnet&logoColor=white">
-  <img alt="C++" src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white">
-  <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white">
-</p>
-<p>
-  <img alt="React" src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black">
-  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white">
-  <img alt="NestJS" src="https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white">
-  <img alt="ROS 2" src="https://img.shields.io/badge/ROS%202-22314E?style=flat-square&logo=ros&logoColor=white">
-  <img alt="OpenCV" src="https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white">
-  <img alt="ESP32" src="https://img.shields.io/badge/ESP32-E7352C?style=flat-square&logo=espressif&logoColor=white">
-  <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white">
-  <img alt="MariaDB" src="https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white">
-</p>
-
 ## Palavras-Chave
 
 Palavras-chave: Gradient Descent; Linear Regression; Convex Optimization; Convergence Analysis; Mean Squared Error (MSE); Stochastic Gradient Descent; Learning Rate; Condition Number; Moore-Penrose Pseudoinverse.
-
-## Tecnologias Utilizadas
-
-<p>
-  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
-  <img alt="NumPy" src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white">
-  <img alt="Pandas" src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white">
-  <img alt="Matplotlib" src="https://img.shields.io/badge/Matplotlib-11557C?style=flat-square">
-</p>
-<p>
-  <img alt="Git" src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white">
-  <img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white">
-  <img alt="VS Code" src="https://img.shields.io/badge/VS%20Code-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white">
-</p>
 
 ## Descrição
 
@@ -102,6 +65,13 @@ O projeto de [MMIA-projeto-1](https://github.com/Ninjaok/MMIA-projeto-1) tem com
 O projeto corre localmente, sem Google Colab nem Jupyter. Todo o código está em [`projeto_gd_ccpp.py`](projeto_gd_ccpp.py), dividido em células `# %%` que também se podem correr uma a uma no VS Code ou no Spyder. As anotações e conclusões de cada secção estão na [Solução](#solução). O enunciado está em [`documents/enunciado_trabalho_computacional.pdf`](documents/enunciado_trabalho_computacional.pdf).
 
 **Requisitos:** Python 3.9 ou superior, com `numpy`, `pandas` e `matplotlib` (ver [`requirements.txt`](requirements.txt)).
+
+  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img alt="NumPy" src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white">
+  <img alt="Pandas" src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white">
+  <img alt="Matplotlib" src="https://img.shields.io/badge/Matplotlib-11557C?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2Ij4KPGcgZmlsbD0ibm9uZSI%2BCjxjaXJjbGUgY3g9IjEyOCIgY3k9IjEyOCIgcj0iMTEyIiBmaWxsPSIjZmZmIi8%2BCjxnIHN0cm9rZT0iI2U2ZTZlNiIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSIgc3Ryb2tlLXdpZHRoPSIyIj4KPHBhdGggZD0iTTEyOCAxMjhoMTA1TTEyOCAxMjhsNzQuMi03NC4yTTEyOCAxMjhWMjNNMTI4IDEyOCA1My44IDUzLjhNMTI4IDEyOEgyM00xMjggMTI4bC03NC4yIDc0LjJNMTI4IDEyOHYxMDVNMTI4IDEyOGw3NC4yIDc0LjJNMTM5LjcgMTI4YTExLjcgMTEuNyAwIDEgMC0yMy40IDAgMTEuNyAxMS43IDAgMCAwIDIzLjQgMCIvPgo8cGF0aCBkPSJNMTY0IDEyOGEzNiAzNiAwIDEgMC03MiAwIDM2IDM2IDAgMCAwIDcyIDAiLz4KPHBhdGggZD0iTTE4NyAxMjhhNTkgNTkgMCAxIDAtMTE4IDAgNTkgNTkgMCAwIDAgMTE4IDAiLz4KPHBhdGggZD0iTTIxMCAxMjhhODIgODIgMCAxIDAtMTY0IDAgODIgODIgMCAwIDAgMTY0IDAiLz4KPC9nPgo8ZyBvcGFjaXR5PSIuNiI%2BCjxwYXRoIGZpbGw9IiNmZjY4MDAiIGQ9Im0xMDcuOCAzNiAuMS43IDIwLjggOTEuMS0xLjMuNy01OS45LTcxLjgtLjUtLjYuNi0uNUE5NCA5NCAwIDAgMSAxMDcgMzYuMXoiLz4KPHBhdGggZmlsbD0iI2ZmYzQwMCIgZD0ibTU0IDkxLjUuNi4zIDczLjcgMzUuNS0uMiAxLjQtODAuNSAxNC42LS43LjItLjEtLjhhODMgODMgMCAwIDEgNi44LTUwLjV6Ii8%2BCjxwYXRoIGZpbGw9IiMyOWZmY2UiIGQ9Im0xMjcuNyAxMjcuMy43IDEuM0w5MCAxNTUuMmwtLjYuNS0uNC0uNmE0OCA0OCAwIDAgMS0zLjgtNi41bC0uMy0uNy43LS4zeiIvPgo8cGF0aCBmaWxsPSIjN2RmZjdhIiBkPSJtMTI4LjcgMTI3LjkgOS44IDU3LjYuMi43LS44LjJhNTkgNTkgMCAwIDEtMjMtLjdsLS44LS4yLjItLjcgMTMtNTd6Ii8%2BCjxwYXRoIGZpbGw9IiNmZjY4MDAiIGQ9Im0xMjguNSAxMjcuNCA3My43IDU3LjUuNi40LS41LjZhOTQgOTQgMCAwIDEtMTUuNSAxNS44bC0uNi41LS41LS42LTU4LjMtNzMuMXoiLz4KPHBhdGggZmlsbD0iIzAwNGNmZiIgZD0ibTE1MC43IDExOS44LjIuN2EyNCAyNCAwIDAgMSAxLjIgNy41di44aC0yMy42bC4xLTEuOCAyMS40LTd6Ii8%2BCjxwYXRoIGZpbGw9IiNjZWZmMjkiIGQ9Im0xNTIuMiA2MS40LjcuMmE3MSA3MSAwIDAgMSAxOS4zIDExbC42LjUtLjUuNS00My43IDU0LjktMS4zLS44IDI0LjYtNjUuNnoiLz4KPC9nPgo8ZyBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuNyI%2BCjxwYXRoIGQ9Im0xMDcuOCAzNiAuMS43IDIwLjggOTEuMS0xLjMuNy01OS45LTcxLjgtLjUtLjYuNi0uNUE5NCA5NCAwIDAgMSAxMDcgMzYuMXptLTEuMiAxLjctLjMuMWE5MyA5MyAwIDAgMC0zNy43IDE5bC41LS41IDU3LjUgNjguOHoiLz4KPHBhdGggZD0ibTU0IDkxLjUuNi4zIDczLjcgMzUuNS0uMiAxLjQtODAuNSAxNC42LS43LjItLjEtLjhhODMgODMgMCAwIDEgNi44LTUwLjV6bS42IDJ2LjJhODEgODEgMCAwIDAtNi40IDQ4Ljh2LS44bDc3LjQtMTR6Ii8%2BCjxwYXRoIGQ9Im0xMjcuNyAxMjcuMy43IDEuM0w5MCAxNTUuMmwtLjYuNS0uNC0uNmE0OCA0OCAwIDAgMS0zLjgtNi41bC0uMy0uNy43LS4zem0tOCA1LjVMODcgMTQ4LjZ2LjJsLjkgMS42LjQuNyAyIDMuMS0uNC0uNnoiLz4KPHBhdGggZD0ibTEyOC43IDEyOC45IDkuOCA1Ny42LjIuNy0uOC4yYTU5IDU5IDAgMCAxLTIzLS43bC0uOC0uMi4yLS43IDEzLTU3em0tLjggNC0xMiA1Mi41aC4ycTQuNiAxIDkuMyAxLjJoMXE1LjcuMyAxMS4zLS43aC0uOHoiLz4KPHBhdGggZD0ibTEyOC41IDEyNy40IDczLjcgNTcuNS42LjQtLjUuNmE5NCA5NCAwIDAgMS0xNS41IDE1LjhsLS42LjUtLjUtLjYtNTguMy03My4xem00IDUgNTQgNjcuNi4zLS4ycTMuMy0yLjcgNi4zLTUuN2wuOS0uOXEzLjgtMy45IDcuMi04LjJsLS41LjZ6Ii8%2BCjxwYXRoIGQ9Im0xNTAuNyAxMTkuOC4yLjdhMjQgMjQgMCAwIDEgMS4yIDcuNXYuOEgxMjhsLS4yLTEuNUwxNTAgMTIwem0tMSAyLTE3IDUuNGgxOGwtLjEtLjRxMC0uOS0uMi0xLjh2LS41bC0uNS0yLjR6Ii8%2BCjxwYXRoIGQ9Im0xNTIuMiA2MS40LjcuMmE3MSA3MSAwIDAgMSAxOS4zIDExbC42LjUtLjUuNS00My43IDU0LjktMS4zLS44IDI0LjYtNjUuNnptLjkgMi0yMi43IDYwLjQgNDAuMy01MC41LS4yLS4yYTY5IDY5IDAgMCAwLTcuNC01bC0uOS0uNGE2OSA2OSAwIDAgMC05LjgtNC43eiIvPgo8L2c%2BCjxjaXJjbGUgY3g9IjEyOCIgY3k9IjEyOCIgcj0iMyIgZmlsbD0iIzRjNGM0YyIvPgo8cGF0aCBzdHJva2U9IiMxMTU1N2MiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTIzMyAxMjhhMTA1IDEwNSAwIDEgMC0yMTAgMCAxMDUgMTA1IDAgMCAwIDIxMCAwIi8%2BCjwvZz4KPC9zdmc%2BCg%3D%3D">
+  <img alt="Git" src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white">
+  <img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white">
 
 ### Windows
 
