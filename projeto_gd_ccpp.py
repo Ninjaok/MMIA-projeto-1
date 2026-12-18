@@ -295,7 +295,7 @@ for c in ["AT", "V", "AP", "RH"]:
     fig, eixo = plt.subplots(figsize=(9, 5.5))
     eixo.scatter(x, y, s=6, color=cor, alpha=0.25, linewidths=0, zorder=2)
     eixo.fill_between(grelha_x, reta - meia_banda, reta + meia_banda, color="black",
-                      alpha=0.15, linewidth=0, zorder=1)
+                      alpha=0.10, linewidth=0, zorder=1)
     eixo.plot(grelha_x, reta, color=CORES_VARIAVEIS["PE"], linewidth=2, zorder=3)   # reta na cor da PE
 
     eixo.set_title(f"Correlação de PE - {NOMES_VARIAVEIS['PE']}\ne {c} - {NOMES_VARIAVEIS[c]}",
@@ -323,7 +323,7 @@ for c in ["AT", "V", "AP", "RH"]:
     traco = DrawingArea(26, 10)
     traco.add_artist(plt.Line2D([0, 26], [5, 5], color=CORES_VARIAVEIS["PE"], linewidth=2))
     faixa = DrawingArea(26, 10)
-    faixa.add_artist(plt.Rectangle((0, 0), 26, 10, facecolor="black", alpha=0.15, linewidth=0))
+    faixa.add_artist(plt.Rectangle((0, 0), 26, 10, facecolor="black", alpha=0.10, linewidth=0))
     linha_legenda = HPacker(children=[traco, TextArea("reta dos mínimos quadrados      ",
                                       textprops=dict(fontsize=10, color="#666666")),
                                       faixa, TextArea("banda de predição de 95 %",
