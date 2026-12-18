@@ -11,6 +11,7 @@
 **Repositório:** [MMIA-projeto-1](https://github.com/Ninjaok/MMIA-projeto-1)  
 **Curso:** [Mestrado em Matemática Aplicada para a Indústria](https://www.isel.pt/curso/mestrado/mestrado-em-matematica-aplicada-para-industria)  
 **Unidade Curricular:** [MMIA - Métodos Matemáticos em Inteligência Artificial](https://www.isel.pt/mmai/metodos-matematicos-em-inteligencia-artificial)  
+**Professor:** [Luís Silva]()
 **Semestre:** 2026/2027 - 1.º ano, 1.º semestre
 
 ## Índice
@@ -110,7 +111,7 @@ Os dados vêm da primeira folha do ficheiro original Folds5x2_pp.xlsx, exportada
 
 Há 41 linhas duplicadas (0,43 % das observações). Cada uma repete outra nas cinco colunas, e não há linhas com AT, V, AP e RH iguais e PE diferente. Mantivemos as duplicadas porque o enunciado fixa N = 9568 e porque removê-las altera as médias e os desvios-padrão em menos de 0,03.
 
-Fontes: enunciado 2.
+Fontes: enunciado [[1]](#referências), secção 2; dados [[6]](#referências).
 
 ### Análise exploratória
 
@@ -159,7 +160,7 @@ O par AT e V tem correlação 0,8441: as duas variáveis sobem e descem juntas. 
 
 Como o AT e o V transportam informação parecida, é mais difícil separar o efeito de cada um nos pesos. As quatro variáveis ficam no modelo, porque o enunciado o define com AT, V, AP e RH.
 
-Fontes: enunciado 5.1; livro 4.5.5.
+Fontes: enunciado [[1]](#referências), secção 5.1; Aggarwal [[2]](#referências), secção 4.5.5.
 
 ### Divisão treino / validação / teste
 
@@ -171,7 +172,7 @@ As 9568 observações foram divididas ao acaso em treino (6698, 70 %), validaç�
 
 Os conjuntos não partilham linhas, e em cada um X e y correspondem às mesmas observações. O treino serve para ajustar os pesos e a validação para escolher os hiperparâmetros. O teste só entra na avaliação final.
 
-Fontes: enunciado 5.2.
+Fontes: enunciado [[1]](#referências), secção 5.2.
 
 ### Padronização e matriz X̃
 
@@ -197,7 +198,7 @@ A média e o desvio-padrão de AT, V, AP e RH vêm só do treino, com divisão p
 
 A coluna de 1s do termo independente entrou depois da padronização, por isso não foi padronizada, como exige o enunciado. Obtivemos seis matrizes X̃ de 5 colunas (1, AT, V, AP, RH): treino, validação e teste, cada uma na versão bruta e na padronizada. A resposta PE não foi padronizada e mantém-se em MW.
 
-Fontes: enunciado 2 e 5.3.
+Fontes: enunciado [[1]](#referências), secções 2 e 5.3; Aggarwal [[2]](#referências), secção 4.5.5.
 
 ### Fundamentação teórica
 
@@ -266,7 +267,7 @@ Para o gradiente descendente, isto tem três consequências:
 2. Como o minimizador é único, todas as inicializações levam ao mesmo $\theta^*$, se o algoritmo convergir. A inicialização só altera o número de iterações necessárias.
 3. O gradiente só se anula em $\theta^*$, o que justifica usar $\|\nabla J(\theta)\|_2 < \varepsilon$ como critério de paragem. Um gradiente pequeno não basta, porém, para que $\theta$ esteja perto de $\theta^*$. Como $\nabla J(\theta) = \nabla^2 J \, (\theta - \theta^*)$, temos $\|\theta - \theta^*\|_2 \le \|\nabla J(\theta)\|_2 / \lambda_{\min}$, onde $\lambda_{\min}$ é o menor valor próprio da Hessiana. Quando $\lambda_{\min}$ é muito pequeno, $\theta$ pode estar longe de $\theta^*$ mesmo com um gradiente pequeno.
 
-Fontes: enunciado 3.1.
+Fontes: enunciado [[1]](#referências), secção 3.1; Aggarwal [[2]](#referências), secções 3.3.8 (matrizes semidefinidas positivas), 4.3 (funções convexas) e 4.6.2 (identidades de cálculo matricial); Bishop [[3]](#referências), secção 3.1.1.
 
 ### Solução de referência θ\*
 
@@ -363,7 +364,7 @@ $$k = \frac{\ln\left(10^{-6}\right)}{\ln\left(1 - 1/\kappa\right)}: \qquad k_{\t
 
 Daqui resulta a configuração da Parte B. As experiências com GD, SGD e mini-batch usam os dados padronizados. Aí, todos os passos da grelha do enunciado, de 10⁻⁵ a 10⁻¹, ficam abaixo do limite 2/λmax ≈ 0,82. Nos dados brutos, esses passos estão todos acima de 1,9 × 10⁻⁶ e o método diverge. A comparação pedida no enunciado exige aí passos abaixo desse valor. Mesmo com esses passos, não se espera convergência num número de épocas razoável.
 
-Fontes: enunciado 3.2.
+Fontes: enunciado [[1]](#referências), secção 3.2; Aggarwal [[2]](#referências), secções 2.7.2 (decomposição QR), 2.8.1 (pseudoinversa), 2.9 (matrizes mal condicionadas), 3.3.7 (matrizes simétricas) e 4.7 (regressão linear).
 
 ### Implementação de GD, SGD e mini-batch
 
@@ -421,7 +422,7 @@ O GD fica a ‖θ − θ\*‖ = 371,9 e J = 69 135. Cada passo reduz o erro em 1
 
 O SGD faz 32 vezes mais atualizações do que o mini-batch e termina mais longe, a 1,167 de θ\* e com J = 11,0970. Ao fim de uma época já estava a 1,15, e as 19 seguintes não o aproximaram. Com η fixo, o gradiente de cada linha isolada desvia θ em direções diferentes, e o método oscila à volta do mínimo. O SGD foi também o mais lento (mais de 20 vezes o tempo do mini-batch), porque o ciclo em Python corre uma vez por linha.
 
-Fontes: enunciado 4.
+Fontes: enunciado [[1]](#referências), secção 4; Aggarwal [[2]](#referências), secções 4.2.1.2 (convergência do gradiente descendente), 4.5.2 e 4.7.2 (gradiente descendente estocástico).
 
 ### Critérios de paragem e métricas
 
@@ -504,7 +505,7 @@ O RMSE de validação dos três ficou entre 4,739 MW, igual ao de θ\*, e 4,770 
 
 Nos dados brutos, com η = 0,01, o GD divergiu. J foi multiplicado por cerca de 1,07 × 10⁸ em cada época. Este fator coincide com (1 − ηλmax)² = 10 353² ≈ 1,07 × 10⁸.
 
-Fontes: enunciado 4.1 e 7.
+Fontes: enunciado [[1]](#referências), secções 4.1 e 7; Aggarwal [[2]](#referências), secção 4.4.2 (decaimento da taxa de aprendizagem).
 
 ---
 **Objetos usados na Parte B.**
@@ -533,7 +534,7 @@ O mini-batch (B = 32) e o SGD (B = 1) precisam de taxas menores. Com 5 sementes,
 
 Sem padronização, λmax ≈ 1,0×10⁶, logo η < 1,9×10⁻⁶. A taxa η = 0,5, que converge nos dados padronizados, diverge nos brutos. Numa grelha de 10⁻⁸ a 2×10⁻⁶, as três variantes divergem com η = 2×10⁻⁶, acima do limite. Abaixo dele, nenhuma chega perto da solução. O melhor RMSE de validação é 15,0 MW no GD (η = 10⁻⁶), 6,62 MW no mini-batch (η = 10⁻⁶) e 6,30 MW no SGD (η = 5×10⁻⁷), contra 4,74 MW com padronização. Todas ficam a cerca de 469 de θ\*, quase o valor do termo independente b\* = 469,17. Com κ ≈ 4,4×10¹⁰, a taxa tem de ser tão pequena que b quase não sai de 0.
 
-Fontes: enunciado 5.3 e 6.1.
+Fontes: enunciado [[1]](#referências), secções 5.3 e 6.1; Aggarwal [[2]](#referências), secções 4.2.1.2, 4.2.1.3 (divergência) e 4.5.5.
 
 ### Dimensão do mini-batch
 
@@ -557,7 +558,7 @@ Por época, os lotes pequenos descem muito mais depressa. O SGD chega a um RMSE 
 
 O mini-batch progride depressa por época e varia pouco entre sementes. Lotes maiores reduzem o ruído: o desvio-padrão do RMSE entre as 5 sementes desce de 0,021 (B = 1) para 0,0005 (B = 128). O GD (B = N) é determinista.
 
-Fontes: enunciado 6.2.
+Fontes: enunciado [[1]](#referências), secção 6.2; Aggarwal [[2]](#referências), secção 4.5.2.
 
 ### Inicialização
 
@@ -581,7 +582,7 @@ No GD, todas chegam a J = 10,28. A inicialização «grande» parte de um J lige
 
 No mini-batch e no SGD, ao fim de 60 e 40 épocas o ponto de partida já não se nota. Para cada semente, as três inicializações dão o mesmo θ final. Nas 5 sementes, ‖θ − θ\*‖ é 0,065 ± 0,025 no mini-batch e 0,41 ± 0,08 no SGD. O que faz variar o resultado é a ordem dos exemplos, e não o ponto de partida.
 
-Fontes: enunciado 6.3.
+Fontes: enunciado [[1]](#referências), secção 6.3; Aggarwal [[2]](#referências), secções 4.3 e 4.4.4 (inicialização).
 
 ### Decaimento da taxa de aprendizagem
 
@@ -603,7 +604,7 @@ Com η constante, o SGD estabiliza num patamar ruidoso acima do mínimo, a ‖θ
 
 A descida inicial é igual nos três casos, porque o η0 é o mesmo. A diferença está na fase final. Com decaimento, a trajetória oscila menos e varia menos entre sementes, e o RMSE de validação melhora de 4,80 para 4,74.
 
-Fontes: enunciado 6.4.
+Fontes: enunciado [[1]](#referências), secção 6.4; Aggarwal [[2]](#referências), secção 4.4.2.
 
 ### Comparação experimental
 
@@ -633,7 +634,7 @@ A leitura da convergência muda com a escala do eixo. Por época, o SGD e o mini
 
 Esta diferença vem do η: o GD usa 0,5 e os outros dois usam 0,01. Na descida, o mini-batch e o SGD têm curvas por atualização coincidentes, porque partem do mesmo η = 0,01 (o decaimento do SGD só reduz o passo a partir da segunda época), tal como na B2. Entre as 5 sementes, o GD é determinista. O SGD e o mini-batch variam pouco, com desvio de no máximo 0,0021 MW no RMSE de teste.
 
-Fontes: enunciado 7.
+Fontes: enunciado [[1]](#referências), secção 7.
 
 ### Resultados obrigatórios
 
@@ -651,13 +652,13 @@ O modelo final é o GD, que converge para θ\*. No teste, tem RMSE de 4,48 MW e 
 
 Na tabela-resumo, o GD, o mini-batch e o SGD ficam próximos da referência θ\* nos dados padronizados. Nos dados brutos, o GD com a maior taxa estável (η = 1×10⁻⁶) fica muito aquém: RMSE de teste 14,85 e R² 0,23.
 
-Fontes: enunciado 8.
+Fontes: enunciado [[1]](#referências), secção 8.
 
 ### Integração e validação
 
 O notebook corre do início ao fim num kernel limpo, sem alterações manuais e sem erros. Uma execução completa demora cerca de 220 s, com Python 3.9.6, NumPy 2.0.2, pandas 2.3.3 e matplotlib 3.9.4. As métricas, os valores de J e os θ finais repetem-se entre execuções e entre máquinas. Só mudam os tempos e os erros de arredondamento, da ordem de 10⁻¹⁴.
 
-Fontes: enunciado 9.
+Fontes: enunciado [[1]](#referências), secção 9.
 
 ## Plano de Trabalho
 
@@ -689,7 +690,40 @@ Neste problema, com 6698 exemplos e 5 parâmetros, o GD com dados padronizados �
 
 ## Referências
 
-- Agarwall Linear Algebra And Optimization
-- Bishop, C. M. (2006). Pattern Recognition and Machine Learning. Springer.
-- Slides Luís Silva ISEL / Departamento de Matemática
-- Fichas de Exercícios Luís Silva ISEL / Departamento de Matemática
+As referências estão numeradas e são citadas nas linhas «Fontes» de cada secção da [Solução](#solução), com a secção exata de cada documento.
+
+### Material da unidade curricular
+
+1. **Enunciado do trabalho.** *Trabalho Computacional: Gradiente Descendente: teoria, implementação e análise experimental*. Métodos Matemáticos em Inteligência Artificial, ISEL, 2026/2027. Disponível em [`documents/enunciado_trabalho_computacional.pdf`](documents/enunciado_trabalho_computacional.pdf).
+2. **Aggarwal, C. C.** (2020). *Linear Algebra and Optimization for Machine Learning: A Textbook*. Springer, Cham. ISBN 978-3-030-40343-0. DOI: [10.1007/978-3-030-40344-7](https://doi.org/10.1007/978-3-030-40344-7). É o livro de referência da UC. Secções usadas:
+
+   | Tema do trabalho | Secção do livro | Páginas |
+   | --- | --- | --- |
+   | Decomposição QR | 2.7.2 QR Decomposition | 74–77 |
+   | Pseudoinversa e mínimos quadrados | 2.8.1 Moore-Penrose Pseudoinverse | 81–82 |
+   | Condicionamento | 2.9 Ill-Conditioned Matrices and Systems | 85–86 |
+   | Matrizes simétricas e semidefinidas positivas | 3.3.7 Symmetric Matrices; 3.3.8 Positive Semidefinite Matrices | 115–119 |
+   | Convergência e divergência do gradiente descendente | 4.2.1.2 Convergence of Gradient Descent; 4.2.1.3 The Divergence Problem | 147–149 |
+   | Funções convexas | 4.3 Convex Objective Functions | 154–159 |
+   | Decaimento da taxa de aprendizagem | 4.4.2 Learning Rate Decay and Bold Driver | 159–160 |
+   | Inicialização | 4.4.4 Initialization | 163 |
+   | Gradiente descendente estocástico | 4.5.2 Stochastic Gradient Descent | 164–165 |
+   | Padronização dos dados | 4.5.5 The Importance of Feature Preprocessing | 168–169 |
+   | Cálculo matricial | 4.6.2 Useful Matrix Calculus Identities | 171–174 |
+   | Regressão linear | 4.7 Linear Regression: Optimization with Numerical Targets | 176–180 |
+
+3. **Bishop, C. M.** (2006). *Pattern Recognition and Machine Learning*. Springer, New York. ISBN 978-0-387-31073-2. Capítulo 3, *Linear Models for Regression*: mínimos quadrados (3.1.1) e aprendizagem sequencial, base do SGD (3.1.3).
+4. **Silva, L.** (2026). *Métodos Matemáticos em Inteligência Artificial* [slides das aulas]. ISEL, Departamento de Matemática.
+5. **Silva, L.** (2026). *Fichas de Exercícios de Métodos Matemáticos em Inteligência Artificial*. ISEL, Departamento de Matemática. As mais ligadas ao trabalho são a Ficha 4 (ortogonalização, decomposição QR, inversas unilaterais e projeções), a Ficha 6 (otimização, convexidade e gradiente descendente) e a Ficha 7 (cálculo matricial e otimização em inteligência artificial).
+
+### Dados
+
+6. **Tüfekci, P. e Kaya, H.** (2014). *Combined Cycle Power Plant* [conjunto de dados]. UCI Machine Learning Repository. DOI: [10.24432/C5002N](https://doi.org/10.24432/C5002N). Cópia em CSV: [`data/dados_ccpp.csv`](data/dados_ccpp.csv); descrição original: [`data/descricao_uci.txt`](data/descricao_uci.txt).
+7. **Tüfekci, P.** (2014). Prediction of full load electrical power output of a base load operated combined cycle power plant using machine learning methods. *International Journal of Electrical Power & Energy Systems*, 60, 126–140. DOI: [10.1016/j.ijepes.2014.02.027](https://doi.org/10.1016/j.ijepes.2014.02.027).
+8. **Kaya, H., Tüfekci, P. e Gürgen, S. F.** (2012). Local and global learning methods for predicting power of a combined gas & steam turbine. *Proceedings of the International Conference on Emerging Trends in Computer and Electronics Engineering (ICETCEE 2012)*, Dubai, 13–18.
+
+### Software
+
+9. **Harris, C. R. et al.** (2020). Array programming with NumPy. *Nature*, 585, 357–362. DOI: [10.1038/s41586-020-2649-2](https://doi.org/10.1038/s41586-020-2649-2).
+10. **McKinney, W.** (2010). Data structures for statistical computing in Python. *Proceedings of the 9th Python in Science Conference*, 56–61. DOI: [10.25080/Majora-92bf1922-00a](https://doi.org/10.25080/Majora-92bf1922-00a).
+11. **Hunter, J. D.** (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering*, 9(3), 90–95. DOI: [10.1109/MCSE.2007.55](https://doi.org/10.1109/MCSE.2007.55).
