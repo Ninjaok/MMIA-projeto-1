@@ -55,6 +55,38 @@ def guardar_e_mostrar(nome_ficheiro):
     plt.close("all")   # a figura seguinte começa sempre numa tela nova
 
 
+def texto_rotulo_valor(rotulo, valor, tamanho=9.5, cor="#666666"):
+    # Um elemento de texto "rótulo: valor", com o rótulo em negrito e o valor normal.
+    from matplotlib.offsetbox import HPacker, TextArea
+    pedacos = [TextArea(valor, textprops=dict(fontsize=tamanho, color=cor))]
+    if rotulo:
+        pedacos.insert(0, TextArea(rotulo, textprops=dict(fontsize=tamanho, color=cor,
+                                                          fontweight="bold")))
+    return HPacker(children=pedacos, align="baseline", pad=0, sep=4)
+
+
+def linha_distribuida(eixo, elementos, y, x0=0.0, x1=1.0, espaco_abaixo=6):
+    # Coloca os elementos numa linha por baixo do gráfico, entre x0 e x1 (fração do eixo),
+    # com o mesmo espaço entre eles e metade desse espaço nas margens.
+    # y é o topo da linha; devolve o topo da linha seguinte (espaco_abaixo em pontos).
+    from matplotlib.offsetbox import AnnotationBbox
+    fig = eixo.figure
+    caixas = [AnnotationBbox(e, (x0, y), xycoords="axes fraction", box_alignment=(0, 1),
+                             frameon=False, pad=0) for e in elementos]
+    for caixa in caixas:
+        eixo.add_artist(caixa)
+    fig.canvas.draw()
+    area = eixo.get_window_extent()
+    larguras = [caixa.get_window_extent().width / area.width for caixa in caixas]
+    altura = max(caixa.get_window_extent().height for caixa in caixas) / area.height
+    espaco = (x1 - x0 - sum(larguras)) / len(caixas)
+    x = x0 + espaco / 2
+    for caixa, largura in zip(caixas, larguras):
+        caixa.xy = caixa.xybox = (x, y)
+        x += largura + espaco
+    return y - altura - espaco_abaixo * fig.dpi / 72 / area.height
+
+
 # %%
 import time
 import numpy as np
@@ -201,17 +233,14 @@ for c in ["AT", "V", "AP", "RH", "PE"]:
          ("máx:", f"{estat_c['max']:.2f}")],
         [("outliers (regra 1,5·IQR):", f"{n_outliers}"), ("N:", f"{int(estat_c['count'])}")],
     ]
+    # Cada linha ocupa a largura do gráfico, com o mesmo espaço entre os elementos e
+    # meio espaço nas margens; a última usa só o espaço à esquerda da legenda.
+    fig.canvas.draw()
+    area = eixo.get_window_extent()
+    limite_legenda = (eixo.get_legend().get_window_extent().x0 - area.x0) / area.width
     for k, pares in enumerate(linhas):
-        anterior = None
-        for rotulo, valor in pares:
-            for texto, peso in ((rotulo, "bold"), (" " + valor + "    ", "normal")):
-                if anterior is None:
-                    anterior = eixo.text(0, -0.24 - 0.1 * k, texto, transform=eixo.transAxes,
-                                         va="top", fontsize=9.5, color="#666666", fontweight=peso)
-                else:
-                    # Cada pedaço começa onde o anterior acaba.
-                    anterior = eixo.annotate(texto, xy=(1, 0), xycoords=anterior, va="bottom",
-                                             fontsize=9.5, color="#666666", fontweight=peso)
+        linha_distribuida(eixo, [texto_rotulo_valor(rotulo, valor) for rotulo, valor in pares],
+                          -0.24 - 0.1 * k, x1=limite_legenda - 0.02 if k == len(linhas) - 1 else 1.0)
     guardar_e_mostrar(f"boxplots/01_boxplot_{c.lower()}")
 
 
@@ -314,26 +343,25 @@ for c in ["AT", "V", "AP", "RH"]:
     # (rótulo em negrito, valor normal) e, na linha seguinte, a legenda da reta.
     forca = "forte" if abs(r) >= 0.7 else ("moderada" if abs(r) >= 0.3 else "fraca")
     sentido = "positiva" if r > 0 else "negativa"
-    pedacos = []
-    for rotulo, valor in [("correlação com PE:", f"{r:.3f}"), ("r²:", f"{r ** 2:.3f}"),
-                          ("classificação:", f"{forca} {sentido}")]:
-        pedacos.append(TextArea(rotulo, textprops=dict(fontsize=10, color="#666666", fontweight="bold")))
-        pedacos.append(TextArea(valor + "   ", textprops=dict(fontsize=10, color="#666666")))
-    linha_dados = HPacker(children=pedacos, align="baseline", pad=0, sep=4)
+    linha_dados = [texto_rotulo_valor(rotulo, valor, tamanho=10)
+                   for rotulo, valor in [("correlação com PE:", f"{r:.3f}"), ("r²:", f"{r ** 2:.3f}"),
+                                         ("classificação:", f"{forca} {sentido}")]]
     traco = DrawingArea(26, 10)
     traco.add_artist(plt.Line2D([0, 26], [5, 5], color=CORES_VARIAVEIS["PE"], linewidth=2))
     faixa = DrawingArea(26, 10)
     faixa.add_artist(plt.Rectangle((0, 0), 26, 10, facecolor="black", alpha=0.10, linewidth=0))
-    linha_legenda = HPacker(children=[traco, TextArea("reta dos mínimos quadrados      ",
-                                      textprops=dict(fontsize=10, color="#666666")),
-                                      faixa, TextArea(f"banda de predição de 95 % (± {1.96 * s_res * np.sqrt(1 + 1 / n):.1f} MW)",
-                                      textprops=dict(fontsize=10, color="#666666"))],
-                            align="center", pad=0, sep=6)
+    linha_legenda = [HPacker(children=[traco, TextArea("reta dos mínimos quadrados",
+                                                       textprops=dict(fontsize=10, color="#666666"))],
+                             align="center", pad=0, sep=6),
+                     HPacker(children=[faixa, TextArea(f"banda de predição de 95 % (± {1.96 * s_res * np.sqrt(1 + 1 / n):.1f} MW)",
+                                                       textprops=dict(fontsize=10, color="#666666"))],
+                             align="center", pad=0, sep=6)]
     nota_mw = TextArea("MW: megawatt, a unidade da PE (produção líquida de energia elétrica por hora)",
                        textprops=dict(fontsize=9, color="#666666", style="italic", alpha=0.5))
-    bloco = VPacker(children=[linha_dados, linha_legenda, nota_mw], align="center", pad=0, sep=8)
-    eixo.add_artist(AnnotationBbox(bloco, (0.5, -0.14), xycoords="axes fraction",
-                                   box_alignment=(0.5, 1), frameon=False))
+    # Em cada linha, o mesmo espaço entre os elementos e meio espaço nas margens.
+    y_linha = -0.14
+    for elementos in (linha_dados, linha_legenda, [nota_mw]):
+        y_linha = linha_distribuida(eixo, elementos, y_linha, espaco_abaixo=8)
     guardar_e_mostrar(f"scatter_plots/03_correlacao_pe_{c.lower()}")
 
 
@@ -420,16 +448,32 @@ for numero, (chave, nome, indices) in enumerate(conjuntos):
     dados = df.iloc[indices][variaveis]
     z = (dados - mu_z) / sigma_z
 
+    # Sombra cinzenta de referência por trás de cada violino: no treino, a distribuição
+    # do dataset completo; na validação e no teste, a distribuição do treino.
+    referencia = z_todos if chave == "treino" else (dados_treino - mu_z) / sigma_z
+    nome_referencia = "dataset completo" if chave == "treino" else "treino"
+
+    def densidade_kde(valores, grelha):
+        # Densidade de probabilidade (KDE gaussiano, largura de Silverman), com área 1.
+        h = 1.06 * valores.std() * len(valores) ** (-1 / 5)
+        nucleos = np.exp(-0.5 * ((grelha[:, None] - valores[None, :]) / h) ** 2)
+        return nucleos.sum(axis=1) / (len(valores) * h * np.sqrt(2 * np.pi))
+
     fig, eixo = plt.subplots(figsize=(10, 5.2))
     for k, c in enumerate(variaveis):
         cor = CORES_VARIAVEIS[c]
-        # Violino por trás da caixa: densidade (KDE gaussiano, largura de Silverman),
-        # espelhada à volta da posição da variável, num tom claro da sua cor.
+        # Violino por trás da caixa: densidade espelhada à volta da posição da variável,
+        # num tom claro da sua cor. A sombra usa a mesma escala, para as áreas serem comparáveis.
         valores_z = z[c].to_numpy()
-        largura = 1.06 * valores_z.std() * len(valores_z) ** (-1 / 5)
         grelha_z = np.linspace(valores_z.min(), valores_z.max(), 200)
-        densidade = np.exp(-0.5 * ((grelha_z[:, None] - valores_z[None, :]) / largura) ** 2).sum(axis=1)
-        densidade = 0.42 * densidade / densidade.max()
+        densidade = densidade_kde(valores_z, grelha_z)
+        escala = 0.42 / densidade.max()
+        densidade = escala * densidade
+        valores_ref = referencia[c].to_numpy()
+        grelha_ref = np.linspace(valores_ref.min(), valores_ref.max(), 200)
+        sombra = escala * densidade_kde(valores_ref, grelha_ref)
+        eixo.fill_betweenx(grelha_ref, k - sombra, k + sombra, color="#999999", alpha=0.22,
+                           linewidth=0, zorder=-1)
         rgb = np.array(matplotlib.colors.to_rgb(cor))
         eixo.fill_betweenx(grelha_z, k - densidade, k + densidade,
                            color=tuple(rgb + (1 - rgb) * 0.6) + (0.25,), linewidth=0, zorder=0)
@@ -449,6 +493,7 @@ for numero, (chave, nome, indices) in enumerate(conjuntos):
                     [f"{c}\n{NOMES_VARIAVEIS[c]}" if c != "PE" else "PE\nProdução de energia"
                      for c in variaveis], fontsize=9, color="#191919")
     eixo.axhline(0, color="#999999", linewidth=1, linestyle="--", zorder=0)
+    eixo.set_xlim(-0.5, len(variaveis) - 0.5)   # meio espaço nas margens, um espaço entre variáveis
     eixo.set_ylim(limite_y)
     eixo.set_ylabel("valor padronizado z (μ e σ do treino)", color="#666666", fontsize=10)
     for lado in ("top", "right"):
@@ -471,21 +516,14 @@ for numero, (chave, nome, indices) in enumerate(conjuntos):
         linhas.append([(f"{c}:", f"média {dados[c].mean():.2f} {UNIDADES[c]}"),
                        ("", f"desvio-padrão {dados[c].std(ddof=0):.2f}"),
                        ("", f"mín {dados[c].min():.2f}"), ("", f"máx {dados[c].max():.2f}")])
-    blocos = []
-    for pares in linhas:
-        pedacos = []
-        for rotulo, valor in pares:
-            if rotulo:
-                pedacos.append(TextArea(rotulo, textprops=dict(fontsize=9.5, color="#666666",
-                                                               fontweight="bold")))
-            pedacos.append(TextArea(valor + "   ", textprops=dict(fontsize=9.5, color="#666666")))
-        blocos.append(HPacker(children=pedacos, align="baseline", pad=0, sep=4))
-    legenda = HPacker(children=[TextArea("◆ média      ○ outlier      violino: distribuição      - - -  média do treino (z = 0)",
-                                         textprops=dict(fontsize=9, color="#666666"))],
-                      align="baseline", pad=0, sep=0)
-    eixo.add_artist(AnnotationBbox(VPacker(children=blocos + [legenda], align="center", pad=0, sep=6),
-                                   (0.5, -0.2), xycoords="axes fraction", box_alignment=(0.5, 1),
-                                   frameon=False))
+    # Em cada linha, o mesmo espaço entre os elementos e meio espaço nas margens.
+    legenda = [texto_rotulo_valor("", t, tamanho=9) for t in
+               ("◆ média", "○ outlier", "violino: distribuição do conjunto",
+                f"sombra cinzenta: distribuição do {nome_referencia}", "- - -  média do treino (z = 0)")]
+    y_linha = -0.2
+    for elementos in [[texto_rotulo_valor(rotulo, valor) for rotulo, valor in pares]
+                      for pares in linhas] + [legenda]:
+        y_linha = linha_distribuida(eixo, elementos, y_linha)
     guardar_e_mostrar(f"boxplots/04_boxplot_combinado_{numero + 1}_{chave}")
 
 

@@ -14,6 +14,11 @@ Cada variável do CCPP tem sempre a mesma cor, em todos os gráficos onde aparec
 | RH | Humidade relativa | % | azul | `#257de0` |
 | PE | Produção líquida de energia elétrica | MW | verde | `#008a17` |
 
+## Espaçamento das linhas de texto
+
+- Os elementos de cada linha por baixo de um gráfico (estatísticas, legendas, notas) ficam com o mesmo espaço entre eles e metade desse espaço nas margens, na largura do gráfico (`linha_distribuida` em `projeto_gd_ccpp.py`).
+- A legenda no canto inferior direito dos boxplots individuais fica fora desta regra; os outros elementos da mesma linha seguem a regra no espaço que sobra à esquerda dela.
+
 ## Cores neutras
 
 | Uso | Hex |
@@ -48,6 +53,8 @@ Cada variável do CCPP tem sempre a mesma cor, em todos os gráficos onde aparec
 
 - Um gráfico por conjunto (treino, validação e teste), com as cinco variáveis lado a lado, cada uma na sua cor.
 - Por trás de cada caixa, o violino da distribuição (KDE espelhado), num tom claro da cor da variável (alpha 0,25) com contorno cinzento `#999999` (alpha 0,75); a caixa fica mais estreita (0,3) para caber dentro do violino.
+- Por trás do violino, uma sombra cinzenta (`#999999`, alpha 0,22) com a distribuição de referência, na mesma escala: no treino, o dataset completo; na validação e no teste, o treino.
+- As cinco variáveis ficam com um espaço igual entre elas e meio espaço nas margens (eixo x de −0,5 a 4,5).
 - Valores padronizados com μ e σ do treino, $z = (x - \mu_{\text{treino}})/\sigma_{\text{treino}}$, e o mesmo eixo y nos três gráficos, para se poderem comparar; linha tracejada cinzenta em $z = 0$.
 - Título centrado, a negrito, 13,8 pt: `Boxplot combinado do conjunto de <nome>`.
 - Por baixo, centrado: tamanho, proporção e, por variável, média, desvio-padrão, mínimo e máximo na unidade original (**rótulo:** valor), e a legenda dos símbolos.

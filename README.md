@@ -252,7 +252,7 @@ As 9568 observações foram baralhadas com `np.random.default_rng(42).permutatio
   </tr>
 </table>
 
-Cada gráfico mostra as cinco variáveis de um conjunto, padronizadas com μ e σ do **treino** para caberem no mesmo eixo; a linha $z = 0$ é a média do treino. Os três conjuntos têm caixas e violinos quase iguais, ou seja, a divisão ao acaso manteve a mesma distribuição em todos.
+Cada gráfico mostra as cinco variáveis de um conjunto, padronizadas com μ e σ do **treino** para caberem no mesmo eixo; a linha $z = 0$ é a média do treino. A sombra cinzenta por trás de cada violino é a distribuição de referência: no treino, o dataset completo; na validação e no teste, o treino. Os violinos quase coincidem com a sombra, ou seja, a divisão ao acaso manteve a mesma distribuição em todos os conjuntos.
 
 | Conjunto | n | % | Média da PE (MW) | Uso |
 | --- | :---: | :---: | :---: | --- |
