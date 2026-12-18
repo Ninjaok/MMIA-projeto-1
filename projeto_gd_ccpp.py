@@ -153,12 +153,12 @@ for c in ["AT", "V", "AP", "RH", "PE"]:
     densidade = np.exp(-0.5 * ((grelha[:, None] - valores_c[None, :]) / largura) ** 2).sum(axis=1)
     densidade = 0.75 * densidade / densidade.max()          # altura máxima da curva
     # Só para cima, a partir da base do gráfico (sem espelho).
-    # Preenchimento num tom claro da cor da variável (mistura com branco) com alpha 0,5,
+    # Preenchimento num tom claro da cor da variável (mistura com branco) com alpha 0,25,
     # e contorno a cinzento.
     rgb = np.array(matplotlib.colors.to_rgb(cor))
-    cor_clara = tuple(rgb + (1 - rgb) * 0.6) + (0.5,)
+    cor_clara = tuple(rgb + (1 - rgb) * 0.6) + (0.25,)
     eixo.fill_between(grelha, 0.6, 0.6 + densidade, color=cor_clara, linewidth=0, zorder=0)
-    eixo.plot(grelha, 0.6 + densidade, color="#999999", linewidth=1.2, zorder=1)
+    eixo.plot(grelha, 0.6 + densidade, color="#999999", alpha=0.75, linewidth=1.2, zorder=1)
     eixo.boxplot([df[c]], vert=False, widths=0.5, whis=1.5, patch_artist=True, zorder=2,
                  boxprops=dict(facecolor=cor + "33", edgecolor=cor, linewidth=1.5),
                  medianprops=dict(color=cor, linewidth=2.5),
