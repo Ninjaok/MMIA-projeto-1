@@ -25,6 +25,7 @@
 - [Solução](#solução)
 - [Plano de Trabalho](#plano-de-trabalho)
 - [Conclusão](#conclusão)
+- [Referências](#referências)
 
 ## Elementos da Equipa
 
@@ -33,7 +34,11 @@
 
 ## Palavras-Chave
 
+Gradient Descent (GD); Stochastic Gradient Descent (SGD); Mini-batch Gradient Descent; Linear Regression;
+
 ## Descrição
+
+O projeto de [MMIA-projeto-1](https://github.com/Ninjaok/MMIA-projeto-1)  tem como objetivo apresentar a implementação de métodos matemáticos de raiz, a exploração sistemática de hiperparâmetros, o processamento e a análise de bases de dados, bem como a avaliação crítica dos resultados obtidos. Pretende-se, assim, demonstrar competências em otimização numérica e análise de dados, aplicando conhecimentos matemáticos e computacionais na formulação de problemas de regressão como problemas de otimização.
 
 ## Como Executar o Projeto
 
@@ -41,53 +46,44 @@ O projeto corre localmente, sem Google Colab nem Jupyter. Todo o código, com as
 
 **Requisitos:** Python 3.9 ou superior, com `numpy`, `pandas` e `matplotlib` (ver [`requirements.txt`](requirements.txt)).
 
-```bash
+### Windows
+
+```powershell
 git clone https://github.com/Ninjaok/MMIA-projeto-1.git
 cd MMIA-projeto-1
 
 python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+source .venv/bin/activate          
 pip install -r requirements.txt
 
 python projeto_gd_ccpp.py
 ```
 
-Os gráficos abrem em janelas, um de cada vez: fecha cada janela para o script continuar. No VS Code ou no Spyder, o ficheiro também pode ser executado célula a célula (`# %%`), como um notebook.
+### Linux / macOS
 
-| | |
-|---|---|
-| **Tempo de execução** | cerca de 45 s (sem contar com as janelas dos gráficos) |
-| **Divisão treino/validação/teste** | 70 / 15 / 15 %, semente `42` |
-| **Sementes das experiências aleatórias** | `[0, 1, 2, 3, 4]` |
+```bash
+git clone https://github.com/Ninjaok/MMIA-projeto-1.git
+cd MMIA-projeto-1
 
-### Estrutura do repositório
+python3 -m venv .venv
+source .venv/bin/activate          
+pip install -r requirements.txt
 
-```
-MMIA-projeto-1/
-├── projeto_gd_ccpp.py          ← código e anotações do trabalho (GD, SGD e mini-batch)
-├── requirements.txt            ← dependências
-├── data/
-│   ├── Folds5x2_pp.csv         ← dataset CCPP (9568 observações), lido pelo script
-│   ├── README-UCI.txt          ← descrição original do dataset (UCI)
-│   └── exports/                ← tabelas exportadas da análise exploratória
-└── documents/
-    ├── enunciado-trabalho-computacional.pdf  ← enunciado do trabalho
-    └── logo/ISEL.png
+python projeto_gd_ccpp.py
 ```
 
-**Dados:** P. Tüfekci e H. Kaya, *Combined Cycle Power Plant*, UCI Machine Learning Repository, 2014. DOI: [10.24432/C5002N](https://doi.org/10.24432/C5002N).
+## Objetivo
 
-## Motivação
+O projeto tem como objetivo compreender o comportamento dos métodos de gradiente descendente no contexto da regressão, analisando os fundamentos matemáticos que sustentam a sua aplicação em problemas de otimização. Pretende-se aprofundar a relação entre o gradiente, a matriz Hessiana e as propriedades da função de custo, em particular a convexidade e as condições que influenciam a convergência dos métodos.
 
-## Pesquisa
-
-## Enquadramento das Unidades Curriculares
+Adicionalmente, procura-se avaliar a influência dos diferentes hiperparâmetros no processo de aprendizagem, identificando as condições que favorecem uma convergência eficiente e estável. Por fim, pretende-se comparar os resultados obtidos pelas três variantes, analisando as diferenças no desempenho computacional, na qualidade das soluções e na capacidade de generalização, de forma a identificar as vantagens e limitações de cada abordagem.
 
 ## Solução
 
 As anotações e conclusões de cada secção do trabalho, pela ordem do código em [`projeto_gd_ccpp.py`](projeto_gd_ccpp.py). Os números citados vêm dos resultados que o script imprime.
 
 ---
+
 ### PARTE A — [ARTUR]
 
 #### [ARTUR] A1. Carregar os dados
@@ -128,11 +124,10 @@ O RH concentra-se entre 60 % e 90 %, com uma cauda à esquerda que desce até 25
 
 A regressão linear não exige que as variáveis tenham distribuição normal, por isso estas formas não impedem o ajuste do modelo.
 
-
 **Correlação com a PE**
 
 | Variável | Correlação com PE | Classificação |
-|---|---|---|
+| --- | --- | --- |
 | AT | −0,9481 | forte negativa |
 | V | −0,8698 | forte negativa |
 | AP | 0,5184 | moderada positiva |
@@ -175,6 +170,7 @@ A coluna de 1s do termo independente foi acrescentada depois da padronização, 
 #### [ARTUR] A5. Fundamentação teórica
 
 **Tarefa:** *(§3.1)*
+
 1. ∇_w J(w,b) e ∂J/∂b
 2. ∇J(θ) na forma matricial
 3. Hessiana ∇²J(θ)
@@ -252,10 +248,13 @@ A mesma relação mostra o risco do critério de J. Como ΔJ ≈ η‖∇J‖²,
 No teste final, com θ₀ = 0 e os dois critérios de paragem ligados, o GD (η = 0,5) parou pelo critério da variação de J na época 127, a 0,013 de θ\*. O mini-batch com B = 32 (η = 0,05) e o SGD (η = 0,005) chegaram ao máximo de épocas (200 e 30), a 0,196 e 0,529 de θ\*: com η constante, o ruído dos lotes pequenos mantém θ a oscilar à volta do mínimo, e nem a variação de J nem a norma do gradiente descem até às tolerâncias. O RMSE de validação dos três ficou entre 4,739 MW, igual ao de θ\*, e 4,770 MW. Com decaimento ηₖ = 0,005/(1 + 0,2k), o mesmo SGD terminou a 0,131 de θ\*, quatro vezes mais perto do que com η constante. Nos dados brutos, com η = 0,01, o GD divergiu: J foi multiplicado por cerca de 1,07 × 10⁸ em cada época, o que coincide com (1 − ηλmax)² = 10 353² ≈ 1,07 × 10⁸, calculado a partir do maior valor próprio da Hessiana. A função de treino, a função `metricas` e a solução de referência θ\* ficam prontas para as experiências da Parte B.
 
 ---
+
 ##### Passagem Artur → Luan
+
 O Luan usa daqui para a frente: os conjuntos de dados (brutos e padronizados), θ\*, a função de treino e a função de métricas.
 
 ---
+
 ### PARTE B — [LUAN]
 
 #### [LUAN] B1. Taxa de aprendizagem (com e sem padronização)
@@ -317,6 +316,7 @@ O modelo final (o GD, que converge para θ\*) prevê a potência com RMSE de tes
 A tabela-resumo fecha o trabalho: nos dados padronizados, GD, mini-batch e SGD igualam a referência θ\*; nos dados brutos, o GD com a maior taxa estável (η = 1×10⁻⁶) fica muito aquém (RMSE de teste 14,85, R² 0,23), o que confirma o peso da padronização e do condicionamento.
 
 ---
+
 ### PARTE C — [ARTUR + LUAN]
 
 #### C1. Integração e validação
@@ -328,5 +328,32 @@ A tabela-resumo fecha o trabalho: nos dados padronizados, GD, mini-batch e SGD i
 *(a escrever)*
 
 ## Plano de Trabalho
+
+O trabalho está dividido em três partes. A Parte A prepara os dados e implementa os algoritmos, a Parte B usa essa base nas experiências e a Parte C junta tudo e fecha o trabalho.
+
+| Parte | Quem | Secções | Foco |
+| :---: | :---: | :---: | --- |
+| A | Artur | A1–A8 | Dados, fundamentação teórica e implementação de raiz |
+| B | Luan | B1–B6 | Exploração de hiperparâmetros e comparação experimental |
+| C | Artur e Luan | C1–C2 | Integração, validação e conclusões |
+
+| Aluno | Secção | Responsabilidade |
+| :---: | :---: | --- |
+| Artur | A1 | **Carregar os dados:** ler o dataset CCPP, confirmar N = 9568 e a ausência de valores em falta, e analisar as linhas duplicadas |
+| Artur | A2 | **Análise exploratória:** estatísticas descritivas, histogramas das cinco variáveis e matriz de correlações; identificar as diferenças de escala e o seu efeito na otimização |
+| Artur | A3 | **Divisão dos dados:** separar treino, validação e teste (70 / 15 / 15 %) de forma reprodutível, com a semente 42 |
+| Artur | A4 | **Padronização e matriz X̃:** padronizar as variáveis explicativas com μ e σ do treino e construir X̃, com a coluna de 1s, nas versões bruta e padronizada |
+| Artur | A5 | **Fundamentação teórica:** deduzir o gradiente e a Hessiana de J, provar a convexidade e discutir a unicidade do mínimo |
+| Artur | A6 | **Solução de referência θ\*:** calcular θ\* por decomposição QR, confirmar com `lstsq` e analisar os valores próprios da Hessiana e o número de condição κ |
+| Artur | A7 | **Implementação de GD, SGD e mini-batch:** uma função de treino em NumPy, sem otimizadores prontos, com taxa de aprendizagem, épocas, inicialização, tamanho do lote, embaralhamento e semente |
+| Artur | A8 | **Critérios de paragem e métricas:** paragem pela variação de J e pela norma do gradiente; métricas MSE, RMSE, R² e ‖θ − θ\*‖ |
+| Luan | B1 | **Taxa de aprendizagem:** comparar pelo menos cinco valores de η, com e sem padronização, e relacionar a convergência e a divergência com o limite η < 2/λmax |
+| Luan | B2 | **Dimensão do mini-batch:** comparar B ∈ {1, 8, 32, 128, N_treino} em épocas, atualizações, tempo, J final, erro de validação e variabilidade |
+| Luan | B3 | **Inicialização:** comparar θ₀ = 0 com inicializações aleatórias pequena e grande, à luz da convexidade |
+| Luan | B4 | **Decaimento da taxa de aprendizagem:** comparar η constante com ηₖ = η₀ / (1 + γk) em rapidez, estabilidade e validação |
+| Luan | B5 | **Comparação experimental:** evolução de J por época, por atualização e por tempo; métricas em treino, validação e teste com 5 sementes (média, desvio-padrão, melhor e pior) |
+| Luan | B6 | **Resultados obrigatórios:** boxplots entre sementes, observado vs previsto no teste, análise dos resíduos e tabela-resumo final |
+| Artur e Luan | C1 | **Integração e validação:** juntar as partes e garantir que o código corre do início ao fim, sem alterações manuais |
+| Artur e Luan | C2 | **Conclusões:** síntese dos resultados e redação final do relatório e do README |
 
 ## Conclusão
