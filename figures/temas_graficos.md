@@ -33,6 +33,15 @@ Cada variável do CCPP tem sempre a mesma cor, em todos os gráficos onde aparec
 - Legenda só da média (◆) e dos outliers (○), na margem direita, fora do gráfico.
 - Por baixo da unidade: média, desvio-padrão, amplitude, mínimo, Q1, mediana, Q3, máximo, número de outliers e N, no formato **rótulo:** valor (rótulo em negrito, valor normal).
 
-## Nomes dos ficheiros
+## Organização das pastas
 
-`NN_descricao.png`, numerados pela ordem em que aparecem no trabalho (`01_boxplot_at.png`, `02_histograma_at.png`, …, `15_residuos_teste.png`).
+Cada tipo de gráfico tem a sua subpasta. Os ficheiros chamam-se `NN_descricao.png`, numerados pela ordem em que aparecem no trabalho.
+
+| Pasta | Tipo de gráfico | Figuras |
+| --- | --- | --- |
+| `boxplots/` | boxplot | `01_boxplot_at` … `01_boxplot_pe`, `13_variabilidade_rmse_sementes` |
+| `histograms/` | histograma | `02_histograma_at` … `02_histograma_pe` |
+| `heatmaps/` | mapa de calor | `03_matriz_correlacoes` |
+| `surfaces/` | superfície 3D e curvas de nível | `04_superficie_e_curvas_de_nivel_de_j` |
+| `line_charts/` | gráfico de linhas | `05_cortes_de_j_em_theta_zero` a `12_comparacao_gd_sgd_mini_batch` |
+| `scatter_plots/` | gráfico de dispersão | `14_observado_vs_previsto_teste`, `15_residuos_teste` |
