@@ -37,7 +37,7 @@ Cada variável do CCPP tem sempre a mesma cor, em todos os gráficos onde aparec
 - A média é um losango ◆ escuro com contorno branco.
 - Ao fundo, a distribuição real da variável, só para cima, a partir da base do gráfico: densidade por núcleo gaussiano (KDE) com a largura de banda de Silverman. Preenchimento num tom claro da cor da variável (60 % misturada com branco, alpha 0,25) e contorno cinzento `#999999` com alpha 0,75.
 - Só a grelha vertical; sem as margens de cima, da direita e da esquerda.
-- Legenda da média (◆), dos outliers (○) e da distribuição, por baixo do gráfico, alinhada à direita na linha dos outliers.
+- Legenda da média (◆), da mediana (traço na cor da variável), dos outliers (○) e da distribuição, por baixo do gráfico, alinhada à direita na linha dos outliers.
 - Por baixo da unidade: média, desvio-padrão, amplitude, curtose (com o tipo), mínimo, Q1, mediana, Q3, máximo, número de outliers e N, no formato **rótulo:** valor (rótulo em negrito, valor normal).
 
 ## Estilo da dispersão PE vs explicativas (`03_correlacao_pe_*.png`)

@@ -201,14 +201,16 @@ for c in ["AT", "V", "AP", "RH", "PE"]:
                                  markeredgecolor=cor, alpha=0.7))
     eixo.scatter([estat_c["mean"]], [1], marker="D", s=45, color="#191919",
                  edgecolor="white", linewidth=1.5, zorder=3)
-    # Legenda só da média e dos outliers: por baixo do gráfico, na linha dos outliers, à direita.
+    # Legenda da média, da mediana, dos outliers e da distribuição: por baixo do gráfico, na linha dos outliers, à direita.
     eixo.legend(handles=[
         plt.Line2D([], [], marker="D", linestyle="none", markersize=7,
                    color="#191919", markeredgecolor="white", label="média"),
+        plt.Line2D([], [], marker="|", linestyle="none", markersize=11, markeredgewidth=2.5,
+                   color=cor, label="mediana"),
         plt.Line2D([], [], marker="o", linestyle="none", markersize=6,
                    markerfacecolor="none", markeredgecolor=cor, label="outlier"),
         plt.Rectangle((0, 0), 1, 1, facecolor=cor_clara, edgecolor="#999999", label="distribuição")],
-        loc="upper right", bbox_to_anchor=(1, -0.445), ncol=3, frameon=False,
+        loc="upper right", bbox_to_anchor=(1, -0.445), ncol=4, frameon=False,
         fontsize=9.5, labelcolor="#666666", handletextpad=0.4, columnspacing=1.2,
         borderaxespad=0, borderpad=0)
 
@@ -503,11 +505,12 @@ for numero, (chave, nome, indices) in enumerate(conjuntos):
                ("variáveis:", "5")]]
     for c in variaveis:
         linhas.append([(f"{c}:", f"média {dados[c].mean():.2f} {UNIDADES[c]}"),
+                       ("", f"mediana {dados[c].median():.2f}"),
                        ("", f"desvio-padrão {dados[c].std(ddof=0):.2f}"),
                        ("", f"mín {dados[c].min():.2f}"), ("", f"máx {dados[c].max():.2f}")])
     # Em cada linha, o mesmo espaço entre os elementos e meio espaço nas margens.
     legenda = [texto_rotulo_valor("", t, tamanho=9) for t in
-               ("◆ média", "○ outlier", "violino: distribuição",
+               ("◆ média", "━ mediana", "○ outlier", "violino: distribuição",
                 "- - -  média do treino (z = 0)")]
     y_linha = -0.2
     for elementos in [[texto_rotulo_valor(rotulo, valor) for rotulo, valor in pares]
@@ -2013,7 +2016,9 @@ figura_B6a, eixo_B6a = plt.subplots(figsize=(7.5, 5))
 eixo_B6a.boxplot(
     rmse_validacao_por_algoritmo.values(),
     tick_labels=list(rmse_validacao_por_algoritmo.keys()),
+    medianprops=dict(color="#e09b00", linewidth=2),
 )
+eixo_B6a.plot([], [], color="#e09b00", linewidth=2, label="mediana")
 eixo_B6a.axhline(
     rmse_referencia_validacao,
     color="red",
