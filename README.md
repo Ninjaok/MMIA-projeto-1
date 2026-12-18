@@ -296,77 +296,15 @@ Fontes: [enunciado](documents/enunciado_trabalho_computacional.pdf), secções 2
 
 ### Fundamentação teórica
 
-Esta secção responde às cinco alíneas do enunciado. As provas completas, passo a passo e com um exemplo de controlo, estão em [`documents/fundamentacao_derivacao.md`](documents/fundamentacao_derivacao.md).
-
-As cinco alíneas:
-
-1. ∇_w J(w,b) e ∂J/∂b
-2. ∇J(θ) na forma matricial
-3. Hessiana ∇²J(θ)
-4. Convexidade; condições para convexidade estrita e unicidade do minimizador
-5. Consequências da convexidade (mínimos locais e globais)
-
-**Ponto de partida.** A função de custo é
-
-> Fórmula **[F06](documents/formulas.md#f06-função-de-custo-jw-b)**: Função de custo J(w, b).
-
-em que $r_i$ é o resíduo da observação $i$ (previsão menos valor real). Em forma matricial, com $r = \tilde X\theta - y$,
-
-> Fórmula **[F07](documents/formulas.md#f07-função-de-custo-na-forma-matricial)**: Função de custo na forma matricial.
-
-**3.1.1 Gradiente em ordem a $w$ e derivada em ordem a $b$.** Pela regra da cadeia, $\frac{\partial}{\partial w_j} r_i^2 = 2 r_i \frac{\partial r_i}{\partial w_j} = 2 r_i x_{ij}$ e $\frac{\partial}{\partial b} r_i^2 = 2 r_i$. Como a derivada de uma soma é a soma das derivadas, e o 2 cancela com o $\frac{1}{2}$:
-
-> Fórmula **[F08](documents/formulas.md#f08-derivadas-parciais-de-j)**: Derivadas parciais de J.
-
-> Fórmula **[F09](documents/formulas.md#f09-gradiente-de-j-em-relação-a-w-e-b)**: Gradiente de J em relação a w e b.
-
-A derivada em $b$ é a média dos resíduos; a derivada em $w_j$ é a média dos resíduos pesados pela variável $j$.
-
-**3.1.2 Gradiente na forma matricial.** Expandindo a norma ao quadrado com $(AB)^\top = B^\top A^\top$:
-
-> Fórmula **[F10](documents/formulas.md#f10-expansão-do-quadrado-do-resíduo)**: Expansão do quadrado do resíduo.
-
-Com as regras $\nabla_\theta(\theta^\top A\theta) = 2A\theta$ (para $A$ simétrica) e $\nabla_\theta(c^\top\theta) = c$, e multiplicando por $\frac{1}{2N}$:
-
-> Fórmula **[F11](documents/formulas.md#f11-gradiente-na-forma-matricial)**: Gradiente na forma matricial.
-
-O resultado coincide com 3.1.1: a primeira coluna de $\tilde X$ (os 1s) dá $\frac{1}{N}\sum_i r_i$, a derivada em $b$, e cada coluna de uma variável dá $\frac{1}{N}\sum_i r_i x_{ij}$. As dimensões são $(5 \times N)(N \times 1) = 5 \times 1$, uma componente por parâmetro.
-
-**3.1.3 Hessiana.** Derivando $\nabla J(\theta) = \frac{1}{N}\tilde X^\top\tilde X\,\theta - \frac{1}{N}\tilde X^\top y$ mais uma vez, o segundo termo não depende de $\theta$:
-
-> Fórmula **[F12](documents/formulas.md#f12-hessiana-de-j)**: Hessiana de J.
-
-A Hessiana é uma matriz $5 \times 5$ simétrica, $(\tilde X^\top\tilde X)^\top = \tilde X^\top\tilde X$, e constante: como $J$ é quadrática, a curvatura é a mesma em todos os pontos.
-
-**3.1.4 Convexidade, convexidade estrita e unicidade.** Uma função duas vezes diferenciável é convexa se a Hessiana é semidefinida positiva. Para qualquer $v \in \mathbb{R}^5$, usando $v^\top\tilde X^\top = (\tilde X v)^\top$:
-
-> Fórmula **[F13](documents/formulas.md#f13-hessiana-semidefinida-positiva)**: Hessiana semidefinida positiva.
-
-Logo $H$ é semidefinida positiva e $J$ é convexa. O valor só é zero se $\tilde X v = 0$. Se as 5 colunas de $\tilde X$ forem linearmente independentes, isto é, $\operatorname{rank}(\tilde X) = 5$, isso só acontece para $v = 0$:
-
-> Fórmula **[F14](documents/formulas.md#f14-convexidade-estrita-e-unicidade-do-mínimo)**: Convexidade estrita e unicidade do mínimo.
-
-Em termos de valores próprios, se $Hv = \lambda v$ com $\lVert v\rVert = 1$, então $v^\top H v = \lambda$; $H$ é definida positiva se e só se todos os $\lambda > 0$. Se uma coluna fosse combinação das outras (por exemplo, AP exatamente constante, proporcional à coluna de 1s), existiria $v \ne 0$ com $\tilde X v = 0$, a curvatura nessa direção seria nula e haveria infinitos minimizadores. No CCPP o AP varia pouco, pelo que as colunas são independentes mas quase dependentes, o que torna o problema mal condicionado sem padronização (A6).
-
-**3.1.5 Consequências da convexidade.**
-
-Uma função convexa e diferenciável nunca fica abaixo dos seus hiperplanos tangentes:
-
-> Fórmula **[F15](documents/formulas.md#f15-desigualdade-de-convexidade)**: Desigualdade de convexidade.
-
-Seja $\theta_0$ um ponto onde o gradiente é nulo, $\nabla J(\theta_0) = 0$. Aí o segundo termo desaparece e fica $J(\theta) \ge J(\theta_0)$ para todo o $\theta$. Logo, $\theta_0$ é um mínimo global. Como J é convexa (alínea 4), qualquer ponto onde o gradiente se anula, e portanto qualquer mínimo local, é também um mínimo global.
-
-Quando $\tilde X$ tem as 5 colunas linearmente independentes, J é estritamente convexa e o minimizador é único (alínea 4). Esse minimizador é a solução de referência $\theta^*$ calculada na A6.
-
-Para o gradiente descendente, isto tem três consequências:
-
-1. O algoritmo não pode ficar preso num mínimo local que não seja o global, porque esses mínimos não existem.
-2. Como o minimizador é único, todas as inicializações levam ao mesmo $\theta^*$, se o algoritmo convergir. A inicialização só altera o número de iterações necessárias.
-3. O gradiente só se anula em $\theta^*$, o que justifica usar $\|\nabla J(\theta)\|_2 < \varepsilon$ como critério de paragem. Um gradiente pequeno não basta, porém, para que $\theta$ esteja perto de $\theta^*$. Como $\nabla J(\theta) = \nabla^2 J \, (\theta - \theta^*)$, temos $\|\theta - \theta^*\|_2 \le \|\nabla J(\theta)\|_2 / \lambda_{\min}$, onde $\lambda_{\min}$ é o menor valor próprio da Hessiana. Quando $\lambda_{\min}$ é muito pequeno, $\theta$ pode estar longe de $\theta^*$ mesmo com um gradiente pequeno.
-
-Fontes: [enunciado](documents/enunciado_trabalho_computacional.pdf), secção 3.1; Aggarwal [[1]](#referências), secções 3.3.8 (matrizes semidefinidas positivas), 4.3 (funções convexas) e 4.6.2 (identidades de cálculo matricial); Bishop [[2]](#referências), secção 3.1.1.
+########################################################################
+---
+Revisao
+---
+########################################################################
 
 ### Solução de referência θ\*
+
+########################################################################################################################################################################################################################
 
 Calculamos θ\* por QR ou pseudoinversa, sem inverter X̃ᵀX̃.
 
