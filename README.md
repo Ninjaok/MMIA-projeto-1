@@ -25,8 +25,9 @@
 6. [Solução](#solução)
    - [Preparação e validação do dataset](#preparação-e-validação-do-dataset)
    - [Análise das estatísticas descritivas](#análise-estatísticas-descritivas)
-   - [Correlação com a PE](#correlação-com-a-pe)
-   - [Correlação entre as variáveis explicativas](#correlação-entre-as-variáveis-explicativas)
+   - [Correlações](#correlações)
+      - [Correlação com a PE](#correlação-com-a-pe)
+      - [Correlação entre as variáveis explicativas](#correlação-entre-as-variáveis-explicativas)
    - [Divisão treino / validação / teste](#divisão-treino--validação--teste)
    - [Padronização e matriz X̃](#padronização-e-matriz-x̃)
    - [Gradiente, Hessiana e convexidade](#fundamentação-teórica)
@@ -40,8 +41,8 @@
    - [Comparação experimental](#comparação-experimental)
    - [Resultados obrigatórios](#resultados-obrigatórios)
    - [Integração e validação](#integração-e-validação)
-7. [Plano de Trabalho](#plano-de-trabalho)
-8. [Conclusão](#conclusão)
+7. [Conclusão](#conclusão)
+8. [Plano de Trabalho](#plano-de-trabalho)
 9. [Referências](#referências)
 
 ## Elementos da Equipa
@@ -163,24 +164,47 @@ Os boxplots e a curtose mostram seis pontos fortes:
 
 A RH chega a 100,16 %, com 55 observações acima de 100 %, o que não é fisicamente esperado. O dataset não documenta a causa; a explicação mais provável é ruído do sensor.
 
-### Correlação com a PE
+### Correlações
 
-A tabela classifica a correlação de cada variável explicativa com a PE.
+Medimos a relação linear entre cada par de variáveis com o coeficiente de correlação de Pearson,
 
-| Variável | Correlação com PE | Classificação |
-| --- | --- | --- |
-| AT | −0,9481 | forte negativa |
-| V | −0,8698 | forte negativa |
-| AP | 0,5184 | moderada positiva |
-| RH | 0,3898 | moderada positiva |
+$$r_{xy} = \frac{\sum_i (x_i - \bar x)(y_i - \bar y)}{\sqrt{\sum_i (x_i - \bar x)^2}\,\sqrt{\sum_i (y_i - \bar y)^2}}, \qquad -1 \le r_{xy} \le 1.$$
 
-O AT tem a relação linear mais forte. Quando a temperatura sobe, a PE tende a descer. O V tem uma relação do mesmo sentido, um pouco mais fraca. O AP e o RH têm relações positivas moderadas. Os limites |r| ≥ 0,7 (forte) e 0,3 ≤ |r| < 0,7 (moderada) são uma convenção nossa.
+Perto de 1, as duas variáveis sobem juntas; perto de −1, quando uma sobe a outra desce; perto de 0, não há relação linear. A matriz de correlações das cinco variáveis, calculada nas 9568 observações, é:
 
-### Correlação entre as variáveis explicativas
+<table>
+  <tr>
+    <td align="center">
+      <img src="figures/heatmaps/02_matriz_correlacoes.png" width="100%">
+    </td>
+  </tr>
+</table>
 
-O par AT e V tem correlação 0,8441: as duas variáveis sobem e descem juntas. Os pares AT e RH (−0,5425), AT e AP (−0,5075), V e AP (−0,4135) e V e RH (−0,3122) têm correlações moderadas. O AP e o RH praticamente não têm relação linear (0,0996). A correlação só mede relações lineares, por isso este valor não exclui outro tipo de relação.
+#### Correlação com a PE
 
-Como o AT e o V transportam informação parecida, é mais difícil separar o efeito de cada um nos pesos. As quatro variáveis ficam no modelo, porque o enunciado o define com AT, V, AP e RH.
+A tabela classifica a correlação de cada variável explicativa com a PE. O quadrado $r^2$ indica a fração da variação da PE que essa variável, sozinha, explica por uma reta.
+
+| Variável | Correlação com PE | $r^2$ | Classificação |
+| --- | --- | --- | --- |
+| AT | −0,9481 | 0,899 | forte negativa |
+| V | −0,8698 | 0,757 | forte negativa |
+| AP | 0,5184 | 0,269 | moderada positiva |
+| RH | 0,3898 | 0,152 | moderada positiva |
+
+- **AT é a variável com a relação linear mais forte** com a energia produzida: quando a temperatura sobe, a PE tende a descer. Sozinha, explica cerca de 90 % da variação da PE. Os boxplots mostram o mesmo: os picos principais do AT e da PE ficam em lados opostos da escala, a temperatura nos valores altos e a energia nos baixos.
+- **V tem uma relação do mesmo sentido, um pouco mais fraca**, e explica cerca de 76 % da variação da PE.
+- **AP e RH têm relações positivas e moderadas**: quando sobem, a PE tende a subir, mas explicam só cerca de 27 % e 15 % da variação.
+- **Estes valores não se somam.** O AT e o V estão fortemente correlacionados entre si (0,8441), por isso grande parte do que o V explica já está no AT.
+
+A classificação usa os limites |r| ≥ 0,7 (forte) e 0,3 ≤ |r| < 0,7 (moderada), escolhidos por nós como convenção.
+
+#### Correlação entre as variáveis explicativas
+
+O par AT e V tem uma correlação de 0,8441: as duas variáveis tendem a subir e a descer juntas. Os pares AT e RH (−0,5425), AT e AP (−0,5075), V e AP (−0,4135) e V e RH (−0,3122) têm correlações moderadas. O AP e o RH praticamente não têm relação linear (0,0996).
+
+Como o AT e o V transportam informação parecida, o algoritmo tem mais dificuldade em decidir que parte do efeito pertence a cada peso. As quatro variáveis mantêm-se no modelo, porque o enunciado define o modelo com AT, V, AP e RH.
+
+A correlação mede apenas relações lineares. Um valor perto de zero, como o do AP com o RH, indica ausência de relação linear e não ausência de qualquer relação.
 
 Fontes: [enunciado](documents/enunciado_trabalho_computacional.pdf), secção 5.1; Aggarwal [[1]](#referências), secção 4.5.5.
 
@@ -683,20 +707,6 @@ O notebook corre do início ao fim num kernel limpo, sem alterações manuais e 
 
 Fontes: [enunciado](documents/enunciado_trabalho_computacional.pdf), secção 9.
 
-## Plano de Trabalho
-
-| Aluno | Responsabilidade |
-| :---: | --- |
-| Artur | Preparo de dataset, Análise exploratória, Divisão dos dados |
-| Artur | Padronização dos dados, Histograma |
-| Artur | Fundamentação teórica ,  Solução de referência |
-| Artur | Implementação de GD, SGD e mini-batch |
-| Artur | Critérios de paragem e métricas |
-| Luan | Taxa de aprendizagem, Dimensão do mini-batch e Inicialização |
-| Luan | Decaimento da taxa de aprendizagem e Comparação experimental |
-| Artur e Luan | Analise de Resultados e Integração e validação |
-| Artur e Luan | Conclusões e Desenvolvimento Slide |
-
 ## Conclusão
 
 O problema tem uma solução única. A Hessiana (1/N)X̃ᵀX̃ tem todos os valores próprios positivos, o menor igual a 0,1021, por isso J é estritamente convexa. A solução de referência θ\*, obtida por QR, tem RMSE de validação de 4,7388 MW. No GD, as três inicializações, incluindo a de amplitude 100, pararam a cerca de 0,013 de θ\*. No mini-batch e no SGD, deram o mesmo θ final para cada semente.
@@ -710,6 +720,20 @@ A comparação entre algoritmos depende da escala do eixo. Por época, os lotes 
 Com as configurações escolhidas na validação, os três algoritmos generalizam da mesma forma. O RMSE de teste fica em 4,48 MW e o R² em 0,93 nos três, iguais aos da referência. O RMSE de treino (4,53 MW) e o de validação (4,74 MW) estão próximos do de teste, sem sinais de sobreajuste num modelo de 5 parâmetros. As distâncias médias a θ\* são 0,013 no GD, 0,056 no SGD e 0,088 no mini-batch. Os resíduos no teste mostram uma ligeira curvatura em relação à previsão: a relação não é exatamente linear, um limite do modelo com estas quatro variáveis. O SGD demora mais de 100 vezes o tempo do GD e o mini-batch mais de 10 vezes.
 
 Neste problema, com 6698 exemplos e 5 parâmetros, o GD com dados padronizados é a melhor escolha: é determinista, o mais rápido e o que fica mais perto de θ\*. A vantagem do SGD e do mini-batch, mais progresso por época, só compensaria com conjuntos de dados muito maiores, onde uma passagem completa pelos dados é cara.
+
+## Plano de Trabalho
+
+| Aluno | Responsabilidade |
+| :---: | --- |
+| Artur | Preparo de dataset, Análise exploratória, Divisão dos dados |
+| Artur | Padronização dos dados, Histograma |
+| Artur | Fundamentação teórica ,  Solução de referência |
+| Artur | Implementação de GD, SGD e mini-batch |
+| Artur | Critérios de paragem e métricas |
+| Luan | Taxa de aprendizagem, Dimensão do mini-batch e Inicialização |
+| Luan | Decaimento da taxa de aprendizagem e Comparação experimental |
+| Artur e Luan | Analise de Resultados e Integração e validação |
+| Artur e Luan | Conclusões e Desenvolvimento Slide |
 
 ## Referências
 

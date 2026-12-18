@@ -52,6 +52,7 @@ def guardar_e_mostrar(nome_ficheiro):
     plt.savefig(caminho, dpi=150, bbox_inches="tight")
     print("Figura guardada em:", caminho)
     plt.show()
+    plt.close("all")   # a figura seguinte começa sempre numa tela nova
 
 
 # %%
@@ -254,6 +255,7 @@ print(tabela_corr)
 # %%
 nomes = matriz_corr.columns
 
+plt.figure(figsize=(6.5, 5.5))
 plt.imshow(matriz_corr, cmap="coolwarm", vmin=-1, vmax=1)
 plt.colorbar(label="Correlação")
 
