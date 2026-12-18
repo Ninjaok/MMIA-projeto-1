@@ -15,34 +15,34 @@
 
 ## Índice
 
-1\. [Elementos da Equipa](#elementos-da-equipa)  
-2\. [Palavras-Chave](#palavras-chave)  
-3\. [Descrição](#descrição)  
-4\. [Como Executar o Projeto](#como-executar-o-projeto)  
-&emsp;4.1 [Windows](#windows)  
-&emsp;4.2 [Linux / macOS](#linux--macos)  
-5\. [Objetivo](#objetivo)  
-6\. [Introducao](#introducao)  
-&emsp;6.1 [Preparação e validação do dataset](#preparação-e-validação-do-dataset)  
-&emsp;6.2 [Análise das estatísticas descritivas](#análise-estatísticas-descritivas)  
-&emsp;6.3 [Correlações](#correlações)  
-&emsp;&emsp;6.3.1 [Correlação com a PE](#correlação-com-a-pe)  
-&emsp;6.4 [Divisão do dataset](#divisão-do-dataset)  
-&emsp;6.5 [Padronização e matriz X̃](#padronização-e-matriz-x̃)  
-&emsp;6.6 [Gradiente, Hessiana e convexidade](#fundamentação-teórica)  
-&emsp;6.7 [Solução de referência θ\*](#solução-de-referência-θ)  
-&emsp;6.8 [Implementação de GD, SGD e mini-batch](#implementação-de-gd-sgd-e-mini-batch)  
-&emsp;6.9 [Critérios de paragem e métricas](#critérios-de-paragem-e-métricas)  
-&emsp;6.10 [Taxa de aprendizagem](#taxa-de-aprendizagem-com-e-sem-padronização)  
-&emsp;6.11 [Dimensão do mini-batch](#dimensão-do-mini-batch)  
-&emsp;6.12 [Inicialização](#inicialização)  
-&emsp;6.13 [Decaimento da taxa de aprendizagem](#decaimento-da-taxa-de-aprendizagem)  
-&emsp;6.14 [Comparação experimental](#comparação-experimental)  
-&emsp;6.15 [Resultados obrigatórios](#resultados-obrigatórios)  
-&emsp;6.16 [Integração e validação](#integração-e-validação)  
-7\. [Conclusão](#conclusão)  
-8\. [Plano de Trabalho](#plano-de-trabalho)  
-9\. [Referências](#referências)
+1. [Elementos da Equipa](#elementos-da-equipa)
+2. [Palavras-Chave](#palavras-chave)
+3. [Descrição](#descrição)
+4. [Como Executar o Projeto](#como-executar-o-projeto)
+   - [Windows](#windows)
+   - [Linux / macOS](#linux--macos)
+5. [Objetivo](#objetivo)
+6. [Introducao](#introducao)
+   - [Preparação e validação do dataset](#preparação-e-validação-do-dataset)
+   - [Análise das estatísticas descritivas](#análise-estatísticas-descritivas)
+7. [Correlações](#correlações)
+   - [Correlação com a PE](#correlação-com-a-pe)
+8. [Divisão do dataset](#divisão-do-dataset)
+9. [Padronização e matriz X̃](#padronização-e-matriz-x̃)
+10. [Gradiente, Hessiana e convexidade](#fundamentação-teórica)
+11. [Solução de referência θ\*](#solução-de-referência-θ)
+12. [Implementação de GD, SGD e mini-batch](#implementação-de-gd-sgd-e-mini-batch)
+13. [Critérios de paragem e métricas](#critérios-de-paragem-e-métricas)
+14. [Taxa de aprendizagem](#taxa-de-aprendizagem-com-e-sem-padronização)
+15. [Dimensão do mini-batch](#dimensão-do-mini-batch)
+16. [Inicialização](#inicialização)
+17. [Decaimento da taxa de aprendizagem](#decaimento-da-taxa-de-aprendizagem)
+18. [Comparação experimental](#comparação-experimental)
+19. [Resultados obrigatórios](#resultados-obrigatórios)
+20. [Integração e validação](#integração-e-validação)
+21. [Conclusão](#conclusão)
+22. [Plano de Trabalho](#plano-de-trabalho)
+23. [Referências](#referências)
 
 ## Elementos da Equipa
 
@@ -59,7 +59,7 @@ O projeto de [MMIA-projeto-1](https://github.com/Ninjaok/MMIA-projeto-1) tem com
 
 ## Como Executar o Projeto
 
-O projeto corre localmente, sem Google Colab nem Jupyter. Todo o código está em [`projeto_gd_ccpp.py`](projeto_gd_ccpp.py), dividido em células `# %%` que também se podem correr uma a uma no VS Code ou no Spyder. As anotações e conclusões de cada secção estão na [Introducao](#introducao). O enunciado está em [`documents/enunciado_trabalho_computacional.pdf`](documents/enunciado_trabalho_computacional.pdf).
+O projeto corre localmente, sem Google Colab nem Jupyter. Todo o código está em [`projeto_gd_ccpp.py`](projeto_gd_ccpp.py), dividido em células `# %%` que também se podem correr uma a uma no VS Code ou no Spyder. As anotações e conclusões de cada secção estão na [Solução](#solução). O enunciado está em [`documents/enunciado_trabalho_computacional.pdf`](documents/enunciado_trabalho_computacional.pdf).
 
 **Requisitos:** Python 3.9 ou superior, com `numpy`, `pandas` e `matplotlib` (ver [`requirements.txt`](requirements.txt)).
 
@@ -272,7 +272,7 @@ Fontes: [enunciado](documents/enunciado_trabalho_computacional.pdf), secção 5.
 
 Padronizamos as 4 variáveis explicativas com μ e σ do treino, sem padronizar o termo independente. Depois construímos X̃ nas versões bruta e padronizada.
 
-### Conclusões da padronização e da matriz X̃
+A explicação completa, com as provas passo a passo (média 0 e desvio-padrão 1, mesma solução com e sem padronização, Hessiana igual à matriz de correlações e efeito no número de condição), está em [`documents/padronizacao_derivacao.md`](documents/padronizacao_derivacao.md).
 
 A padronização responde às diferenças de escala encontradas na A2. Sem ela, o gradiente descendente pode oscilar e convergir devagar. A A6 quantifica o efeito no condicionamento de X̃ᵀX̃.
 
