@@ -116,7 +116,7 @@ print(explotatoria)
 # Bigodes pela regra de Tukey (1,5·IQR); os pontos fora deles são os outliers.
 CORES_VARIAVEIS = {"AT": "#e09b00",   # amarelo
                    "V": "#e4572e",    # laranja avermelhado
-                   "AP": "#7d5a8c",   # roxo acinzentado
+                   "AP": "#9467bd",   # roxo médio
                    "RH": "#257de0",   # azul
                    "PE": "#008a17"}   # verde
 UNIDADES = {"AT": "°C", "V": "cm Hg", "AP": "mbar", "RH": "%", "PE": "MW"}

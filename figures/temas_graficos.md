@@ -10,7 +10,7 @@ Cada variável do CCPP tem sempre a mesma cor, em todos os gráficos onde aparec
 | :---: | --- | :---: | --- | :---: |
 | AT | Temperatura ambiente | °C | amarelo | `#e09b00` |
 | V | Vácuo de exaustão | cm Hg | laranja avermelhado | `#e4572e` |
-| AP | Pressão ambiente | mbar | roxo acinzentado | `#7d5a8c` |
+| AP | Pressão ambiente | mbar | roxo médio | `#9467bd` |
 | RH | Humidade relativa | % | azul | `#257de0` |
 | PE | Produção líquida de energia elétrica | MW | verde | `#008a17` |
 
