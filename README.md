@@ -1,7 +1,7 @@
 # MMIA - Métodos Matemáticos em Inteligência Artificial
 
 <p align="center">
-  <img src="documents/logo/ISEL.png" alt="Logótipo do ISEL" width="100%">
+  <img src="documents/logo/logo_isel.png" alt="Logótipo do ISEL" width="100%">
 </p>
 
 ---
@@ -41,6 +41,8 @@
      - [Decaimento da taxa de aprendizagem](#decaimento-da-taxa-de-aprendizagem)
      - [Comparação experimental](#comparação-experimental)
      - [Resultados obrigatórios](#resultados-obrigatórios)
+   - **Integração**
+     - [Integração e validação](#integração-e-validação)
 7. [Plano de Trabalho](#plano-de-trabalho)
 8. [Conclusão](#conclusão)
 9. [Referências](#referências)
@@ -60,7 +62,7 @@ O projeto de [MMIA-projeto-1](https://github.com/Ninjaok/MMIA-projeto-1)  tem co
 
 ## Como Executar o Projeto
 
-O projeto corre localmente, sem Google Colab nem Jupyter. Todo o código, com as anotações e conclusões do trabalho em comentários, está em [`projeto_gd_ccpp.py`](projeto_gd_ccpp.py).
+O projeto corre localmente, sem Google Colab nem Jupyter. Todo o código está em [`projeto_gd_ccpp.py`](projeto_gd_ccpp.py), dividido em células `# %%` que também se podem correr uma a uma no VS Code ou no Spyder. As anotações e conclusões de cada secção estão na [Solução](#solução). O enunciado está em [`documents/enunciado_trabalho_computacional.pdf`](documents/enunciado_trabalho_computacional.pdf).
 
 **Requisitos:** Python 3.9 ou superior, com `numpy`, `pandas` e `matplotlib` (ver [`requirements.txt`](requirements.txt)).
 
@@ -70,8 +72,8 @@ O projeto corre localmente, sem Google Colab nem Jupyter. Todo o código, com as
 git clone https://github.com/Ninjaok/MMIA-projeto-1.git
 cd MMIA-projeto-1
 
-python3 -m venv .venv
-source .venv/bin/activate          
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
 
 python projeto_gd_ccpp.py
@@ -84,7 +86,7 @@ git clone https://github.com/Ninjaok/MMIA-projeto-1.git
 cd MMIA-projeto-1
 
 python3 -m venv .venv
-source .venv/bin/activate          
+source .venv/bin/activate
 pip install -r requirements.txt
 
 python projeto_gd_ccpp.py
@@ -100,74 +102,86 @@ Adicionalmente, procura-se avaliar a influência dos diferentes hiperparâmetros
 
 ### Preparação do dataset
 
-A primeira etapa consiste no carregamento do dataset CCPP e na validação da sua estrutura, confirmando a existência de **N = 9568 observações** e verificando a presença de eventuais valores em falta.
+Carregamos o dataset CCPP e confirmamos que N = 9568 e que não há valores em falta.
 
-Os dados foram carregados a partir do ficheiro `Folds5x2_pp.xlsx`, utilizando a primeira folha. De acordo com o README do dataset, as cinco folhas contêm as mesmas observações, organizadas por ordens diferentes, pelo que a utilização de apenas uma delas é suficiente. O conjunto de dados apresenta 9568 linhas e 5 colunas (AT, V, AP, RH e PE), conforme indicado no [enunciado](documents/enunciado-trabalho-computacional.pdf). Após a verificação, confirmou-se que não existem valores em falta em nenhuma das colunas.
+**Conclusões do carregamento e da validação.**
 
-Durante a análise inicial, foram também identificadas observações duplicadas, correspondentes a **0,43% do conjunto de dados**. Estas observações são cópias exatas de outras linhas nas cinco variáveis, não tendo sido identificados casos em que os mesmos valores de AT, V, AP e RH correspondam a diferentes valores de PE. Optou-se por manter as duplicadas, uma vez que o [enunciado](documents/enunciado-trabalho-computacional.pdf) estabelece um total de N = 9568 observações e a sua remoção provocaria alterações inferiores a **0,03% nas médias e nos desvios-padrão**.
+Os dados vêm da primeira folha do ficheiro original Folds5x2_pp.xlsx, exportada para [`data/dados_ccpp.csv`](data/dados_ccpp.csv). Segundo o README do dataset, as cinco folhas têm as mesmas observações por ordens diferentes, por isso basta uma. A tabela tem 9568 linhas e 5 colunas (AT, V, AP, RH e PE), como indica o enunciado. Nenhuma coluna tem valores em falta.
+
+Há 41 linhas duplicadas (0,43 % das observações). Cada uma repete outra nas cinco colunas, e não há linhas com AT, V, AP e RH iguais e PE diferente. Mantivemos as duplicadas porque o enunciado fixa N = 9568 e porque removê-las altera as médias e os desvios-padrão em menos de 0,03.
+
+Fontes: enunciado 2.
 
 ### Análise exploratória
 
-A análise exploratória permitiu identificar diferenças significativas nas escalas das quatro variáveis explicativas. Em particular, a média da pressão atmosférica (AP), de 1013,2591 mbar, é aproximadamente 51,56 vezes superior à média da temperatura ambiente (AT), de 19,6512 °C.
+Calculamos as estatísticas descritivas, as distribuições das 5 variáveis e a matriz de correlações. Depois identificamos as diferenças de escala e as suas consequências para a otimização.
 
-Verificou-se também que a variável AP apresenta uma dispersão relativa bastante reduzida face à sua média. O seu desvio-padrão é de 5,9388, correspondendo a uma razão desvio-padrão/média de 0,0059, enquanto nas restantes variáveis explicativas esta razão assume valores entre 0,1992 e 0,3792.
+**Conclusões das estatísticas descritivas.**
 
-Esta diferença de escala pode provocar dificuldades na otimização, nomeadamente na distinção entre o termo independente e o peso associado à variável AP. Sem padronização, os valores desta variável são relativamente elevados e apresentam pouca dispersão, podendo dificultar a convergência do método do gradiente descendente e a escolha de uma taxa de aprendizagem adequada. Por este motivo, será aplicada a padronização das variáveis na A4, antes da implementação dos métodos de otimização.
+As quatro variáveis explicativas têm escalas muito diferentes. A média do AP (1013,2591 mbar) é 51,56 vezes a do AT (19,6512 °C).
 
-Relativamente à variável RH (humidade relativa), verificou-se que esta atinge um valor máximo de 100,16%, existindo **55 observações acima dos 100%**. Embora valores superiores a 100% não sejam fisicamente expectáveis no contexto habitual da humidade relativa, o dataset não apresenta informação que permita determinar a origem destas observações. Estas poderão estar associadas a imprecisões de medição ou ruído do sensor, pelo que serão consideradas na análise sem assumir uma causa específica.
+O AP varia pouco em relação à média. O desvio-padrão é 5,9388 e a razão desvio/média é 0,0059, contra valores entre 0,1992 e 0,3792 nas outras explicativas. Sem padronização, a coluna do AP fica quase proporcional à coluna de 1s que a A4 junta aos dados para o termo independente b. Torna-se então difícil separar o efeito de b do efeito do peso do AP.
+
+Com estas diferenças de escala, um tamanho de passo adequado para um peso pode ser demasiado grande para outro. Por isso, a A4 padroniza os dados.
+
+O RH atinge 100,16 %, e 55 observações estão acima de 100 %. Uma humidade relativa acima de 100 % não é fisicamente esperada. O dataset não documenta a causa; a explicação mais provável é ruído do sensor.
 
 ### Histogramas
 
-O AT e a PE têm dois picos. No AT, o pico maior está perto de 25 °C e o menor perto de 14 °C. Na PE, o pico maior está perto de 440 MW e o segundo perto de 465 MW. A média e a mediana calculadas no `describe()` não mostram esta forma.
+O AT e a PE têm dois picos. No AT, o pico maior está perto de 25 °C e o menor perto de 14 °C. Na PE, o maior está perto de 440 MW e o segundo perto de 465 MW. A média e a mediana do `describe()` não mostram esta forma.
 
-Os picos principais do AT e da PE ficam em lados opostos da escala: a temperatura concentra-se nos valores altos e a energia nos valores baixos. Isto é coerente com a correlação negativa entre as duas variáveis (−0,9481).
+Os picos principais do AT e da PE ficam em lados opostos da escala: a temperatura concentra-se nos valores altos e a energia nos baixos. Isto é coerente com a correlação negativa entre as duas variáveis (−0,9481).
 
 O V tem um pico estreito perto de 41 cm Hg e uma zona larga entre 60 e 72 cm Hg. Há 13 observações entre 25,36 e 27,2 cm Hg, separadas das restantes, que começam acima de 32,8 cm Hg.
 
-O AP tem um único pico, perto de 1013 mbar, e é a variável com a forma mais simétrica.
+O AP tem um único pico, perto de 1013 mbar, e é a variável mais simétrica.
 
-O RH concentra-se entre 60 % e 90 %, com uma cauda à esquerda que desce até 25,56 %. À direita, os valores terminam perto de 100 %, o limite físico da humidade relativa.
+O RH concentra-se entre 60 % e 90 %, com uma cauda à esquerda até 25,56 %. À direita, termina perto de 100 %, o limite físico da humidade relativa.
 
-A regressão linear não exige que as variáveis tenham distribuição normal, por isso estas formas não impedem o ajuste do modelo.
+A regressão linear não exige variáveis com distribuição normal, por isso estas formas não impedem o ajuste.
 
 ### Correlação com a PE
 
+A tabela classifica a correlação de cada variável explicativa com a PE.
+
 | Variável | Correlação com PE | Classificação |
-| --- | --- | --- |
+|---|---|---|
 | AT | −0,9481 | forte negativa |
 | V | −0,8698 | forte negativa |
 | AP | 0,5184 | moderada positiva |
 | RH | 0,3898 | moderada positiva |
 
-O AT é a variável com a relação linear mais forte com a energia produzida: quando a temperatura sobe, a PE tende a descer. O V tem uma relação do mesmo sentido, um pouco mais fraca. O AP e o RH têm relações positivas e moderadas. A classificação usa os limites |r| ≥ 0,7 (forte) e 0,3 ≤ |r| < 0,7 (moderada), escolhidos por nós como convenção.
+O AT tem a relação linear mais forte. Quando a temperatura sobe, a PE tende a descer. O V tem uma relação do mesmo sentido, um pouco mais fraca. O AP e o RH têm relações positivas moderadas. Os limites |r| ≥ 0,7 (forte) e 0,3 ≤ |r| < 0,7 (moderada) são uma convenção nossa.
 
 ### Correlação entre as variáveis explicativas
 
-O par AT e V tem uma correlação de 0,8441: as duas variáveis tendem a subir e a descer juntas. Os pares AT e RH (−0,5425), AT e AP (−0,5075), V e AP (−0,4135) e V e RH (−0,3122) têm correlações moderadas. O AP e o RH praticamente não têm relação linear (0,0996).
+O par AT e V tem correlação 0,8441: as duas variáveis sobem e descem juntas. Os pares AT e RH (−0,5425), AT e AP (−0,5075), V e AP (−0,4135) e V e RH (−0,3122) têm correlações moderadas. O AP e o RH praticamente não têm relação linear (0,0996). A correlação só mede relações lineares, por isso este valor não exclui outro tipo de relação.
 
-Como o AT e o V transportam informação parecida, o algoritmo tem mais dificuldade em decidir que parte do efeito pertence a cada peso. As quatro variáveis mantêm-se no modelo, porque o [enunciado](documents/enunciado-trabalho-computacional.pdf) define o modelo com AT, V, AP e RH.
+Como o AT e o V transportam informação parecida, é mais difícil separar o efeito de cada um nos pesos. As quatro variáveis ficam no modelo, porque o enunciado o define com AT, V, AP e RH.
 
-A correlação mede apenas relações lineares. Um valor perto de zero, como o do AP com o RH, indica ausência de relação linear e não ausência de qualquer relação.
+Fontes: enunciado 5.1; livro 4.5.5.
 
 ### Divisão treino / validação / teste
 
-**Tarefa:** dividir aleatoriamente em 70 / 15 / 15 %, de forma reprodutível. *(§5.2)*
+Dividimos os dados ao acaso em 70 / 15 / 15 %, de forma reprodutível.
 
 ### Conclusões da divisão dos dados
 
-As 9568 observações foram divididas aleatoriamente em treino (6698, 70 %), validação (1435, 15 %) e teste (1435, 15 %), com a semente 42 em `np.random.default_rng`, o que torna a divisão reprodutível. O tamanho do teste foi calculado por subtração, para que os três conjuntos somem sempre o total.
+As 9568 observações foram divididas ao acaso em treino (6698, 70 %), validação (1435, 15 %) e teste (1435, 15 %). A divisão usa a semente 42 em `np.random.default_rng` e é, por isso, reprodutível. O tamanho do teste resulta de uma subtração, para que os três conjuntos somem sempre o total.
 
-Os conjuntos não partilham linhas e, em cada um, X e y correspondem às mesmas observações. O treino é usado para ajustar os pesos, a validação para escolher os hiperparâmetros e o teste só na avaliação final.
+Os conjuntos não partilham linhas, e em cada um X e y correspondem às mesmas observações. O treino serve para ajustar os pesos e a validação para escolher os hiperparâmetros. O teste só entra na avaliação final.
+
+Fontes: enunciado 5.2.
 
 ### Padronização e matriz X̃
 
-**Tarefa:** padronizar as 4 variáveis explicativas com μ e σ do treino (sem padronizar o termo independente) e construir X̃ nas versões bruta e padronizada. *(§2, §5.3)*
+Padronizamos as 4 variáveis explicativas com μ e σ do treino, sem padronizar o termo independente. Depois construímos X̃ nas versões bruta e padronizada.
 
 ### Conclusões da padronização e da matriz X̃
 
-Padronizámos as variáveis explicativas por causa das diferenças de escala encontradas na A2. A média do AP é 51,56 vezes maior do que a do AT. O desvio-padrão do AP é pequeno em relação à sua média, por isso a coluna do AP fica quase proporcional à coluna de 1s de X̃. Com variáveis em escalas tão diferentes, um tamanho de passo adequado para um peso pode ser demasiado grande para outro, e o gradiente descendente pode oscilar e convergir devagar. O efeito no condicionamento de X̃ᵀX̃ será quantificado na A6.
+A padronização responde às diferenças de escala encontradas na A2. Sem ela, o gradiente descendente pode oscilar e convergir devagar. A A6 quantifica o efeito no condicionamento de X̃ᵀX̃.
 
-Cada valor foi transformado com a fórmula (x − μ) / σ, que subtrai a média da variável e divide pelo seu desvio-padrão. Um valor padronizado indica a quantos desvios-padrão a observação está da média: um valor positivo fica acima da média e um negativo fica abaixo. Por exemplo, a primeira observação do treino tem AT = 13,70 °C, que passa a −0,7966 depois da padronização.
+Cada valor foi transformado com (x − μ) / σ. O resultado diz a quantos desvios-padrão a observação está da média: positivo acima, negativo abaixo. Por exemplo, a primeira observação do treino tem AT = 13,70 °C, que passa a −0,7966.
 
 Em notação matemática, para cada variável explicativa $j = 1, \dots, 4$, com os $N$ exemplos de treino:
 
@@ -179,19 +193,20 @@ $$\tilde X = \begin{bmatrix} 1 & AT_1 & V_1 & AP_1 & RH_1 \\ \vdots & \vdots & \
 
 e a linha $i$ de $\tilde X\theta$ é a previsão $\hat y_i = b + w_1 AT_i + w_2 V_i + w_3 AP_i + w_4 RH_i$.
 
-A média e o desvio-padrão de AT, V, AP e RH foram calculados só no treino, com o desvio-padrão a dividir por n (`ddof=0`). Depois de padronizado, o treino tem média 0 e desvio-padrão 1 em todas as variáveis. A validação e o teste foram padronizados com os mesmos valores do treino, e as suas médias ficaram entre −0,0412 e 0,0536.
+A média e o desvio-padrão de AT, V, AP e RH vêm só do treino, com divisão por n (`ddof=0`). O treino padronizado tem média 0 e desvio-padrão 1 em todas as variáveis. A validação e o teste foram padronizados com os valores do treino, e as suas médias ficaram entre −0,0412 e 0,0536.
 
-A coluna de 1s do termo independente foi acrescentada depois da padronização, por isso não foi padronizada, como exige o [enunciado](documents/enunciado-trabalho-computacional.pdf) (secção 5.3). Obtivemos seis matrizes X̃ de 5 colunas (1, AT, V, AP, RH): treino, validação e teste, cada uma na versão bruta e na padronizada. A resposta PE não foi padronizada e mantém-se em MW.
+A coluna de 1s do termo independente entrou depois da padronização, por isso não foi padronizada, como exige o enunciado. Obtivemos seis matrizes X̃ de 5 colunas (1, AT, V, AP, RH): treino, validação e teste, cada uma na versão bruta e na padronizada. A resposta PE não foi padronizada e mantém-se em MW.
+
+Fontes: enunciado 2 e 5.3.
 
 ### Fundamentação teórica
 
-**Tarefa:** *(§3.1)*
-
+Esta secção responde às cinco alíneas do enunciado:
 1. ∇_w J(w,b) e ∂J/∂b
 2. ∇J(θ) na forma matricial
 3. Hessiana ∇²J(θ)
 4. Convexidade; condições para convexidade estrita e unicidade do minimizador
-5. Consequências da convexidade (mínimos locais vs globais)
+5. Consequências da convexidade (mínimos locais e globais)
 
 **Ponto de partida.** A função de custo é
 
@@ -235,25 +250,27 @@ $$\operatorname{rank}(\tilde X) = 5 \;\Longrightarrow\; v^\top H v > 0 \ \ \fora
 
 Em termos de valores próprios, se $Hv = \lambda v$ com $\lVert v\rVert = 1$, então $v^\top H v = \lambda$; $H$ é definida positiva se e só se todos os $\lambda > 0$. Se uma coluna fosse combinação das outras (por exemplo, AP exatamente constante, proporcional à coluna de 1s), existiria $v \ne 0$ com $\tilde X v = 0$, a curvatura nessa direção seria nula e haveria infinitos minimizadores. No CCPP o AP varia pouco, pelo que as colunas são independentes mas quase dependentes, o que torna o problema mal condicionado sem padronização (A6).
 
-**3.1.5 Consequências da convexidade**
+**3.1.5 Consequências da convexidade.**
 
 Uma função convexa e diferenciável nunca fica abaixo dos seus hiperplanos tangentes:
 
 $$J(\theta) \ge J(\theta_0) + \nabla J(\theta_0)^\top (\theta - \theta_0) \quad \text{para quaisquer } \theta, \theta_0.$$
 
-Se num ponto $\theta_0$ o gradiente é nulo, $\nabla J(\theta_0) = 0$, o segundo termo desaparece e fica $J(\theta) \ge J(\theta_0)$ para todo o $\theta$. Ou seja, $\theta_0$ é um mínimo global. Como J é convexa (alínea 4), qualquer ponto onde o gradiente se anula, e portanto qualquer mínimo local, é também um mínimo global.
+Seja $\theta_0$ um ponto onde o gradiente é nulo, $\nabla J(\theta_0) = 0$. Aí o segundo termo desaparece e fica $J(\theta) \ge J(\theta_0)$ para todo o $\theta$. Logo, $\theta_0$ é um mínimo global. Como J é convexa (alínea 4), qualquer ponto onde o gradiente se anula, e portanto qualquer mínimo local, é também um mínimo global.
 
-Quando $\tilde X$ tem as 5 colunas linearmente independentes, J é estritamente convexa e o minimizador é único (alínea 4). Esse minimizador é a solução de referência $\theta^*$ calculada na secção 3.2.
+Quando $\tilde X$ tem as 5 colunas linearmente independentes, J é estritamente convexa e o minimizador é único (alínea 4). Esse minimizador é a solução de referência $\theta^*$ calculada na A6.
 
 Para o gradiente descendente, isto tem três consequências:
 
 1. O algoritmo não pode ficar preso num mínimo local que não seja o global, porque esses mínimos não existem.
 2. Como o minimizador é único, todas as inicializações levam ao mesmo $\theta^*$, se o algoritmo convergir. A inicialização só altera o número de iterações necessárias.
-3. O gradiente só se anula em $\theta^*$, o que justifica usar $\|\nabla J(\theta)\|_2 < \varepsilon$ como critério de paragem. Um gradiente pequeno não garante, porém, que $\theta$ esteja perto de $\theta^*$. Como $\nabla J(\theta) = \nabla^2 J \, (\theta - \theta^*)$, temos $\|\theta - \theta^*\|_2 \le \|\nabla J(\theta)\|_2 / \lambda_{\min}$, onde $\lambda_{\min}$ é o menor valor próprio da Hessiana. Quando $\lambda_{\min}$ é muito pequeno, $\theta$ pode estar longe de $\theta^*$ mesmo com um gradiente pequeno.
+3. O gradiente só se anula em $\theta^*$, o que justifica usar $\|\nabla J(\theta)\|_2 < \varepsilon$ como critério de paragem. Um gradiente pequeno não basta, porém, para que $\theta$ esteja perto de $\theta^*$. Como $\nabla J(\theta) = \nabla^2 J \, (\theta - \theta^*)$, temos $\|\theta - \theta^*\|_2 \le \|\nabla J(\theta)\|_2 / \lambda_{\min}$, onde $\lambda_{\min}$ é o menor valor próprio da Hessiana. Quando $\lambda_{\min}$ é muito pequeno, $\theta$ pode estar longe de $\theta^*$ mesmo com um gradiente pequeno.
+
+Fontes: enunciado 3.1.
 
 ### Solução de referência θ\*
 
-**Tarefa:** calcular θ\* por QR ou pseudoinversa, sem inverter X̃ᵀX̃. *(§3.2)*
+Calculamos θ\* por QR ou pseudoinversa, sem inverter X̃ᵀX̃.
 
 **Equações normais.** No mínimo, o gradiente anula-se. Multiplicando por $N > 0$ e distribuindo:
 
@@ -279,13 +296,21 @@ Como $d^\top H d > 0$ para $d \ne 0$, qualquer afastamento de $\theta^*$ aumenta
 
 $$\boxed{\nabla J(\theta) = H\,(\theta - \theta^*)}$$
 
-**Verificação da decomposição QR.** Para confirmar que a decomposição está correta, multiplicámos as duas matrizes obtidas e comparámos o produto Q·R com a matriz X̃ de treino padronizada (6698 × 5). O teste de igualdade exata (`np.array_equal`) falha, porque o computador arredonda os números nas últimas casas decimais. O teste com tolerância (`np.allclose`) passa. A maior diferença entre Q·R e X̃ é 9,28 × 10⁻¹⁴, muito abaixo da escala dos dados padronizados, que andam em geral entre −4 e 4. A decomposição reconstrói X̃ e pode ser usada para calcular θ\* sem inverter X̃ᵀX̃.
+**Verificação da decomposição QR.**
 
-**Lado direito do sistema.** Com X̃ = QR, o problema de mínimos quadrados passa a ser Rθ = Qᵀy, porque as colunas de Q são ortonormais (QᵀQ = I). O vetor `Qt_y` tem 5 valores, um por coluna de Q, e cada um mede quanto de y está na direção dessa coluna. Estes valores ainda não são os parâmetros do modelo (b e os pesos de AT, V, AP e RH). Para os obter, resolve-se Rθ = Qᵀy na célula seguinte, e é o R que liga as colunas de Q às colunas originais de X̃.
+Para confirmar a decomposição, comparámos o produto Q·R com a matriz X̃ de treino padronizada (6698 × 5). O teste de igualdade exata (`np.array_equal`) falha por causa dos erros de arredondamento em vírgula flutuante. O teste com tolerância (`np.allclose`) passa. A maior diferença entre Q·R e X̃ fica abaixo de 10⁻¹³. O valor exato muda de máquina para máquina. Os dados padronizados estão em geral entre −4 e 4, muito acima desta diferença. A decomposição reconstrói X̃, e com ela θ\* calcula-se sem inverter X̃ᵀX̃.
 
-**Cálculo e verificação de θ\*.** Como R é triangular superior, o sistema Rθ = Qᵀy resolve-se de baixo para cima com `np.linalg.solve`, sem inverter X̃ᵀX̃. Obtivemos θ\* = (454,408; −14,8587; −2,9385; 0,2864; −2,3104), pela ordem b, AT, V, AP e RH. Para confirmar o resultado, calculámos θ\* de novo com `np.linalg.lstsq`, que resolve os mínimos quadrados por outro método (SVD). Os dois vetores coincidem (`np.allclose` devolve `True`) e X̃ tem rank 5, ou seja, as cinco colunas são independentes e o mínimo é único. Este θ\* é a referência usada para medir até onde chegam o GD, o SGD e o mini-batch.
+**Lado direito do sistema.**
 
-**Verificação do QR e de θ\*.** As três propriedades da decomposição confirmam-se: QᵀQ = I, R é triangular superior e Q·R reconstrói X̃ (os três testes com `np.allclose` devolvem `True`). Com os resíduos r = X̃θ\* − y, o gradiente ∇J(θ\*) = (1/N)·X̃ᵀr tem as cinco componentes entre 1,3 × 10⁻¹⁴ e 4,3 × 10⁻¹⁴ em valor absoluto, o que corresponde a zero à precisão do computador. θ\* é, por isso, um ponto crítico de J. Como a Hessiana (1/N)·X̃ᵀX̃ tem todos os valores próprios positivos (o menor é 0,1021) e X̃ tem rank 5, J é estritamente convexa e este ponto crítico é o seu único mínimo global.
+Com X̃ = QR e QᵀQ = I, o problema de mínimos quadrados reduz-se a Rθ = Qᵀy. O vetor `Qt_y` tem 5 valores, um por coluna de Q. Cada valor é a projeção de y nessa coluna. Estes valores ainda não são os parâmetros do modelo (b e os pesos de AT, V, AP e RH). Os parâmetros saem da resolução de Rθ = Qᵀy na célula seguinte. É a matriz R que liga as colunas de Q às colunas de X̃.
+
+**Cálculo e verificação de θ\*.**
+
+Como R é triangular superior, o sistema Rθ = Qᵀy resolve-se com `np.linalg.solve`, sem inverter X̃ᵀX̃. Obtivemos θ\* = (454,408; −14,8587; −2,9385; 0,2864; −2,3104), pela ordem b, AT, V, AP e RH. Para confirmar, calculámos θ\* de novo com `np.linalg.lstsq`, que usa outro método (SVD). Os dois vetores coincidem (`np.allclose` devolve `True`). X̃ tem característica (rank) 5, ou seja, as cinco colunas são linearmente independentes. Este θ\* é a referência para medir até onde chegam o GD, o SGD e o mini-batch.
+
+**Verificação do QR e de θ\*.**
+
+Além da reconstrução Q·R = X̃, confirmam-se QᵀQ = I e R triangular superior. Os três testes com `np.allclose` devolvem `True`. Com os resíduos r = X̃θ\* − y, o gradiente é ∇J(θ\*) = (1/N)·X̃ᵀr. As suas cinco componentes ficam abaixo de 10⁻¹² em valor absoluto, o que é zero à precisão da máquina. θ\* é, por isso, um ponto estacionário de J. A Hessiana (1/N)·X̃ᵀX̃ tem todos os valores próprios positivos, e o menor é 0,1021. Logo, J é estritamente convexa e este ponto é o seu único mínimo global.
 
 **Fórmulas da Hessiana e do condicionamento.** Os valores próprios $\lambda$ de $H$ resolvem $Hv = \lambda v$ e são as curvaturas de $J$ nas direções principais (os vetores próprios $v$). Deles saem três números:
 
@@ -308,25 +333,41 @@ $$H_{\text{pad}} \approx \begin{bmatrix} 1 & 0 & 0 & 0 & 0 \\ 0 & 1 & 0{,}8456 &
 
 O $\lambda_{\max}$ bruto vem do AP: $H_{44} = \frac{1}{N}\sum_i AP_i^2 \approx 1{,}03 \times 10^{6}$, porque $1013^2 \approx 1{,}03 \times 10^{6}$. O $\lambda_{\min}$ padronizado está sobretudo na direção em que AT sobe e V desce (vetor próprio com cerca de −0,77 em AT e +0,57 em V), consequência da correlação de 0,85 entre as duas.
 
-**Valores próprios da Hessiana e número de condição.** A Hessiana de J é H = (1/N)·X̃ᵀX̃ e não depende de θ. Os seus valores próprios são as curvaturas de J nas cinco direções principais. Nos dados padronizados vão de 0,1021 a 2,4354, e o valor 1,0 corresponde à direção do intercepto, porque a centragem deixa as outras colunas perpendiculares à coluna de 1s. Nos dados brutos vão de 2,35 × 10⁻⁵ a 1,04 × 10⁶: a curvatura máxima vem sobretudo de AP, com valores perto de 1013 hPa, e a mínima da direção em que AP e a coluna de 1s quase se anulam. Em ambos os casos todos os valores próprios são positivos, por isso J tem um único mínimo. O número de condição κ = λmax/λmin é 23,84 com padronização e 4,41 × 10¹⁰ sem ela. Para o gradiente descendente convergir, o passo tem de cumprir η < 2/λmax, ou seja, η < 0,82 nos dados padronizados e η < 1,9 × 10⁻⁶ nos brutos. Com um passo tão pequeno, a direção de curvatura 2,35 × 10⁻⁵ quase não avança, o que antecipa a lentidão do método sem padronização.
+**Valores próprios da Hessiana e número de condição.**
 
-**Visualização de J em ℝ³.** Os gráficos mostram um corte de J em que variam apenas b e w_AP; os outros três parâmetros ficam fixos no valor de θ\*. Sem padronização, a superfície é uma ravina e as curvas de nível são retas quase paralelas, com elipses tão alongadas que não chegam a fechar dentro da janela. O fundo da ravina segue a direção em que subir b em cerca de 1013 e descer w_AP em 1 deixa as previsões quase iguais, porque AP varia pouco em torno de 1013 hPa e a sua coluna é quase paralela à coluna de 1s. É a direção do valor próprio mínimo, 2,35 × 10⁻⁵. Na mesma janela, J chega a cerca de 180 000 com variações de ±0,3 em w_AP e de ±300 em b. Com padronização, a superfície é uma taça e as curvas de nível são círculos centrados em θ\*: neste corte as duas curvaturas valem 1, porque a coluna de 1s e a coluna de AP padronizada são perpendiculares e têm a mesma escala. O κ = 23,84 do modelo completo vem de outras direções, sobretudo do par AT e V (correlação 0,84), que este corte não mostra. Para o gradiente descendente, a diferença é direta: na taça o gradiente aponta para θ\*, na ravina aponta quase perpendicularmente ao fundo, e o método oscila entre as paredes e avança devagar ao longo do vale.
+A Hessiana de J é H = (1/N)·X̃ᵀX̃ e não depende de θ. Os seus valores próprios são as curvaturas de J nas cinco direções principais. Nos dados padronizados vão de 0,1021 a 2,4354. O valor 1,0 corresponde à direção do termo independente, porque a centragem deixa as outras colunas perpendiculares à coluna de 1s.
+
+Nos dados brutos, os valores próprios vão de 2,35 × 10⁻⁵ a 1,04 × 10⁶. A curvatura máxima vem sobretudo do AP, com valores perto de 1013 mbar. A mínima vem da direção em que o AP e a coluna de 1s quase se anulam.
+
+O número de condição κ = λmax/λmin é 23,84 com padronização e 4,41 × 10¹⁰ sem ela. Para o gradiente descendente convergir, o passo tem de cumprir η < 2/λmax. Isto dá η < 0,82 nos dados padronizados e η < 1,9 × 10⁻⁶ nos brutos. Com um passo tão pequeno, a direção de curvatura 2,35 × 10⁻⁵ quase não avança, e o método fica lento.
+
+**Visualização de J em ℝ³.**
+
+Os gráficos mostram um corte de J em que só variam b e w_AP. Os outros três parâmetros ficam fixos em θ\*.
+
+Sem padronização, a superfície é uma ravina. As curvas de nível são retas quase paralelas: elipses tão alongadas que não fecham dentro da janela. O fundo da ravina segue a direção em que subir b em cerca de 1013 e descer w_AP em 1 deixa as previsões quase iguais. Isto acontece porque o AP varia pouco em torno de 1013 mbar e a sua coluna é quase paralela à coluna de 1s. É a direção do valor próprio mínimo, 2,35 × 10⁻⁵. Na mesma janela, J chega a cerca de 180 000 com variações de ±0,3 em w_AP e de ±300 em b.
+
+Com padronização, a superfície é uma taça e as curvas de nível são círculos centrados em θ\*. Neste corte, as duas curvaturas valem 1. A coluna de 1s e a coluna do AP padronizada são perpendiculares e têm a mesma escala. O κ = 23,84 do modelo completo vem de outras direções, sobretudo do par AT e V (correlação 0,84), que este corte não mostra.
+
+Na taça, o gradiente aponta para θ\*. Na ravina, aponta quase perpendicularmente ao fundo, e o método oscila entre as paredes e avança devagar ao longo do vale.
 
 ### Conclusões da solução de referência e do condicionamento
 
-As verificações anteriores fixam θ\* = (454,408; −14,8587; −2,9385; 0,2864; −2,3104), pela ordem b, AT, V, AP e RH, como o único mínimo de J nos dados padronizados. No treino, J(θ\*) ≈ 10,28, o que corresponde a um MSE de 20,56 e a um RMSE de cerca de 4,53 MW. Nenhum algoritmo pode descer abaixo deste custo no treino, e a distância ‖θ − θ\*‖ passa a medir quanto falta a cada método da Parte B.
+No treino, J(θ\*) ≈ 10,28, o que corresponde a um MSE de 20,56 e a um RMSE de cerca de 4,53 MW. Nenhum algoritmo pode descer abaixo deste custo no treino. A distância ‖θ − θ\*‖ mede quanto falta a cada método da Parte B.
 
-Os pesos padronizados dão a variação da PE por desvio-padrão de cada variável. O AT domina: cerca de −15 MW por desvio-padrão, contra menos de 3 MW em valor absoluto para as outras três. Em unidades originais, o mesmo efeito é −1,991 MW por °C. O termo independente é a média da PE no treino. O peso do RH é negativo apesar da correlação positiva com a PE (0,3898), porque mede o efeito do RH com AT, V e AP fixos.
+Os pesos padronizados dão a variação da PE por desvio-padrão de cada variável. O AT domina: cerca de −15 MW por desvio-padrão, contra menos de 3 MW em valor absoluto nas outras três. Em unidades originais, o mesmo efeito é −1,991 MW por °C. O termo independente é a média da PE no treino. O peso do RH é negativo apesar da correlação positiva com a PE (0,3898). Esse peso mede o efeito do RH com AT, V e AP fixos.
 
-Os valores próprios têm três consequências para a implementação. Primeiro, como ∇J(θ) = H(θ − θ\*), qualquer θ cumpre ‖θ − θ\*‖ ≤ ‖∇J(θ)‖/λmin ≈ 9,8·‖∇J(θ)‖ nos dados padronizados; parar quando a norma do gradiente for inferior a ε garante que θ está a menos de cerca de 10ε de θ\*. Segundo, o próprio θ\* tem gradiente da ordem de 10⁻¹⁴ (10⁻¹¹ nos dados brutos), pelo que tolerâncias abaixo desse nível não são atingíveis. Terceiro, com η = 1/λmax, o erro na direção mais plana diminui por um fator 1 − 1/κ em cada iteração: reduzi-lo um milhão de vezes exige cerca de 330 iterações nos dados padronizados (κ = 23,84) e cerca de 6 × 10¹¹ nos brutos (κ = 4,41 × 10¹⁰).
+Os valores próprios têm três consequências para a implementação. Primeiro, como ∇J(θ) = H(θ − θ\*), qualquer θ cumpre ‖θ − θ\*‖ ≤ ‖∇J(θ)‖/λmin ≈ 9,8·‖∇J(θ)‖ nos dados padronizados. Se o treino parar quando a norma do gradiente for inferior a ε, θ fica a menos de cerca de 10ε de θ\*. Segundo, o próprio θ\* tem gradiente inferior a 10⁻¹² (inferior a 10⁻⁹ nos dados brutos). Tolerâncias abaixo desse nível não são atingíveis. Terceiro, com η = 1/λmax, o erro na direção mais plana diminui por um fator 1 − 1/κ em cada iteração. Reduzi-lo um milhão de vezes exige cerca de 330 iterações nos dados padronizados (κ = 23,84). Nos brutos (κ = 4,41 × 10¹⁰), exige cerca de 6 × 10¹¹.
 
 $$k = \frac{\ln\left(10^{-6}\right)}{\ln\left(1 - 1/\kappa\right)}: \qquad k_{\text{pad}} = \frac{-13{,}82}{\ln(1 - 1/23{,}84)} = \frac{-13{,}82}{-0{,}0429} \approx 322, \qquad k_{\text{bruto}} \approx 4{,}41 \times 10^{10} \times 13{,}82 \approx 6 \times 10^{11}$$
 
-Daqui resulta a configuração da Parte B. As experiências com GD, SGD e mini-batch usam os dados padronizados, onde todos os passos da grelha do [enunciado](documents/enunciado-trabalho-computacional.pdf), de 10⁻⁵ a 10⁻¹, ficam abaixo do limite 2/λmax ≈ 0,82. Nos dados brutos, esses mesmos passos estão todos acima de 1,9 × 10⁻⁶ e o método diverge; a comparação pedida no [enunciado](documents/enunciado-trabalho-computacional.pdf) exige passos abaixo desse valor, e mesmo assim não se espera convergência num número de épocas razoável. O κ que resta nos dados padronizados vem sobretudo do par AT e V (correlação 0,84).
+Daqui resulta a configuração da Parte B. As experiências com GD, SGD e mini-batch usam os dados padronizados. Aí, todos os passos da grelha do enunciado, de 10⁻⁵ a 10⁻¹, ficam abaixo do limite 2/λmax ≈ 0,82. Nos dados brutos, esses passos estão todos acima de 1,9 × 10⁻⁶ e o método diverge. A comparação pedida no enunciado exige aí passos abaixo desse valor. Mesmo com esses passos, não se espera convergência num número de épocas razoável.
+
+Fontes: enunciado 3.2.
 
 ### Implementação de GD, SGD e mini-batch
 
-**Tarefa:** implementar de raiz (NumPy, sem otimizadores prontos), com os parâmetros: taxa de aprendizagem, máximo de épocas, inicialização, dimensão do mini-batch, embaralhamento e semente. *(§4)*
+Implementamos os três algoritmos de raiz em NumPy, sem otimizadores prontos. A função aceita a taxa de aprendizagem, o máximo de épocas, a inicialização, a dimensão do mini-batch, o embaralhamento e a semente.
 
 **Regra de atualização.** As três variantes usam o mesmo passo, $\theta \leftarrow \theta - \eta\, g$, e diferem apenas no lote $\mathcal{B}$ de $B$ linhas usado para estimar o gradiente:
 
@@ -354,15 +395,37 @@ $$\boxed{0 < \eta < \frac{2}{\lambda_{\max}}}$$
 
 Com $\eta = 1/\lambda_{\max}$, a direção mais lenta encolhe por $1 - \lambda_{\min}/\lambda_{\max} = 1 - 1/\kappa$ em cada passo, e é por isso que o número de condição controla a velocidade.
 
-**Cortes de J no ponto de partida θ = 0.** Cada gráfico mostra a variação de J quando se mexe num só parâmetro, com os outros quatro fixos em 0. Nos dados padronizados, cada corte é uma parábola de curvatura 1, e a inclinação da tangente em 0 é a componente correspondente de `gradiente_J`: −454,41 em b, 16,24 em w_AT, 14,91 em w_V, −8,73 em w_AP e −6,66 em w_RH. O gradiente descendente anda no sentido contrário à inclinação, por isso sobe b, w_AP e w_RH e desce w_AT e w_V. A componente de b é cerca de 28 vezes maior do que a maior das outras, e o corte de b é mais de 700 vezes mais profundo (cerca de −103 000 contra no máximo −132), pelo que o primeiro passo altera sobretudo o termo independente. O mínimo do corte de b, 454,41, coincide com o b de θ\*, porque a coluna de 1s é perpendicular às colunas padronizadas. Nos pesos isso não acontece: os mínimos dos cortes são −16,24, −14,91, 8,73 e 6,66, enquanto θ\* tem −14,86, −2,94, 0,29 e −2,31, e no RH até o sinal muda. A diferença vem das correlações entre variáveis, sobretudo AT e V (0,85). Por isso, acertar cada parâmetro uma única vez a partir de θ = 0 não chega a θ\*: o gradiente descendente atualiza os cinco em conjunto e repete o passo até convergir.
+**Cortes de J no ponto de partida θ = 0.**
 
-**Primeiro teste do gradiente descendente (lote completo).** Com θ₀ = 0, η = 0,5 e 200 épocas nos dados padronizados, o GD chega a ‖θ − θ\*‖ = 2,9 × 10⁻⁴, e J desce de 103 389,71 para 10,278832, a cerca de 4 × 10⁻⁹ do valor mínimo calculado no A6. As diferenças que restam aparecem na quarta casa decimal de w_AT, w_V e w_RH. Em cada época, a componente do erro em cada direção própria é multiplicada por 1 − ηλ. Na direção de b, com λ = 1, o fator é 0,5, e o erro inicial de 454 fica abaixo de 10⁻⁹ ao fim de cerca de 40 épocas. Na direção de λmax = 2,4354, o fator é −0,22: essa componente troca de sinal em cada época, mas encolhe, porque η = 0,5 está abaixo do limite 2/λmax ≈ 0,82. Como todos os fatores têm valor absoluto menor que 1, J desce em todas as épocas. A direção mais lenta é a de λmin = 0,1021, ligada sobretudo ao par AT e V, com fator 0,949; ao fim de 200 épocas ainda resta cerca de 3 × 10⁻⁵ do erro inicial nessa direção, e é daí que vêm as diferenças na quarta casa decimal.
+Cada gráfico mostra a variação de J quando muda um só parâmetro e os outros quatro ficam em 0. Nos dados padronizados, cada corte é uma parábola de curvatura 1. A inclinação da tangente em 0 é a componente correspondente de `gradiente_J`. Em b vale −454,41, em w_AT 16,24 e em w_V 14,91. Em w_AP vale −8,73 e em w_RH −6,66. O gradiente descendente anda no sentido contrário: sobe b, w_AP e w_RH e desce w_AT e w_V.
 
-**Teste da função de treino com mini-batches.** Com θ₀ = 0, η = 0,01, 20 épocas e a semente 0, a mesma função foi corrida com B = 6698 (GD), B = 32 (mini-batch) e B = 1 (SGD), o que dá 20, 4200 e 133 960 atualizações. O GD fica a ‖θ − θ\*‖ = 371,9 e J = 69 135: cada passo reduz o erro em 1 %, e 454,7 × 0,99²⁰ ≈ 371,9, pelo que 20 passos deste tamanho estão longe de chegar a θ\*. O mini-batch chega a ‖θ − θ\*‖ = 0,137 e J = 10,2845, a 0,006 do mínimo de 10,2788. O SGD faz 32 vezes mais atualizações do que o mini-batch e termina mais longe, a 1,167 de θ\* e com J = 11,0970. Ao fim de uma só época já estava a 1,15, e as 19 épocas seguintes não o aproximaram: com η fixo, o gradiente de cada linha isolada desvia θ em direções diferentes e o método oscila à volta do mínimo. O SGD também demorou 1,00 s, contra 0,09 s do mini-batch, porque o ciclo em Python corre uma vez por linha. Estes valores servem para validar a implementação; a comparação entre algoritmos, com η ajustado a cada B e cinco sementes, fica para a Parte B.
+A componente de b é cerca de 28 vezes a maior das outras. O corte de b é mais de 700 vezes mais profundo (cerca de −103 000 contra no máximo −132). O primeiro passo altera, por isso, sobretudo o termo independente.
+
+O mínimo do corte de b, 454,41, coincide com o b de θ\*, porque a coluna de 1s é perpendicular às colunas padronizadas. Nos pesos isso não acontece. Os mínimos dos cortes são −16,24, −14,91, 8,73 e 6,66. Em θ\*, os mesmos pesos valem −14,86, −2,94, 0,29 e −2,31, e no RH até o sinal muda. A diferença vem das correlações entre variáveis, sobretudo AT e V (0,84). Por isso, ajustar cada parâmetro uma vez a partir de θ = 0 não chega a θ\*. O gradiente descendente atualiza os cinco em conjunto e repete o passo até convergir.
+
+**Primeiro teste do gradiente descendente (lote completo).**
+
+Com θ₀ = 0, η = 0,5 e 200 épocas nos dados padronizados, o GD chega a ‖θ − θ\*‖ = 2,9 × 10⁻⁴. J desce de 103 389,71 para 10,278832, a cerca de 4 × 10⁻⁹ do mínimo calculado na A6. As diferenças que restam estão na quarta casa decimal de w_AT, w_V e w_RH.
+
+Em cada época, a componente do erro em cada direção própria é multiplicada por 1 − ηλ. Na direção de b, com λ = 1, o fator é 0,5. O erro inicial de 454 fica abaixo de 10⁻⁹ ao fim de cerca de 40 épocas. Na direção de λmax = 2,4354, o fator é −0,22. Essa componente troca de sinal em cada época, mas encolhe, porque η = 0,5 está abaixo do limite 2/λmax ≈ 0,82. Como todos os fatores têm valor absoluto menor que 1, J desce em todas as épocas.
+
+A direção mais lenta é a de λmin = 0,1021, ligada sobretudo ao par AT e V, com fator 0,949. Ao fim de 200 épocas resta cerca de 3 × 10⁻⁵ do erro inicial nessa direção. É daí que vêm as diferenças na quarta casa decimal.
+
+**Teste da função de treino com mini-batches.**
+
+Este teste valida a implementação. A comparação entre algoritmos, com η ajustado a cada B e cinco sementes, é feita na Parte B.
+
+Com θ₀ = 0, η = 0,01, 20 épocas e a semente 0, a mesma função correu com três valores de B. B = 6698 é o GD, B = 32 o mini-batch e B = 1 o SGD, o que dá 20, 4200 e 133 960 atualizações.
+
+O GD fica a ‖θ − θ\*‖ = 371,9 e J = 69 135. Cada passo reduz o erro em 1 %, e 454,7 × 0,99²⁰ ≈ 371,9: 20 passos deste tamanho ficam longe de θ\*. O mini-batch chega a ‖θ − θ\*‖ = 0,137 e J = 10,2845, a 0,006 do mínimo de 10,2788.
+
+O SGD faz 32 vezes mais atualizações do que o mini-batch e termina mais longe, a 1,167 de θ\* e com J = 11,0970. Ao fim de uma época já estava a 1,15, e as 19 seguintes não o aproximaram. Com η fixo, o gradiente de cada linha isolada desvia θ em direções diferentes, e o método oscila à volta do mínimo. O SGD foi também o mais lento (mais de 20 vezes o tempo do mini-batch), porque o ciclo em Python corre uma vez por linha.
+
+Fontes: enunciado 4.
 
 ### Critérios de paragem e métricas
 
-**Tarefa:** pelo menos 2 critérios de paragem, mais o máximo de épocas *(§4.1)*; função para MSE, RMSE, R² e ‖θ − θ\*‖ *(§7)*.
+Definimos pelo menos 2 critérios de paragem, além do máximo de épocas. Escrevemos também uma função para MSE, RMSE, R² e ‖θ − θ\*‖.
 
 **Critérios implementados.** No fim de cada época $k$, o treino para quando se cumpre o primeiro de:
 
@@ -388,23 +451,68 @@ $$\text{MSE} = \frac{1}{n}\sum_{i=1}^{n}\left(y_i - \hat y_i\right)^2, \qquad \t
 
 Como $J$ tem o fator $\frac{1}{2}$, no treino $\text{MSE} = 2J$: $J(\theta^*) = 10{,}2788$ dá $\text{MSE} = 20{,}558$ e $\text{RMSE} = \sqrt{20{,}558} = 4{,}534$ MW.
 
-**Critérios de paragem.** A função `treinar_mix_gd_c_criterios` termina o treino por uma de três razões, avaliadas no fim de cada época: atingir o número máximo de épocas; a variação do custo ficar abaixo de uma tolerância, |J(θₖ) − J(θₖ₋₁)| < ε_J; ou a norma do gradiente ficar abaixo de outra, ‖∇J(θₖ)‖ < ε_g. O gradiente do segundo critério é calculado sempre com o conjunto de treino completo, porque o gradiente de um lote pequeno tem ruído e não se anula em θ\*. Cada critério pode ser desligado passando `None`, e a função devolve o motivo da paragem.
+**Critérios de paragem.**
 
-Os critérios foram testados repetindo o mesmo treino três vezes, com GD (B = 6698), θ₀ = 0, η = 0,5 e um máximo de 1000 épocas. Com ε_J = 10⁻⁶, o treino parou na época 127, a ‖θ − θ\*‖ = 0,0132. Com ε_g = 10⁻³, parou na época 133, a ‖θ − θ\*‖ = 0,00962. Sem critérios, fez as 1000 épocas e terminou a menos de 10⁻⁶ de θ\*. Os dois critérios estão ligados: num passo de GD, J(θₖ) − J(θₖ₊₁) ≈ η‖∇J(θₖ)‖², pelo que exigir ΔJ < 10⁻⁶ com η = 0,5 equivale a exigir ‖∇J‖ ≲ 1,4 × 10⁻³, um pouco menos exigente do que o critério do gradiente com 10⁻³. Só o critério do gradiente dá uma garantia direta sobre a distância ao mínimo, porque ‖θ − θ\*‖ ≤ ‖∇J(θ)‖/λmin, com λmin = 0,1021. Com ε_g = 10⁻³, essa distância fica abaixo de cerca de 0,0098; a distância medida, 0,00962, ficou praticamente sobre o limite, porque o erro que resta está quase todo na direção de λmin.
+A função `treinar_mix_gd_c_criterios` termina o treino por uma de três razões, avaliadas no fim de cada época:
 
-A mesma relação mostra o risco do critério de J. Como ΔJ ≈ η‖∇J‖², com um passo pequeno o custo varia pouco de uma época para a outra mesmo longe do mínimo. Com η = 10⁻⁴ e ε_J = 10⁻⁶, é de esperar que o treino pare quando ‖∇J‖ ≈ 0,1, a uma distância de θ\* que pode chegar a cerca de 1. Nas experiências com taxas pequenas convém, por isso, usar os dois critérios em conjunto e confiar sobretudo no do gradiente. Escolheu-se ε_g = 10⁻³ por garantir uma distância a θ\* da ordem de um centésimo, e ε_J = 10⁻⁶ por corresponder, num custo próximo de 10, a uma variação de cerca de uma parte em dez milhões.
+- O treino atinge o número máximo de épocas.
+- A variação do custo fica abaixo de uma tolerância: |J(θₖ) − J(θₖ₋₁)| < ε_J.
+- A norma do gradiente fica abaixo de outra tolerância: ‖∇J(θₖ)‖ < ε_g.
 
-**Registos e decaimento da taxa de aprendizagem.** A função regista também, no fim de cada época, o tempo decorrido desde o início do treino e, quando recebe o conjunto de validação, o custo J nesse conjunto. Aceita ainda um decaimento da taxa de aprendizagem, ηₖ = η₀/(1 + γk), em que k é o número da época e γ é o parâmetro `decaimento`; com γ = 0, o valor por omissão, o passo é constante. Repetidos os três testes com estes acrescentos e os valores por omissão, os resultados foram os mesmos (127, 133 e 1000 épocas), pelo que o registo e o decaimento não alteram o algoritmo quando não são usados. Estes elementos servem a Parte B: o tempo permite comparar os algoritmos em função do tempo de execução, o custo de validação permite escolher os hiperparâmetros sem usar o conjunto de teste, e o decaimento destina-se a reduzir a oscilação do SGD à volta do mínimo, que com η constante ficou a cerca de 1,17 de θ\* no teste da A7.
+O critério do gradiente usa sempre o conjunto de treino completo. O gradiente de um lote pequeno tem ruído e não se anula em θ\*. Cada critério desliga-se com `None`, e a função devolve o motivo da paragem.
 
-**Métricas de avaliação.** A função `metricas` recebe um vetor θ e um conjunto de dados e devolve quatro valores: o erro quadrático médio, MSE = (1/N)Σ(ŷᵢ − yᵢ)²; a sua raiz, RMSE, na mesma unidade da PE (MW); o coeficiente de determinação, R² = 1 − Σ(ŷᵢ − yᵢ)²/Σ(yᵢ − ȳ)², que indica a fração da variação da PE explicada pelo modelo; e a distância ‖θ − θ\*‖ à solução de referência. Está separada da função de treino para poder ser aplicada a qualquer conjunto: ao treino e à validação durante a escolha dos hiperparâmetros, e ao teste só na avaliação final. Aplicada ao próprio θ\*, dá MSE = 20,558, RMSE = 4,534 MW e R² = 0,9298 no treino, e MSE = 22,456, RMSE = 4,739 MW e R² = 0,9222 na validação. O MSE de treino é o dobro de J(θ\*) = 10,279, porque J tem o fator ½. Na validação, que não foi usada para estimar θ\*, o RMSE sobe 0,2 MW e o R² desce 0,008; com cinco parâmetros para 6698 observações de treino, uma diferença desta ordem não sugere sobreajustamento. Um RMSE de 4,7 MW corresponde a cerca de 1 % da PE média no treino, 454 MW. Os valores de treino são o menor MSE e o maior R² que um modelo linear com estas quatro variáveis pode ter nesse conjunto, e servem de referência para avaliar os resultados do GD, do SGD e do mini-batch.
+Os critérios foram testados com o mesmo treino repetido três vezes: GD (B = 6698), θ₀ = 0, η = 0,5 e um máximo de 1000 épocas. Com ε_J = 10⁻⁶, o treino parou na época 127, a ‖θ − θ\*‖ = 0,0132. Com ε_g = 10⁻³, parou na época 133, a ‖θ − θ\*‖ = 0,00962. Sem critérios, fez as 1000 épocas e terminou a menos de 10⁻⁶ de θ\*.
 
-**Conclusão da implementação (A7).** Os três algoritmos estão numa só função, `treinar_mix_gd_c_criterios`, em que o tamanho do lote B define a variante: B = 1 corresponde ao SGD, B = N_treino = 6698 ao GD e valores intermédios ao mini-batch. Em cada época, as linhas de treino são baralhadas (se `embaralhar=True`, com a semente indicada), divididas em lotes de B linhas, e θ é atualizado uma vez por lote com θ ← θ − η∇J, em que o gradiente é calculado só com as linhas do lote. A função aceita os parâmetros pedidos no [enunciado](documents/enunciado-trabalho-computacional.pdf) (taxa de aprendizagem, número máximo de épocas, inicialização, dimensão do mini-batch, embaralhamento e semente). O ponto de partida é gerado por `inicializar_theta`: θ₀ = 0, ou valores aleatórios normais de média 0 e desvio-padrão 0,01 ou 100.
+Os dois critérios estão ligados. Num passo de GD, J(θₖ) − J(θₖ₊₁) ≈ η‖∇J(θₖ)‖². Exigir ΔJ < 10⁻⁶ com η = 0,5 equivale então a exigir ‖∇J‖ ≲ 1,4 × 10⁻³. Este limite é um pouco menos exigente do que o critério do gradiente com 10⁻³.
 
-No teste final, com θ₀ = 0 e os dois critérios de paragem ligados, o GD (η = 0,5) parou pelo critério da variação de J na época 127, a 0,013 de θ\*. O mini-batch com B = 32 (η = 0,05) e o SGD (η = 0,005) chegaram ao máximo de épocas (200 e 30), a 0,196 e 0,529 de θ\*: com η constante, o ruído dos lotes pequenos mantém θ a oscilar à volta do mínimo, e nem a variação de J nem a norma do gradiente descem até às tolerâncias. O RMSE de validação dos três ficou entre 4,739 MW, igual ao de θ\*, e 4,770 MW. Com decaimento ηₖ = 0,005/(1 + 0,2k), o mesmo SGD terminou a 0,131 de θ\*, quatro vezes mais perto do que com η constante. Nos dados brutos, com η = 0,01, o GD divergiu: J foi multiplicado por cerca de 1,07 × 10⁸ em cada época, o que coincide com (1 − ηλmax)² = 10 353² ≈ 1,07 × 10⁸, calculado a partir do maior valor próprio da Hessiana. A função de treino, a função `metricas` e a solução de referência θ\* ficam prontas para as experiências da Parte B.
+Só o critério do gradiente limita diretamente a distância ao mínimo, pela desigualdade ‖θ − θ\*‖ ≤ ‖∇J(θ)‖/λmin da A6, com λmin = 0,1021. Com ε_g = 10⁻³, essa distância fica abaixo de cerca de 0,0098. A distância medida, 0,00962, ficou quase sobre o limite, porque o erro que resta está quase todo na direção de λmin.
+
+A mesma relação mostra o risco do critério de J. Como ΔJ ≈ η‖∇J‖², com um passo pequeno o custo varia pouco de uma época para a outra, mesmo longe do mínimo. Com η = 10⁻⁴ e ε_J = 10⁻⁶, o treino deve parar quando ‖∇J‖ ≈ 0,1. Nesse ponto, a distância a θ\* pode chegar a cerca de 1. Com taxas pequenas, convém por isso usar os dois critérios em conjunto e dar mais peso ao do gradiente.
+
+Escolhemos ε_g = 10⁻³ porque limita a distância a θ\* a cerca de um centésimo. Escolhemos ε_J = 10⁻⁶ porque, num custo próximo de 10, corresponde a uma variação de cerca de uma parte em dez milhões.
+
+**Registos e decaimento da taxa de aprendizagem.**
+
+No fim de cada época, a função regista também o tempo decorrido desde o início do treino. Quando recebe o conjunto de validação, regista ainda o custo J nesse conjunto. A função aceita um decaimento da taxa de aprendizagem, ηₖ = η₀/(1 + γk), em que k é o número da época e γ é o parâmetro `decaimento`. Com γ = 0, o valor por omissão, o passo é constante.
+
+Repetimos os três testes com estes acrescentos e os valores por omissão. Os resultados foram os mesmos (127, 133 e 1000 épocas), por isso o registo e o decaimento não alteram o algoritmo quando não são usados.
+
+Na Parte B, o tempo serve para comparar os algoritmos pelo tempo de execução, e o custo de validação para escolher os hiperparâmetros sem usar o teste. O decaimento destina-se a reduzir a oscilação do SGD à volta do mínimo. Com η constante, o SGD ficou a cerca de 1,17 de θ\* no teste da A7.
+
+**Métricas de avaliação.**
+
+A função `metricas` recebe um vetor θ e um conjunto de dados e devolve quatro valores:
+
+- O erro quadrático médio, MSE = (1/N)Σ(ŷᵢ − yᵢ)².
+- A sua raiz, RMSE, na unidade da PE (MW).
+- O coeficiente de determinação, R² = 1 − Σ(ŷᵢ − yᵢ)²/Σ(yᵢ − ȳ)², que é a fração da variação da PE explicada pelo modelo.
+- A distância ‖θ − θ\*‖ à solução de referência.
+
+A função está separada da função de treino para se aplicar a qualquer conjunto. Aplica-se ao treino e à validação na escolha dos hiperparâmetros, e ao teste só na avaliação final.
+
+Aplicada ao próprio θ\*, dá MSE = 20,558, RMSE = 4,534 MW e R² = 0,9298 no treino. Na validação dá MSE = 22,456, RMSE = 4,739 MW e R² = 0,9222. O MSE de treino é o dobro de J(θ\*) = 10,279, porque J tem o fator ½. Na validação, que não entrou no cálculo de θ\*, o RMSE sobe 0,2 MW e o R² desce 0,008. Com cinco parâmetros para 6698 observações de treino, uma diferença desta ordem não sugere sobreajustamento. Um RMSE de 4,7 MW é cerca de 1 % da PE média no treino, 454 MW.
+
+Os valores de treino são o menor MSE e o maior R² que um modelo linear com estas quatro variáveis pode ter nesse conjunto. Servem de referência para o GD, o SGD e o mini-batch.
+
+**Síntese da implementação (A7 e A8).**
+
+Os três algoritmos estão numa só função, `treinar_mix_gd_c_criterios`. O tamanho do lote B define a variante: B = 1 é o SGD, B = N_treino = 6698 é o GD e os valores intermédios são o mini-batch. Em cada época, a função baralha as linhas de treino (parâmetro `embaralhar`, com a semente indicada) e divide-as em lotes de B linhas. Depois atualiza θ uma vez por lote com θ ← θ − η∇J, com o gradiente calculado só nas linhas do lote. O ponto de partida vem de `inicializar_theta`: θ₀ = 0, ou valores aleatórios normais de média 0 e desvio-padrão 0,01 ou 100.
+
+No teste final, os dois critérios de paragem estavam ligados e θ₀ = 0. O GD (η = 0,5) parou pelo critério da variação de J na época 127, a 0,013 de θ\*. O mini-batch com B = 32 (η = 0,05) e o SGD (η = 0,005) chegaram ao máximo de épocas, 200 e 30. Terminaram a 0,196 e 0,529 de θ\*. Com η constante, o ruído dos lotes pequenos mantém θ a oscilar à volta do mínimo. Nem a variação de J nem a norma do gradiente descem até às tolerâncias.
+
+O RMSE de validação dos três ficou entre 4,739 MW, igual ao de θ\*, e 4,770 MW. Com decaimento ηₖ = 0,005/(1 + 0,2k), o mesmo SGD terminou a 0,131 de θ\*, quatro vezes mais perto do que com η constante.
+
+Nos dados brutos, com η = 0,01, o GD divergiu. J foi multiplicado por cerca de 1,07 × 10⁸ em cada época. Este fator coincide com (1 − ηλmax)² = 10 353² ≈ 1,07 × 10⁸.
+
+Fontes: enunciado 4.1 e 7.
+
+---
+**Objetos usados na Parte B.**
+A Parte B usa os conjuntos de dados brutos e padronizados, θ\*, a função de treino `treinar_mix_gd_c_criterios` e a função `metricas`.
 
 ### Taxa de aprendizagem (com e sem padronização)
 
-**Tarefa:** para cada variante, comparar ≥ 5 valores de η em várias ordens de grandeza, com dados padronizados e não padronizados; identificar η pequeno / adequado / divergente; relacionar com os valores próprios da Hessiana e com o condicionamento de X̃ᵀX̃. *(§5.3, §6.1)*
+Para cada variante, comparamos pelo menos 5 valores de η em várias ordens de grandeza, com dados padronizados e não padronizados. Identificamos um η pequeno, um adequado e um divergente. Depois relacionamos os resultados com os valores próprios da Hessiana e com o condicionamento de X̃ᵀX̃.
 
 **Fundamentação.** B1 testa a recursão do erro deduzida na A7, $c_{k+1,\,j} = (1 - \eta\lambda_j)\,c_{k,\,j}$. Cada regime corresponde a um valor do fator $1 - \eta\lambda$ nos dados padronizados ($\lambda_{\min} = 0{,}1021$, $\lambda_{\max} = 2{,}4354$, $2/\lambda_{\max} = 0{,}821$):
 
@@ -415,19 +523,21 @@ No teste final, com θ₀ = 0 e os dois critérios de paragem ligados, o GD (η 
 | $0{,}8$ | $0{,}9183$ | $-0{,}9483$ | ainda converge, a oscilar de sinal na direção de $\lambda_{\max}$ |
 | $1{,}0$ | $0{,}8979$ | $-1{,}4354$ | diverge: $\lvert 1 - \eta\lambda_{\max}\rvert > 1$ e essa componente cresce |
 
-As grelhas usadas foram $\eta \in \{0{,}001;\ 0{,}01;\ 0{,}1;\ 0{,}5;\ 0{,}8;\ 1{,}0\}$ no GD, $\{0{,}001;\ 0{,}01;\ 0{,}05;\ 0{,}1;\ 0{,}2\}$ no mini-batch ($B = 32$) e $\{0{,}0001;\ 0{,}001;\ 0{,}005;\ 0{,}01;\ 0{,}05\}$ no SGD. Nos dados brutos, $\lambda_{\max} \approx 1{,}035 \times 10^{6}$ obriga a $\eta < 1{,}93 \times 10^{-6}$, e então a direção mais plana encolhe por passo um fator $1 - \eta\lambda_{\min} \approx 1 - 1{,}93 \times 10^{-6} \times 2{,}35 \times 10^{-5} \approx 1 - 4{,}5 \times 10^{-11}$, na prática 1.
+As grelhas usadas foram $\eta \in \{0{,}001;\ 0{,}01;\ 0{,}1;\ 0{,}5;\ 0{,}8;\ 1{,}0\}$ no GD, $\{0{,}001;\ 0{,}01;\ 0{,}05;\ 0{,}1;\ 0{,}2\}$ no mini-batch ($B = 32$) e $\{0{,}0001;\ 0{,}001;\ 0{,}005;\ 0{,}01;\ 0{,}05\}$ no SGD; o mini-batch e o SGD correm cada $\eta$ com as 5 sementes. Nos dados brutos, a grelha é $\eta \in \{10^{-8};\ 10^{-7};\ 5 \times 10^{-7};\ 10^{-6};\ 2 \times 10^{-6}\}$ nas três variantes, com o último valor de propósito acima do limite. Aí, $\lambda_{\max} \approx 1{,}035 \times 10^{6}$ obriga a $\eta < 1{,}93 \times 10^{-6}$, e então a direção mais plana encolhe por passo um fator $1 - \eta\lambda_{\min} \approx 1 - 1{,}93 \times 10^{-6} \times 2{,}35 \times 10^{-5} \approx 1 - 4{,}5 \times 10^{-11}$, na prática 1.
 
 **Conclusões da taxa de aprendizagem.**
 
-Nos dados padronizados, o GD segue o limite teórico η < 2/λmax ≈ 0,821: com η = 0,8 converge e atinge θ\* (‖θ − θ\*‖ = 0); com η = 1,0 diverge (J passa de 10⁵ para 10⁹⁶). Taxas pequenas convergem devagar — η = 0,001 fica em RMSE de validação 337 ao fim de 300 épocas; η = 0,1 já chega a 4,74 MW. A taxa adequada para o GD é 0,5.
+A taxa adequada para o GD é 0,5. Nos dados padronizados, o GD segue o limite teórico η < 2/λmax ≈ 0,821. Com η = 0,8 converge e atinge θ\* (‖θ − θ\*‖ = 0 com quatro casas decimais). Com η = 1,0 diverge, e J passa de 10⁵ para 10⁹⁶. As taxas pequenas convergem devagar. Com η = 0,001, o RMSE de validação fica em 337 MW ao fim de 300 épocas; com η = 0,1 já chega a 4,74 MW.
 
-O mini-batch (B = 32) e o SGD (B = 1) usam taxas menores: o melhor mini-batch é η = 0,01 (‖θ − θ\*‖ = 0,07) e o melhor SGD é η = 0,001 (‖θ − θ\*‖ = 0,17). Taxas maiores aumentam o ruído da trajetória sem chegarem a divergir.
+O mini-batch (B = 32) e o SGD (B = 1) precisam de taxas menores. Com 5 sementes, o melhor mini-batch tem η = 0,01 (RMSE de validação 4,7404; ‖θ − θ\*‖ = 0,065 ± 0,025). O melhor SGD tem η = 0,001 (4,7431; ‖θ − θ\*‖ = 0,17 ± 0,07). Na grelha testada, as taxas maiores não divergem, mas aumentam a variação entre sementes: no SGD, o desvio do RMSE de validação passa de 0,0064 com η = 0,001 para 0,1121 com η = 0,05.
 
-Sem padronização, a Hessiana tem λmax ≈ 1,0×10⁶, logo η < 1,9×10⁻⁶. A taxa η = 0,5 que converge nos dados padronizados explode nos brutos; a maior taxa estável (η = 1×10⁻⁶) quase não progride (RMSE de validação 15,0 contra 4,74), porque κ ≈ 4,4×10¹⁰. A padronização é indispensável para o gradiente descendente.
+Sem padronização, λmax ≈ 1,0×10⁶, logo η < 1,9×10⁻⁶. A taxa η = 0,5, que converge nos dados padronizados, diverge nos brutos. Numa grelha de 10⁻⁸ a 2×10⁻⁶, as três variantes divergem com η = 2×10⁻⁶, acima do limite. Abaixo dele, nenhuma chega perto da solução. O melhor RMSE de validação é 15,0 MW no GD (η = 10⁻⁶), 6,62 MW no mini-batch (η = 10⁻⁶) e 6,30 MW no SGD (η = 5×10⁻⁷), contra 4,74 MW com padronização. Todas ficam a cerca de 469 de θ\*, quase o valor do termo independente b\* = 469,17. Com κ ≈ 4,4×10¹⁰, a taxa tem de ser tão pequena que b quase não sai de 0.
+
+Fontes: enunciado 5.3 e 6.1.
 
 ### Dimensão do mini-batch
 
-**Tarefa:** B ∈ {1, 8, 32, 128, N_treino}; registar épocas, nº de atualizações, tempo, J final, erro de validação e variabilidade da trajetória. *(§6.2)*
+Testamos B ∈ {1, 8, 32, 128, N_treino}. Para cada B, registamos as épocas, o número de atualizações, o tempo, o J final, o erro de validação e a variabilidade da trajetória.
 
 **Fundamentação.** O gradiente de um lote é a média dos gradientes individuais, $\nabla J_i(\theta) = \tilde x_i\left(\tilde x_i^\top\theta - y_i\right)$:
 
@@ -441,19 +551,23 @@ Com $E = 100$ e $N_{\text{treino}} = 6698$: $B = 1 \Rightarrow U = 669\,800$; $B
 
 **Conclusões da dimensão do mini-batch.**
 
-Com a mesma taxa η = 0,01 e 100 épocas, o número de atualizações por época é N_treino/B: o SGD faz 669 800 atualizações, o mini-batch B = 32 faz 21 000 e o GD apenas 100. Por época, os lotes pequenos descem muito mais depressa — o SGD chega a RMSE de validação 4,77 e o GD, com só 100 passos, fica em 166. Por atualização, porém, o GD é o mais eficiente, porque cada passo usa o gradiente exato de todo o treino.
+Todos os B usam a mesma taxa η = 0,01 e 100 épocas. Cada época tem ⌈N_treino/B⌉ atualizações. No total, o SGD faz 669 800, o mini-batch B = 32 faz 21 000 e o GD apenas 100.
 
-Lotes maiores reduzem o ruído: o desvio-padrão do RMSE entre as 5 sementes cai de 0,021 (B = 1) para 0,0005 (B = 128), e o GD (B = N) é determinista (desvio nulo). O mini-batch junta as duas vantagens: progride depressa por época e varia pouco.
+Por época, os lotes pequenos descem muito mais depressa. O SGD chega a um RMSE de validação de 4,77 MW, e o GD, com só 100 passos, fica em 166 MW. Esta vantagem vem só de os lotes pequenos fazerem mais atualizações em cada época. Por atualização, as cinco curvas sobrepõem-se. Com η = 0,01, cada passo reduz J quase o mesmo, seja qual for B.
+
+O mini-batch progride depressa por época e varia pouco entre sementes. Lotes maiores reduzem o ruído: o desvio-padrão do RMSE entre as 5 sementes desce de 0,021 (B = 1) para 0,0005 (B = 128). O GD (B = N) é determinista.
+
+Fontes: enunciado 6.2.
 
 ### Inicialização
 
-**Tarefa:** θ₀ = 0, aleatória pequena e aleatória grande, as mesmas em todas as variantes; discutir à luz da convexidade. *(§6.3)*
+Comparamos três pontos de partida: θ₀ = 0, aleatório pequeno e aleatório grande. Usamos os mesmos em todas as variantes e discutimos os resultados à luz da convexidade.
 
 **Fundamentação.** As inicializações comparadas são
 
 $$\theta_0 = 0, \qquad \theta_0 \sim \mathcal{N}\left(0;\ 0{,}01^2\, I\right), \qquad \theta_0 \sim \mathcal{N}\left(0;\ 100^2\, I\right)$$
 
-Pela expansão exata da A6, $J(\theta^* + d) = J(\theta^*) + \frac{1}{2}d^\top H d$ com $H$ definida positiva: há um só mínimo global. No GD, $c_{k,\,j} = (1 - \eta\lambda_j)^k\, c_{0,\,j}$ tende para 0 qualquer que seja $c_0$; o ponto de partida só altera a constante inicial. Para levar o erro abaixo de uma tolerância $\varepsilon$ na direção mais lenta são precisas cerca de
+iguais em GD, mini-batch e SGD (semente 0 para gerar $\theta_0$). Pela expansão exata da A6, $J(\theta^* + d) = J(\theta^*) + \frac{1}{2}d^\top H d$ com $H$ definida positiva: há um só mínimo global. No GD, $c_{k,\,j} = (1 - \eta\lambda_j)^k\, c_{0,\,j}$ tende para 0 qualquer que seja $c_0$; o ponto de partida só altera a constante inicial. Para levar o erro abaixo de uma tolerância $\varepsilon$ na direção mais lenta são precisas cerca de
 
 $$k \approx \frac{\ln\left(\varepsilon / \lvert c_{0,\min}\rvert\right)}{\ln\left\lvert 1 - \eta\lambda_{\min}\right\rvert}$$
 
@@ -461,11 +575,17 @@ iterações, que crescem só com o logaritmo da distância inicial. Por isso a i
 
 **Conclusões da inicialização.**
 
-As três inicializações (zeros, N(0; 0,01) e N(0; 100)) convergem para o mesmo mínimo, como se espera de uma função convexa com mínimo único. No GD, todas chegam a J = 10,28; a inicialização "grande" parte de um J ligeiramente mais alto e precisa de mais épocas (157 contra 127), mas acaba no mesmo sítio. No SGD, ao fim de 40 épocas o ponto de partida já não se nota: as três dão exatamente o mesmo θ final (‖θ − θ\*‖ = 0,38). A convexidade garante que a inicialização muda o caminho, não o destino.
+As três inicializações (zeros, N(0; 0,01) e N(0; 100)) convergem para o mesmo mínimo. A A5 prevê isto para uma função estritamente convexa.
+
+No GD, todas chegam a J = 10,28. A inicialização «grande» parte de um J ligeiramente mais baixo (102 088,07 contra 103 389,71). Precisa de mais épocas (157 contra 127), mas acaba no mesmo ponto.
+
+No mini-batch e no SGD, ao fim de 60 e 40 épocas o ponto de partida já não se nota. Para cada semente, as três inicializações dão o mesmo θ final. Nas 5 sementes, ‖θ − θ\*‖ é 0,065 ± 0,025 no mini-batch e 0,41 ± 0,08 no SGD. O que faz variar o resultado é a ordem dos exemplos, e não o ponto de partida.
+
+Fontes: enunciado 6.3.
 
 ### Decaimento da taxa de aprendizagem
 
-**Tarefa:** η constante vs pelo menos uma estratégia de decaimento. *(§6.4)*
+Comparamos η constante com pelo menos uma estratégia de decaimento.
 
 **Fundamentação.** No mínimo, o gradiente completo é nulo, mas os gradientes individuais não:
 
@@ -479,19 +599,25 @@ Nas primeiras épocas $\eta_k \approx \eta_0$, pelo que a rapidez inicial não m
 
 **Conclusões do decaimento.**
 
-Com η constante, o SGD estabiliza num patamar ruidoso acima do mínimo (‖θ − θ\*‖ = 0,62). O decaimento ηk = η0/(1 + γk) encolhe os passos ao longo do treino e aperta esse patamar: γ = 0,1 baixa a distância para 0,25 e γ = 0,5 para 0,085, aproximando J de J(θ\*) ≈ 10,28. A rapidez inicial é igual nos três casos (o η0 é o mesmo); o decaimento melhora a fase final, com menos oscilação, menor variabilidade entre sementes e melhor RMSE de validação (4,74 contra 4,80).
+Com η constante, o SGD estabiliza num patamar ruidoso acima do mínimo, a ‖θ − θ\*‖ = 0,62. O decaimento ηk = η0/(1 + γk) reduz os passos ao longo do treino e aproxima esse patamar do mínimo. Com γ = 0,1, a distância desce para 0,25; com γ = 0,5, desce para 0,085. J aproxima-se então de J(θ\*) ≈ 10,28.
+
+A descida inicial é igual nos três casos, porque o η0 é o mesmo. A diferença está na fase final. Com decaimento, a trajetória oscila menos e varia menos entre sementes, e o RMSE de validação melhora de 4,80 para 4,74.
+
+Fontes: enunciado 6.4.
 
 ### Comparação experimental
 
-**Tarefa:** evolução de J por época, por atualização e por tempo; métricas em treino, validação e teste; 5 sementes com média, desvio-padrão, melhor e pior. *(§7)*
+Mostramos a evolução de J por época, por atualização e por tempo, e as métricas em treino, validação e teste. Usamos 5 sementes e reportamos a média, o desvio-padrão, o melhor e o pior.
+
+Cada configuração vem da validação das secções anteriores. O GD usa η = 0,5, que converge na B1 abaixo do limite 2/λmax ≈ 0,82. O mini-batch usa η = 0,01, que tem o menor RMSE de validação na B1 (4,7404, contra 4,7494 com η = 0,05, média de 5 sementes). O SGD usa η = 0,01 com decaimento γ = 0,5, o melhor da B4 (4,7386, contra 4,7444 com γ = 0,1). O η = 0,01 do SGD não é o melhor η constante da B1 (0,001, com 4,7431), mas com decaimento γ = 0,5 chega a 4,7386 na B4. O mini-batch fica sem decaimento, porque a B4 só testou o decaimento no SGD e não há dados que o justifiquem no mini-batch.
 
 **Configurações comparadas** (escolhidas na validação, em B1–B4):
 
 | Variante | $B$ | $\eta$ | Decaimento $\gamma$ | Máximo de épocas |
 | --- | --- | --- | --- | --- |
 | GD | $N_{\text{treino}} = 6698$ | $0{,}5$ | — | 500 |
-| Mini-batch | $32$ | $0{,}05$ | — | 150 |
-| SGD | $1$ | $0{,}01$ | $0{,}1$ | 60 |
+| Mini-batch | $32$ | $0{,}01$ | — | 150 |
+| SGD | $1$ | $0{,}01$ | $0{,}5$ | 60 |
 
 **As três escalas.** A mesma curva de $J$ pode ser lida em função de três unidades diferentes:
 
@@ -501,13 +627,17 @@ em que $c(B)$ é o custo de uma atualização. Uma época de SGD faz $N$ atualiz
 
 **Conclusões da comparação experimental.**
 
-Com as configurações escolhidas, os três algoritmos chegam praticamente à mesma solução: R² ≈ 0,93 e RMSE de teste ≈ 4,48 MW, próximos da referência θ\* (4,48 MW). As distâncias a θ\* são pequenas (média de 5 sementes): GD 0,013, SGD 0,16 e mini-batch 0,26.
+Com as configurações escolhidas, os três algoritmos chegam praticamente à mesma solução. O R² fica em ≈ 0,93 e o RMSE de teste em ≈ 4,48 MW, o valor da referência θ\* (4,48 MW). As distâncias a θ\* são pequenas (média de 5 sementes): GD 0,013, SGD 0,056 e mini-batch 0,088.
 
-A leitura da convergência muda com a escala. Por época, o SGD e o mini-batch chegam ao mínimo em poucas épocas, enquanto o GD precisa de mais. Por atualização, o GD é o mais eficiente: converge em 127 passos de gradiente exato, contra centenas de milhar do SGD. Por tempo, o GD é o mais rápido (centésimos de segundo); o SGD, com ~400 mil atualizações, é o mais lento (cerca de 1 s). Como J é registado por época, a descida dentro da primeira época do SGD e do mini-batch não aparece no eixo das atualizações. Entre as 5 sementes, o GD é determinista (desvio nulo) e o SGD e o mini-batch variam pouco (desvio ≤ 0,011 MW no RMSE de teste).
+A leitura da convergência muda com a escala do eixo. Por época, o SGD e o mini-batch chegam ao mínimo em poucas épocas, e o GD precisa de mais. Por atualização, o GD é o mais eficiente: converge em 127 passos de gradiente exato, contra centenas de milhar do SGD. Por tempo, o GD é o mais rápido (centésimos de segundo). O SGD, com cerca de 400 mil atualizações, é o mais lento (mais de 100 vezes o tempo do GD).
+
+Esta diferença vem do η: o GD usa 0,5 e os outros dois usam 0,01. Na descida, o mini-batch e o SGD têm curvas por atualização coincidentes, porque partem do mesmo η = 0,01 (o decaimento do SGD só reduz o passo a partir da segunda época), tal como na B2. Entre as 5 sementes, o GD é determinista. O SGD e o mini-batch variam pouco, com desvio de no máximo 0,0021 MW no RMSE de teste.
+
+Fontes: enunciado 7.
 
 ### Resultados obrigatórios
 
-**Tarefa:** os 9 itens do §8 (boxplots entre sementes, observado vs previsto no teste, resíduos, tabela-resumo, …). *(§8)*
+Apresentamos os 9 resultados obrigatórios do enunciado: boxplots entre sementes, observado e previsto no teste, resíduos, tabela-resumo, entre outros.
 
 **Fundamentação.** No conjunto de teste, com $n = 1435$ observações, os resíduos e o seu resumo são
 
@@ -517,9 +647,17 @@ Um modelo bem ajustado tem $\bar e \approx 0$, resíduos sem padrão em relaçã
 
 **Conclusões dos resultados finais.**
 
-O modelo final (o GD, que converge para θ\*) prevê a potência com RMSE de teste 4,48 MW e R² 0,93. O gráfico de observado vs previsto mostra os pontos alinhados sobre a reta ŷ = y; os resíduos no teste têm média ≈ 0 (0,006 MW) e desvio-padrão 4,48 MW, com distribuição aproximadamente simétrica e sem padrão evidente em relação à previsão.
+O modelo final é o GD, que converge para θ\*. No teste, tem RMSE de 4,48 MW e R² de 0,93. No gráfico de observado e previsto, os pontos ficam alinhados sobre a reta ŷ = y. Os resíduos no teste têm média ≈ 0 (0,006 MW) e desvio-padrão 4,48 MW. A distribuição é aproximadamente simétrica. No gráfico de resíduo contra previsão há uma ligeira curvatura: os resíduos são mais negativos nos extremos da previsão, abaixo de cerca de 435 MW e acima de cerca de 475 MW, do que no meio. A relação entre as variáveis e a PE não é exatamente linear, e este é um limite do modelo linear com estas quatro variáveis.
 
-A tabela-resumo fecha o trabalho: nos dados padronizados, GD, mini-batch e SGD igualam a referência θ\*; nos dados brutos, o GD com a maior taxa estável (η = 1×10⁻⁶) fica muito aquém (RMSE de teste 14,85, R² 0,23), o que confirma o peso da padronização e do condicionamento.
+Na tabela-resumo, o GD, o mini-batch e o SGD ficam próximos da referência θ\* nos dados padronizados. Nos dados brutos, o GD com a maior taxa estável (η = 1×10⁻⁶) fica muito aquém: RMSE de teste 14,85 e R² 0,23.
+
+Fontes: enunciado 8.
+
+### Integração e validação
+
+O notebook corre do início ao fim num kernel limpo, sem alterações manuais e sem erros. Uma execução completa demora cerca de 220 s, com Python 3.9.6, NumPy 2.0.2, pandas 2.3.3 e matplotlib 3.9.4. As métricas, os valores de J e os θ finais repetem-se entre execuções e entre máquinas. Só mudam os tempos e os erros de arredondamento, da ordem de 10⁻¹⁴.
+
+Fontes: enunciado 9.
 
 ## Plano de Trabalho
 
@@ -536,6 +674,18 @@ A tabela-resumo fecha o trabalho: nos dados padronizados, GD, mini-batch e SGD i
 | Artur e Luan | Conclusões e Desenvolvimento Slide |
 
 ## Conclusão
+
+O problema tem uma solução única. A Hessiana (1/N)X̃ᵀX̃ tem todos os valores próprios positivos, o menor igual a 0,1021, por isso J é estritamente convexa. A solução de referência θ\*, obtida por QR, tem RMSE de validação de 4,7388 MW. No GD, as três inicializações, incluindo a de amplitude 100, pararam a cerca de 0,013 de θ\*. No mini-batch e no SGD, deram o mesmo θ final para cada semente.
+
+A padronização decide se o problema é resolúvel por gradiente. Com ela, κ = 23,84 e o GD converge para qualquer η abaixo de 0,82. Sem ela, κ ≈ 4,4×10¹⁰ e o limite desce para 1,9×10⁻⁶. Nos dados brutos, nenhuma das três variantes chegou perto de θ\*: o melhor RMSE de validação foi 6,30 MW, no SGD, contra 4,74 MW com padronização.
+
+A taxa de aprendizagem tem de baixar quando o lote diminui. A taxa adequada foi 0,5 no GD, que chega a θ\* em 300 épocas. No mini-batch e no SGD, o menor RMSE de validação deu-se com 0,01 e 0,001. No SGD com η constante, θ fica a oscilar à volta do mínimo. O decaimento γ = 0,5 reduziu a distância a θ\* de 0,62 para 0,085 e o desvio de J entre sementes de 0,19 para 0,003.
+
+A comparação entre algoritmos depende da escala do eixo. Por época, os lotes pequenos ganham: ao fim de 100 épocas com η = 0,01, o SGD tem RMSE de validação de 4,77 MW e o GD ainda está em 166 MW. Por atualização, com o mesmo η, as curvas coincidem na descida, e a vantagem por época vem só do número de atualizações. Por tempo, o GD ganha porque faz muito menos atualizações: 127 contra 401 880 do SGD na B5. Como cada atualização é vetorizada, uma atualização do GD custa só cerca de 21 vezes mais do que uma do SGD, apesar de usar 6698 vezes mais exemplos. Lotes maiores dão resultados mais estáveis: o desvio do RMSE de validação entre sementes desce de 0,0205 com B = 1 para 0,0005 com B = 128.
+
+Com as configurações escolhidas na validação, os três algoritmos generalizam da mesma forma. O RMSE de teste fica em 4,48 MW e o R² em 0,93 nos três, iguais aos da referência. O RMSE de treino (4,53 MW) e o de validação (4,74 MW) estão próximos do de teste, sem sinais de sobreajuste num modelo de 5 parâmetros. As distâncias médias a θ\* são 0,013 no GD, 0,056 no SGD e 0,088 no mini-batch. Os resíduos no teste mostram uma ligeira curvatura em relação à previsão: a relação não é exatamente linear, um limite do modelo com estas quatro variáveis. O SGD demora mais de 100 vezes o tempo do GD e o mini-batch mais de 10 vezes.
+
+Neste problema, com 6698 exemplos e 5 parâmetros, o GD com dados padronizados é a melhor escolha: é determinista, o mais rápido e o que fica mais perto de θ\*. A vantagem do SGD e do mini-batch, mais progresso por época, só compensaria com conjuntos de dados muito maiores, onde uma passagem completa pelos dados é cara.
 
 ## Referências
 
