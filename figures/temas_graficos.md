@@ -30,7 +30,7 @@ Cada variável do CCPP tem sempre a mesma cor, em todos os gráficos onde aparec
 - Bigodes pela regra de Tukey (1,5·IQR); os outliers são círculos vazios na cor da variável.
 - A média é um losango ◆ escuro com contorno branco.
 - Só a grelha vertical; sem as margens de cima, da direita e da esquerda.
-- Legenda só da média (◆) e dos outliers (○), na margem direita, fora do gráfico.
+- Legenda só da média (◆) e dos outliers (○), por baixo do gráfico, alinhada à direita na linha dos outliers.
 - Por baixo da unidade: média, desvio-padrão, amplitude, mínimo, Q1, mediana, Q3, máximo, número de outliers e N, no formato **rótulo:** valor (rótulo em negrito, valor normal).
 
 ## Organização das pastas

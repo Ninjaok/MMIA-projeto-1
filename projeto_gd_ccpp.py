@@ -140,14 +140,15 @@ for c in ["AT", "V", "AP", "RH", "PE"]:
                                  markeredgecolor=cor, alpha=0.7))
     eixo.scatter([estat_c["mean"]], [1], marker="D", s=45, color="#191919",
                  edgecolor="white", linewidth=1.5, zorder=3)
-    # Legenda só da média e dos outliers, na margem direita.
+    # Legenda só da média e dos outliers: por baixo do gráfico, na linha dos outliers, à direita.
     eixo.legend(handles=[
         plt.Line2D([], [], marker="D", linestyle="none", markersize=7,
                    color="#191919", markeredgecolor="white", label="média"),
         plt.Line2D([], [], marker="o", linestyle="none", markersize=6,
                    markerfacecolor="none", markeredgecolor=cor, label="outlier")],
-        loc="upper left", bbox_to_anchor=(1.01, 1), frameon=False,
-        fontsize=9.5, labelcolor="#666666", handletextpad=0.4)
+        loc="upper right", bbox_to_anchor=(1, -0.445), ncol=2, frameon=False,
+        fontsize=9.5, labelcolor="#666666", handletextpad=0.4, columnspacing=1.2,
+        borderaxespad=0, borderpad=0)
 
     eixo.set_title(f"{c} - {NOMES_VARIAVEIS[c]}", loc="left", fontsize=13,
                    color="#191919", fontweight="bold", pad=10)
