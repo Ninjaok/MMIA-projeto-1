@@ -30,7 +30,7 @@ Cada variável do CCPP tem sempre a mesma cor, em todos os gráficos onde aparec
 - Caixa de Q1 a Q3 com a cor da variável e preenchimento a 20 % de opacidade (sufixo `33` no hex); a mediana é um traço mais grosso na mesma cor.
 - Bigodes pela regra de Tukey (1,5·IQR); os outliers são círculos vazios na cor da variável.
 - A média é um losango ◆ escuro com contorno branco.
-- Ao fundo, a distribuição real da variável, só para cima, a partir da base do gráfico: densidade por núcleo gaussiano (KDE) com a largura de banda de Silverman. Preenchimento num tom claro da cor da variável (60 % misturada com branco, alpha 0,7) e contorno cinzento `#999999`.
+- Ao fundo, a distribuição real da variável, só para cima, a partir da base do gráfico: densidade por núcleo gaussiano (KDE) com a largura de banda de Silverman. Preenchimento num tom claro da cor da variável (60 % misturada com branco, alpha 0,5) e contorno cinzento `#999999`.
 - Só a grelha vertical; sem as margens de cima, da direita e da esquerda.
 - Legenda da média (◆), dos outliers (○) e da distribuição, por baixo do gráfico, alinhada à direita na linha dos outliers.
 - Por baixo da unidade: média, desvio-padrão, amplitude, curtose (com o tipo), mínimo, Q1, mediana, Q3, máximo, número de outliers e N, no formato **rótulo:** valor (rótulo em negrito, valor normal).
