@@ -295,7 +295,7 @@ for c in ["AT", "V", "AP", "RH"]:
     fig, eixo = plt.subplots(figsize=(9, 5.5))
     eixo.scatter(x, y, s=6, color=cor, alpha=0.25, linewidths=0, zorder=2)
     eixo.fill_between(grelha_x, reta - meia_banda, reta + meia_banda, color="black",
-                      alpha=0.20, linewidth=0, zorder=1)
+                      alpha=0.10, linewidth=0, zorder=1)
     eixo.plot(grelha_x, reta, color=CORES_VARIAVEIS["PE"], linewidth=2, zorder=3)   # reta na cor da PE
 
     eixo.set_title(f"Correlação de PE - {NOMES_VARIAVEIS['PE']}\ne {c} - {NOMES_VARIAVEIS[c]}",
@@ -323,14 +323,14 @@ for c in ["AT", "V", "AP", "RH"]:
     traco = DrawingArea(26, 10)
     traco.add_artist(plt.Line2D([0, 26], [5, 5], color=CORES_VARIAVEIS["PE"], linewidth=2))
     faixa = DrawingArea(26, 10)
-    faixa.add_artist(plt.Rectangle((0, 0), 26, 10, facecolor="black", alpha=0.20, linewidth=0))
+    faixa.add_artist(plt.Rectangle((0, 0), 26, 10, facecolor="black", alpha=0.10, linewidth=0))
     linha_legenda = HPacker(children=[traco, TextArea("reta dos mínimos quadrados      ",
                                       textprops=dict(fontsize=10, color="#666666")),
                                       faixa, TextArea(f"banda de predição de 95 % (± {1.96 * s_res * np.sqrt(1 + 1 / n):.1f} MW)",
                                       textprops=dict(fontsize=10, color="#666666"))],
                             align="center", pad=0, sep=6)
     nota_mw = TextArea("MW: megawatt, a unidade da PE (produção líquida de energia elétrica por hora)",
-                       textprops=dict(fontsize=9, color="#666666", style="italic"))
+                       textprops=dict(fontsize=9, color="#666666", style="italic", alpha=0.5))
     bloco = VPacker(children=[linha_dados, linha_legenda, nota_mw], align="center", pad=0, sep=8)
     eixo.add_artist(AnnotationBbox(bloco, (0.5, -0.14), xycoords="axes fraction",
                                    box_alignment=(0.5, 1), frameon=False))
