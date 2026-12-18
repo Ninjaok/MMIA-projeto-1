@@ -27,8 +27,7 @@
    - [Análise das estatísticas descritivas](#análise-estatísticas-descritivas)
    - [Correlações](#correlações)
       - [Correlação com a PE](#correlação-com-a-pe)
-      - [Correlação entre as variáveis explicativas](#correlação-entre-as-variáveis-explicativas)
-   - [Divisão treino / validação / teste](#divisão-treino--validação--teste)
+   - [Divisão do dataset](#divisão-do-dataset)
    - [Padronização e matriz X̃](#padronização-e-matriz-x̃)
    - [Gradiente, Hessiana e convexidade](#fundamentação-teórica)
    - [Solução de referência θ\*](#solução-de-referência-θ)
@@ -227,25 +226,25 @@ com $t_{0{,}975;\,n-2} \approx 1{,}96$, porque $n = 9568$. O termo $1$ dentro da
 
 A classificação usa os limites |r| ≥ 0,7 (forte) e 0,3 ≤ |r| < 0,7 (moderada), escolhidos por nós como convenção.
 
-#### Correlação entre as variáveis explicativas
-
-O par AT e V tem uma correlação de 0,8441: as duas variáveis tendem a subir e a descer juntas. Os pares AT e RH (−0,5425), AT e AP (−0,5075), V e AP (−0,4135) e V e RH (−0,3122) têm correlações moderadas. O AP e o RH praticamente não têm relação linear (0,0996).
-
-Como o AT e o V transportam informação parecida, o algoritmo tem mais dificuldade em decidir que parte do efeito pertence a cada peso. As quatro variáveis mantêm-se no modelo, porque o enunciado define o modelo com AT, V, AP e RH.
-
-A correlação mede apenas relações lineares. Um valor perto de zero, como o do AP com o RH, indica ausência de relação linear e não ausência de qualquer relação.
-
 Fontes: [enunciado](documents/enunciado_trabalho_computacional.pdf), secção 5.1; Aggarwal [[1]](#referências), secção 4.5.5.
 
-### Divisão treino / validação / teste
+### Divisão do dataset
 
-Dividimos os dados ao acaso em 70 / 15 / 15 %, de forma reprodutível.
+As 9568 observações foram baralhadas com `np.random.default_rng(42).permutation` e divididas em três conjuntos, como pede o enunciado:
 
-### Conclusões da divisão dos dados
+$$n_{\text{treino}} = \operatorname{round}(0{,}70\, n) = 6698, \qquad n_{\text{validação}} = \operatorname{round}(0{,}15\, n) = 1435, \qquad n_{\text{teste}} = n - n_{\text{treino}} - n_{\text{validação}} = 1435.$$
 
-As 9568 observações foram divididas ao acaso em treino (6698, 70 %), validação (1435, 15 %) e teste (1435, 15 %). A divisão usa a semente 42 em `np.random.default_rng` e é, por isso, reprodutível. O tamanho do teste resulta de uma subtração, para que os três conjuntos somem sempre o total.
+| Conjunto | Observações | Proporção | X | y | Média da PE (MW) | Desvio-padrão da PE (MW) | Uso |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | --- |
+| Treino | 6698 | 70 % | 6698 × 4 | 6698 | 454,41 | 17,11 | ajustar os pesos θ e calcular μ e σ da padronização |
+| Validação | 1435 | 15 % | 1435 × 4 | 1435 | 454,77 | 16,99 | escolher os hiperparâmetros (η, B, decaimento) |
+| Teste | 1435 | 15 % | 1435 × 4 | 1435 | 453,76 | 16,93 | avaliação final, usado uma única vez |
 
-Os conjuntos não partilham linhas, e em cada um X e y correspondem às mesmas observações. O treino serve para ajustar os pesos e a validação para escolher os hiperparâmetros. O teste só entra na avaliação final.
+- **Reprodutível.** A semente 42 fixa a permutação: correr o script outra vez dá exatamente os mesmos três conjuntos.
+- **Sem perdas nem sobreposições.** O teste é calculado por subtração, para que os três tamanhos somem sempre 9568. As interseções treino ∩ validação, treino ∩ teste e validação ∩ teste têm 0 linhas, e a união tem 9568 linhas diferentes.
+- **X e y alinhados.** Em cada conjunto, X e y saem dos mesmos índices, por isso cada linha de X corresponde ao seu valor de PE.
+- **Conjuntos representativos.** A média e o desvio-padrão da PE são quase iguais nos três conjuntos (diferença máxima de 1,0 MW na média), por isso nenhum fica com uma parte "mais fácil" ou "mais difícil" dos dados.
+- **O teste fica de fora até ao fim.** Nenhuma decisão (padronização, η, B, decaimento) usa o teste; só assim o erro de teste estima o desempenho em dados novos.
 
 Fontes: [enunciado](documents/enunciado_trabalho_computacional.pdf), secção 5.2.
 
