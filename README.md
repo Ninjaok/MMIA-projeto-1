@@ -59,7 +59,7 @@ O projeto de [MMIA-projeto-1](https://github.com/Ninjaok/MMIA-projeto-1) tem com
 
 ## Como Executar o Projeto
 
-O projeto corre localmente, sem Google Colab nem Jupyter. Todo o código está em [`projeto_gd_ccpp.py`](projeto_gd_ccpp.py), dividido em células `# %%` que também se podem correr uma a uma no VS Code ou no Spyder. As anotações e conclusões de cada secção estão na [Solução](#solução). O enunciado está em [`documents/enunciado_trabalho_computacional.pdf`](documents/enunciado_trabalho_computacional.pdf).
+O projeto corre localmente, sem Google Colab nem Jupyter. Todo o código está em [`projeto_gd_ccpp.py`](projeto_gd_ccpp.py), dividido em células `# %%` que também se podem correr uma a uma no VS Code ou no Spyder. As anotações e conclusões de cada secção estão na [Introducao](#introducao). O enunciado está em [`documents/enunciado_trabalho_computacional.pdf`](documents/enunciado_trabalho_computacional.pdf).
 
 **Requisitos:** Python 3.9 ou superior, com `numpy`, `pandas` e `matplotlib` (ver [`requirements.txt`](requirements.txt)).
 
