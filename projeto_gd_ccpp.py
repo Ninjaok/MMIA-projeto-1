@@ -265,7 +265,7 @@ plt.yticks(range(len(nomes)), nomes)
 for linha in range(len(nomes)):
     for coluna in range(len(nomes)):
         valor = matriz_corr.iloc[linha, coluna]
-        plt.text(coluna, linha, f"{valor:.2f}", ha="center", va="center")
+        plt.text(coluna, linha, f"{valor:.3f}", ha="center", va="center")
 
 plt.title("Matriz de correlações")
 guardar_e_mostrar("heatmaps/02_matriz_correlacoes")

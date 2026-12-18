@@ -172,6 +172,14 @@ $$r_{xy} = \frac{\sum_i (x_i - \bar x)(y_i - \bar y)}{\sqrt{\sum_i (x_i - \bar x
 
 Perto de 1, as duas variáveis sobem juntas; perto de −1, quando uma sobe a outra desce; perto de 0, não há relação linear. A matriz de correlações das cinco variáveis, calculada nas 9568 observações, é:
 
+| | AT | V | AP | RH | PE |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **AT** | 1,0000 | 0,8441 | −0,5075 | −0,5425 | −0,9481 |
+| **V** | 0,8441 | 1,0000 | −0,4135 | −0,3122 | −0,8698 |
+| **AP** | −0,5075 | −0,4135 | 1,0000 | 0,0996 | 0,5184 |
+| **RH** | −0,5425 | −0,3122 | 0,0996 | 1,0000 | 0,3898 |
+| **PE** | −0,9481 | −0,8698 | 0,5184 | 0,3898 | 1,0000 |
+
 <table>
   <tr>
     <td align="center">
