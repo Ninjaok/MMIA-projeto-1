@@ -53,7 +53,6 @@ Cada variável do CCPP tem sempre a mesma cor, em todos os gráficos onde aparec
 
 - Um gráfico por conjunto (treino, validação e teste), com as cinco variáveis lado a lado, cada uma na sua cor.
 - Por trás de cada caixa, o violino da distribuição (KDE espelhado), num tom claro da cor da variável (alpha 0,25) com contorno cinzento `#999999` (alpha 0,75); a caixa fica mais estreita (0,3) para caber dentro do violino.
-- Por trás do violino, uma sombra cinzenta (`#999999`, alpha 0,22) com a distribuição de referência, na mesma escala: no treino, o dataset completo; na validação e no teste, o treino.
 - As cinco variáveis ficam com um espaço igual entre elas e meio espaço nas margens (eixo x de −0,5 a 4,5).
 - Valores padronizados com μ e σ do treino, $z = (x - \mu_{\text{treino}})/\sigma_{\text{treino}}$, e o mesmo eixo y nos três gráficos, para se poderem comparar; linha tracejada cinzenta em $z = 0$.
 - Título centrado, a negrito, 13,8 pt: `Boxplot combinado do conjunto de <nome>`.

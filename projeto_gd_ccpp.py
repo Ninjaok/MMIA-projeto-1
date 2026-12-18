@@ -448,11 +448,6 @@ for numero, (chave, nome, indices) in enumerate(conjuntos):
     dados = df.iloc[indices][variaveis]
     z = (dados - mu_z) / sigma_z
 
-    # Sombra cinzenta de referência por trás de cada violino: no treino, a distribuição
-    # do dataset completo; na validação e no teste, a distribuição do treino.
-    referencia = z_todos if chave == "treino" else (dados_treino - mu_z) / sigma_z
-    nome_referencia = "dataset completo" if chave == "treino" else "treino"
-
     def densidade_kde(valores, grelha):
         # Densidade de probabilidade (KDE gaussiano, largura de Silverman), com área 1.
         h = 1.06 * valores.std() * len(valores) ** (-1 / 5)
@@ -463,17 +458,11 @@ for numero, (chave, nome, indices) in enumerate(conjuntos):
     for k, c in enumerate(variaveis):
         cor = CORES_VARIAVEIS[c]
         # Violino por trás da caixa: densidade espelhada à volta da posição da variável,
-        # num tom claro da sua cor. A sombra usa a mesma escala, para as áreas serem comparáveis.
+        # num tom claro da sua cor.
         valores_z = z[c].to_numpy()
         grelha_z = np.linspace(valores_z.min(), valores_z.max(), 200)
         densidade = densidade_kde(valores_z, grelha_z)
-        escala = 0.42 / densidade.max()
-        densidade = escala * densidade
-        valores_ref = referencia[c].to_numpy()
-        grelha_ref = np.linspace(valores_ref.min(), valores_ref.max(), 200)
-        sombra = escala * densidade_kde(valores_ref, grelha_ref)
-        eixo.fill_betweenx(grelha_ref, k - sombra, k + sombra, color="#999999", alpha=0.22,
-                           linewidth=0, zorder=-1)
+        densidade = 0.42 * densidade / densidade.max()
         rgb = np.array(matplotlib.colors.to_rgb(cor))
         eixo.fill_betweenx(grelha_z, k - densidade, k + densidade,
                            color=tuple(rgb + (1 - rgb) * 0.6) + (0.25,), linewidth=0, zorder=0)
@@ -518,8 +507,8 @@ for numero, (chave, nome, indices) in enumerate(conjuntos):
                        ("", f"mín {dados[c].min():.2f}"), ("", f"máx {dados[c].max():.2f}")])
     # Em cada linha, o mesmo espaço entre os elementos e meio espaço nas margens.
     legenda = [texto_rotulo_valor("", t, tamanho=9) for t in
-               ("◆ média", "○ outlier", "violino: distribuição do conjunto",
-                f"sombra cinzenta: distribuição do {nome_referencia}", "- - -  média do treino (z = 0)")]
+               ("◆ média", "○ outlier", "violino: distribuição",
+                "- - -  média do treino (z = 0)")]
     y_linha = -0.2
     for elementos in [[texto_rotulo_valor(rotulo, valor) for rotulo, valor in pares]
                       for pares in linhas] + [legenda]:
