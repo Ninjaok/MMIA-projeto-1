@@ -50,24 +50,16 @@
 
 ## Elementos da Equipa
 
-- [Luan Ribeiro](https://www.linkedin.com/in/luan-kacio/) - 54993
+- [Luan Ribeiro](https://github.com/Ninjaok) - 54993
 - [Artur Albuquerque](https://www.linkedin.com/in/artur-albuquerque/) - 55793
 
 ## Palavras-Chave
 
-**Optimization:** Gradient Descent (GD); Stochastic Gradient Descent (SGD); Mini-batch Gradient Descent; Convex Optimization; Strict Convexity; Learning Rate; Learning Rate Decay; Stopping Criteria; Convergence Analysis.
-
-**Linear Algebra:** Least Squares; Normal Equations; QR Decomposition; Back Substitution; Moore-Penrose Pseudoinverse; Eigenvalues and Eigenvectors; Spectral Theorem; Positive Definite Matrices; Condition Number; Matrix Rank.
-
-**Calculus:** Gradient; Hessian Matrix; Matrix Calculus; Chain Rule; Quadratic Functions.
-
-**Statistics and Machine Learning:** Linear Regression; Mean Squared Error (MSE); Root Mean Squared Error (RMSE); Coefficient of Determination (R²); Correlation; Feature Standardization; Train/Validation/Test Split; Hyperparameter Tuning; Residual Analysis; Model Evaluation.
-
-**Tools:** Python; NumPy; Pandas; Matplotlib.
+Palavras-chave: Gradient Descent; Linear Regression; Convex Optimization; Convergence Analysis; Mean Squared Error (MSE); Stochastic Gradient Descent; Learning Rate; Condition Number; Moore-Penrose Pseudoinverse.
 
 ## Descrição
 
-O projeto de [MMIA-projeto-1](https://github.com/Ninjaok/MMIA-projeto-1)  tem como objetivo apresentar a implementação de métodos matemáticos de raiz, a exploração sistemática de hiperparâmetros, o processamento e a análise de bases de dados, bem como a avaliação crítica dos resultados obtidos. Pretende-se, assim, demonstrar competências em otimização numérica e análise de dados, aplicando conhecimentos matemáticos e computacionais na formulação de problemas de regressão como problemas de otimização.
+O projeto de [MMIA-projeto-1](https://github.com/Ninjaok/MMIA-projeto-1) tem como objetivo apresentar a implementação de métodos matemáticos de raiz, a exploração sistemática de hiperparâmetros, o processamento e a análise de bases de dados, bem como a avaliação crítica dos resultados obtidos. Pretende-se, assim, demonstrar competências em otimização numérica e análise de dados, aplicando conhecimentos matemáticos e computacionais na formulação de problemas de regressão como problemas de otimização.
 
 ## Como Executar o Projeto
 
