@@ -50,7 +50,7 @@
 
 ## Elementos da Equipa
 
-- [Luan Ribeiro](https://github.com/Ninjaok) - 54993
+- [Luan Ribeiro](https://www.linkedin.com/in/luan-kacio/) - 54993
 - [Artur Albuquerque](https://www.linkedin.com/in/artur-albuquerque/) - 55793
 
 ## Palavras-Chave
@@ -72,25 +72,6 @@ O projeto de [MMIA-projeto-1](https://github.com/Ninjaok/MMIA-projeto-1)  tem co
 ## Como Executar o Projeto
 
 O projeto corre localmente, sem Google Colab nem Jupyter. Todo o código está em [`projeto_gd_ccpp.py`](projeto_gd_ccpp.py), dividido em células `# %%` que também se podem correr uma a uma no VS Code ou no Spyder. As anotações e conclusões de cada secção estão na [Solução](#solução). O enunciado está em [`documents/enunciado_trabalho_computacional.pdf`](documents/enunciado_trabalho_computacional.pdf).
-
-Ao correr, o script guarda todas as figuras em [`figures/`](figures), em PNG, numeradas pela ordem em que aparecem no trabalho:
-
-| Ficheiro | Figura |
-| --- | --- |
-| `01_histograma_at.png` … `01_histograma_pe.png` | Histogramas das cinco variáveis (AT, V, AP, RH, PE) |
-| `02_matriz_correlacoes.png` | Matriz de correlações |
-| `03_superficie_e_curvas_de_nivel_de_j.png` | Superfície e curvas de nível de J, com e sem padronização |
-| `04_cortes_de_j_em_theta_zero.png` | Cortes de J em θ = 0, um por parâmetro |
-| `05_taxa_aprendizagem_padronizado.png` | Efeito da taxa de aprendizagem nas três variantes (dados padronizados) |
-| `06_padronizado_vs_bruto.png` | GD com dados padronizados e brutos |
-| `07_taxa_aprendizagem_bruto.png` | Taxa de aprendizagem nos dados brutos |
-| `08_dimensao_mini_batch.png` | Dimensão do mini-batch: por época e por atualização |
-| `09_inicializacao.png` | Inicializações diferentes, mesmo mínimo |
-| `10_decaimento_taxa_aprendizagem.png` | η constante e com decaimento no SGD |
-| `11_comparacao_gd_sgd_mini_batch.png` | GD, mini-batch e SGD por época, por atualização e por tempo |
-| `12_variabilidade_rmse_sementes.png` | Variabilidade do RMSE de validação entre as 5 sementes |
-| `13_observado_vs_previsto_teste.png` | Observado vs previsto no teste |
-| `14_residuos_teste.png` | Resíduos no teste |
 
 **Requisitos:** Python 3.9 ou superior, com `numpy`, `pandas` e `matplotlib` (ver [`requirements.txt`](requirements.txt)).
 
@@ -691,7 +672,7 @@ Fontes: [enunciado](documents/enunciado_trabalho_computacional.pdf), secção 9.
 | Aluno | Responsabilidade |
 | :---: | --- |
 | Artur | Preparo de dataset, Análise exploratória, Divisão dos dados |
-| Artur | Padronização dos dados,Histograma |
+| Artur | Padronização dos dados, Histograma |
 | Artur | Fundamentação teórica ,  Solução de referência |
 | Artur | Implementação de GD, SGD e mini-batch |
 | Artur | Critérios de paragem e métricas |
