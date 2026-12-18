@@ -149,8 +149,9 @@ for c in ["AT", "V", "AP", "RH", "PE"]:
     largura = 1.06 * valores_c.std() * len(valores_c) ** (-1 / 5)
     grelha = np.linspace(valores_c.min(), valores_c.max(), 300)
     densidade = np.exp(-0.5 * ((grelha[:, None] - valores_c[None, :]) / largura) ** 2).sum(axis=1)
-    densidade = 0.38 * densidade / densidade.max()          # meia-altura máxima da forma
-    eixo.fill_between(grelha, 1 - densidade, 1 + densidade, color="#d9d9d9",
+    densidade = 0.75 * densidade / densidade.max()          # altura máxima da curva
+    # Só para cima, a partir da base do gráfico (sem espelho).
+    eixo.fill_between(grelha, 0.6, 0.6 + densidade, color="#d9d9d9",
                       alpha=0.6, linewidth=0, zorder=0)
     eixo.boxplot([df[c]], vert=False, widths=0.5, whis=1.5, patch_artist=True, zorder=2,
                  boxprops=dict(facecolor=cor + "33", edgecolor=cor, linewidth=1.5),
