@@ -162,9 +162,10 @@ CORES_ALGORITMOS = {"GD": "#257de0", "Mini-batch": "#008a17", "SGD": "#e4572e"}
 
 
 def aplicar_tema(eixo, titulo=None, rotulo_x=None, rotulo_y=None, grelha="both", legenda=True,
-                 legenda_loc="best"):
+                 legenda_loc="best", legenda_colunas=None):
     # Título centrado a negrito, eixos e textos de apoio a cinzento, sem as margens de cima e
     # da direita, grelha clara por baixo dos dados e legenda sem caixa.
+    # Com a legenda por baixo, legenda_colunas fixa o número de colunas (por omissão, até 3).
     if titulo:
         eixo.set_title(titulo, loc="center", fontsize=13.8, color="#191919",
                        fontweight="bold", pad=12)
@@ -186,7 +187,9 @@ def aplicar_tema(eixo, titulo=None, rotulo_x=None, rotulo_y=None, grelha="both",
     if legenda and entradas:
         if legenda_loc == "abaixo":
             # Por baixo do gráfico, centrada, para não tapar as curvas.
-            eixo.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=min(len(entradas), 3),
+            if legenda_colunas is None:
+                legenda_colunas = min(len(entradas), 3)
+            eixo.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=legenda_colunas,
                         frameon=False, fontsize=9.5, labelcolor="#666666", columnspacing=1.5)
         else:
             eixo.legend(loc=legenda_loc, frameon=False, fontsize=9.5, labelcolor="#666666")
@@ -257,7 +260,7 @@ def boxplot_com_distribuicao(valores_c, cor, titulo, unidade, estat_c, nome_fich
         fontsize=9.5, labelcolor="#666666", handletextpad=0.4, columnspacing=1.2,
         borderaxespad=0, borderpad=0)
 
-    eixo.set_title(titulo, loc="left", fontsize=13,
+    eixo.set_title(titulo, loc="center", fontsize=13,
                    color="#191919", fontweight="bold", pad=10)
     eixo.set_yticks([])
     eixo.set_ylim(0.6, 1.4)
@@ -906,7 +909,7 @@ for k in range(5):
                  zorder=3, label="ponto de partida (θ = 0)")
     eixo.set_ylim(-(grad0[k] ** 2) / (2 * H_diag[k]) * 1.15, max(delta_J))
     aplicar_tema(eixo, f"{nomes[k]}: gradiente = {grad0[k]:.2f}", nomes[k], "ΔJ = J(θ) − J(0)",
-                 grelha="major")
+                 grelha="major", legenda_loc="abaixo", legenda_colunas=4)   # numa linha, por baixo
     plt.tight_layout()
     guardar_e_mostrar(f"line_charts/06_{nomes[k].lower()}")
 

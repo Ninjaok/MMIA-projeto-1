@@ -10,9 +10,9 @@ Nenhuma transformação junta dois passos. Se te perderes, procura o último **T
 
 **Exemplo de controlo.** Cada resultado geral é testado num exemplo pequeno, o mesmo de [`fundamentacao_derivacao.md`](fundamentacao_derivacao.md): uma só variável explicativa com três observações,
 
-$$
+```math
 x = \begin{bmatrix}1\\2\\3\end{bmatrix},\qquad \tilde X_{\text{bruta}} = \begin{bmatrix}1&1\\1&2\\1&3\end{bmatrix},\qquad N = 3.
-$$
+```
 
 Os números do CCPP vêm do conjunto de treino ($N = 6698$), calculados com o código do projeto.
 
@@ -43,14 +43,14 @@ Os números do CCPP vêm do conjunto de treino ($N = 6698$), calculados com o c�
 | # | Propriedade | Exemplo pequeno |
 |---|---|---|
 | **P1** | Uma soma de várias parcelas separa-se: $\sum_i (a_i + c_i) = \sum_i a_i + \sum_i c_i$ | $(1+4)+(2+5) = (1+2)+(4+5)$ |
-| **P2** | Uma constante sai da soma: $\sum_i c\,a_i = c \sum_i a_i$ e $\sum_{i=1}^{N} c = N c$ | $\sum_{i=1}^{3} 2 = 6$ |
+| **P2** | Uma constante sai da soma: $`\sum_i c\,a_i = c \sum_i a_i`$ e $\sum_{i=1}^{N} c = N c$ | $\sum_{i=1}^{3} 2 = 6$ |
 | **P3** | Definição de média: $\sum_i x_{ij} = N \mu_j$ | $1 + 2 + 3 = 3 \cdot 2$ |
 | **P4** | Definição de variância (divide por $N$): $\sum_i (x_{ij} - \mu_j)^2 = N \sigma_j^2$ | $1 + 0 + 1 = 3 \cdot \tfrac{2}{3}$ |
-| **P5** | Definição de correlação de Pearson: $\sum_i (x_{ij} - \mu_j)(x_{ik} - \mu_k) = N \sigma_j \sigma_k\, r_{jk}$ | |
+| **P5** | Definição de correlação de Pearson: $`\sum_i (x_{ij} - \mu_j)(x_{ik} - \mu_k) = N \sigma_j \sigma_k\, r_{jk}`$ | |
 | **P6** | Produto de matrizes por blocos e transposta de um produto: $(AT)^\top = T^\top A^\top$ | |
 | **P7** | Se $T$ é invertível, $v \mapsto Tv$ é uma bijeção: cada $v$ tem exatamente um $Tv$ e vice-versa | |
-| **P8** | Valores próprios de uma matriz diagonal por blocos $\begin{bmatrix} A & 0 \\ 0 & B \end{bmatrix}$ são os de $A$ juntos com os de $B$ | |
-| **P9** | Ângulo entre dois vetores: $\cos\varphi = \dfrac{u^\top v}{\lVert u \rVert\,\lVert v \rVert}$ | $\cos\varphi = 1 \iff$ vetores paralelos |
+| **P8** | Valores próprios de uma matriz diagonal por blocos $`\begin{bmatrix} A & 0 \\ 0 & B \end{bmatrix}`$ são os de $A$ juntos com os de $B$ | |
+| **P9** | Ângulo entre dois vetores: $`\cos\varphi = \dfrac{u^\top v}{\lVert u \rVert\,\lVert v \rVert}`$ | $\cos\varphi = 1 \iff$ vetores paralelos |
 
 ---
 
@@ -70,10 +70,14 @@ A média do AP é 51,56 vezes a do AT, e o AP varia muito pouco em relação à 
 ### T1 · Ângulo entre a coluna de uma variável e a coluna de 1s
 
 **Antes:**
-$$\cos\varphi_j = \frac{\mathbf 1^\top x_{\cdot j}}{\lVert \mathbf 1 \rVert\,\lVert x_{\cdot j} \rVert}$$
+```math
+\cos\varphi_j = \frac{\mathbf 1^\top x_{\cdot j}}{\lVert \mathbf 1 \rVert\,\lVert x_{\cdot j} \rVert}
+```
 
 **Depois:**
-$$\cos\varphi_j = \frac{N\mu_j}{\sqrt{N}\,\sqrt{\sum_i x_{ij}^2}} = \frac{N \mu_j}{\sqrt N \sqrt{N(\mu_j^2 + \sigma_j^2)}} = \frac{\mu_j}{\sqrt{\mu_j^2 + \sigma_j^2}} = \frac{1}{\sqrt{1 + (\sigma_j/\mu_j)^2}}$$
+```math
+\cos\varphi_j = \frac{N\mu_j}{\sqrt{N}\,\sqrt{\sum_i x_{ij}^2}} = \frac{N \mu_j}{\sqrt N \sqrt{N(\mu_j^2 + \sigma_j^2)}} = \frac{\mu_j}{\sqrt{\mu_j^2 + \sigma_j^2}} = \frac{1}{\sqrt{1 + (\sigma_j/\mu_j)^2}}
+```
 
 **Porquê.** P9 com $u = \mathbf 1$ e $v = x_{\cdot j}$; $\mathbf 1^\top x_{\cdot j} = \sum_i x_{ij} = N\mu_j$ (P3); $\lVert \mathbf 1 \rVert = \sqrt N$; e $\sum_i x_{ij}^2 = N(\mu_j^2 + \sigma_j^2)$, que se obtém abrindo P4: $\sum_i (x_{ij} - \mu_j)^2 = \sum_i x_{ij}^2 - 2\mu_j \sum_i x_{ij} + N\mu_j^2 = \sum_i x_{ij}^2 - N\mu_j^2$.
 
@@ -87,17 +91,19 @@ $$\cos\varphi_j = \frac{N\mu_j}{\sqrt{N}\,\sqrt{\sum_i x_{ij}^2}} = \frac{N \mu_
 
 Para cada variável explicativa $j = 1, \dots, p$, com os $N$ exemplos de **treino**:
 
-$$
+```math
 \mu_j = \frac{1}{N}\sum_{i=1}^{N} x_{ij}, \qquad
 \sigma_j = \sqrt{\frac{1}{N}\sum_{i=1}^{N}\left(x_{ij} - \mu_j\right)^2}, \qquad
 z_{ij} = \frac{x_{ij} - \mu_j}{\sigma_j}.
-$$
+```
 
 O desvio-padrão divide por $N$ (`ddof=0` em NumPy/pandas), porque é a média dos quadrados dos desvios do próprio conjunto, e não uma estimativa da população.
 
 **Leitura de $z$.** $z_{ij}$ diz a quantos desvios-padrão a observação está da média: $z > 0$ acima, $z < 0$ abaixo, $z = 0$ exatamente na média. A primeira observação do treino tem $AT = 13{,}70$ °C:
 
-$$z = \frac{13{,}70 - 19{,}6451}{7{,}4629} = -0{,}7966,$$
+```math
+z = \frac{13{,}70 - 19{,}6451}{7{,}4629} = -0{,}7966,
+```
 
 isto é, está 0,80 desvios-padrão abaixo da temperatura média.
 
@@ -110,34 +116,48 @@ isto é, está 0,80 desvios-padrão abaixo da temperatura média.
 ### T2 · Escrever a média de $z$
 
 **Antes:**
-$$\bar z_j = \frac{1}{N}\sum_{i=1}^{N} z_{ij}$$
+```math
+\bar z_j = \frac{1}{N}\sum_{i=1}^{N} z_{ij}
+```
 
 **Depois:**
-$$\bar z_j = \frac{1}{N}\sum_{i=1}^{N} \frac{x_{ij} - \mu_j}{\sigma_j}$$
+```math
+\bar z_j = \frac{1}{N}\sum_{i=1}^{N} \frac{x_{ij} - \mu_j}{\sigma_j}
+```
 
 **Porquê.** Substituir a definição de $z_{ij}$ (secção 2).
 
 ### T3 · Tirar $1/\sigma_j$ da soma e separar
 
 **Antes:**
-$$\frac{1}{N}\sum_{i=1}^{N} \frac{x_{ij} - \mu_j}{\sigma_j}$$
+```math
+\frac{1}{N}\sum_{i=1}^{N} \frac{x_{ij} - \mu_j}{\sigma_j}
+```
 
 **Depois:**
-$$\frac{1}{N\sigma_j}\left(\sum_{i=1}^{N} x_{ij} - \sum_{i=1}^{N} \mu_j\right)$$
+```math
+\frac{1}{N\sigma_j}\left(\sum_{i=1}^{N} x_{ij} - \sum_{i=1}^{N} \mu_j\right)
+```
 
 **Porquê.** $1/\sigma_j$ é constante em $i$ (P2) e a soma separa-se (P1).
 
 ### T4 · Usar a definição de média
 
 **Antes:**
-$$\frac{1}{N\sigma_j}\left(\sum_{i=1}^{N} x_{ij} - \sum_{i=1}^{N} \mu_j\right)$$
+```math
+\frac{1}{N\sigma_j}\left(\sum_{i=1}^{N} x_{ij} - \sum_{i=1}^{N} \mu_j\right)
+```
 
 **Depois:**
-$$\frac{1}{N\sigma_j}\left(N\mu_j - N\mu_j\right) = 0$$
+```math
+\frac{1}{N\sigma_j}\left(N\mu_j - N\mu_j\right) = 0
+```
 
 **Porquê.** $\sum_i x_{ij} = N\mu_j$ (P3) e $\sum_{i=1}^N \mu_j = N\mu_j$ (P2).
 
-$$\boxed{\bar z_j = 0 \quad \text{para } j = 1, \dots, p}$$
+```math
+\boxed{\bar z_j = 0 \quad \text{para } j = 1, \dots, p}
+```
 
 **Controlo.** $(-1{,}2247 + 0 + 1{,}2247)/3 = 0$. ✓
 
@@ -148,24 +168,34 @@ $$\boxed{\bar z_j = 0 \quad \text{para } j = 1, \dots, p}$$
 ### T5 · Escrever a variância de $z$ (a média já é 0)
 
 **Antes:**
-$$\frac{1}{N}\sum_{i=1}^{N} (z_{ij} - \bar z_j)^2$$
+```math
+\frac{1}{N}\sum_{i=1}^{N} (z_{ij} - \bar z_j)^2
+```
 
 **Depois:**
-$$\frac{1}{N}\sum_{i=1}^{N} z_{ij}^2 = \frac{1}{N}\sum_{i=1}^{N} \frac{(x_{ij} - \mu_j)^2}{\sigma_j^2}$$
+```math
+\frac{1}{N}\sum_{i=1}^{N} z_{ij}^2 = \frac{1}{N}\sum_{i=1}^{N} \frac{(x_{ij} - \mu_j)^2}{\sigma_j^2}
+```
 
 **Porquê.** $\bar z_j = 0$ (secção 3) e definição de $z_{ij}$.
 
 ### T6 · Tirar $1/\sigma_j^2$ e usar a definição de variância
 
 **Antes:**
-$$\frac{1}{N}\sum_{i=1}^{N} \frac{(x_{ij} - \mu_j)^2}{\sigma_j^2}$$
+```math
+\frac{1}{N}\sum_{i=1}^{N} \frac{(x_{ij} - \mu_j)^2}{\sigma_j^2}
+```
 
 **Depois:**
-$$\frac{1}{N\sigma_j^2}\sum_{i=1}^{N} (x_{ij} - \mu_j)^2 = \frac{1}{N\sigma_j^2}\, N\sigma_j^2 = 1$$
+```math
+\frac{1}{N\sigma_j^2}\sum_{i=1}^{N} (x_{ij} - \mu_j)^2 = \frac{1}{N\sigma_j^2}\, N\sigma_j^2 = 1
+```
 
 **Porquê.** $1/\sigma_j^2$ é constante (P2) e $\sum_i (x_{ij} - \mu_j)^2 = N\sigma_j^2$ (P4).
 
-$$\boxed{\sigma(z_{\cdot j}) = 1 \quad \text{para } j = 1, \dots, p}$$
+```math
+\boxed{\sigma(z_{\cdot j}) = 1 \quad \text{para } j = 1, \dots, p}
+```
 
 Esta prova só funciona com a divisão por $N$ nos dois lados: é por isso que o código usa `ddof=0` tanto no cálculo de $\sigma_j$ como na verificação.
 
@@ -177,7 +207,9 @@ Esta prova só funciona com a divisão por $N$ nos dois lados: é por isso que o
 
 A validação e o teste são padronizados com $\mu_j$ e $\sigma_j$ **do treino**, e não com os seus próprios:
 
-$$z^{\text{val}}_{ij} = \frac{x^{\text{val}}_{ij} - \mu_j}{\sigma_j}, \qquad z^{\text{teste}}_{ij} = \frac{x^{\text{teste}}_{ij} - \mu_j}{\sigma_j}.$$
+```math
+z^{\text{val}}_{ij} = \frac{x^{\text{val}}_{ij} - \mu_j}{\sigma_j}, \qquad z^{\text{teste}}_{ij} = \frac{x^{\text{teste}}_{ij} - \mu_j}{\sigma_j}.
+```
 
 **Porquê.** O modelo só pode usar informação que tem no momento do treino. Calcular $\mu$ e $\sigma$ na validação ou no teste seria uma fuga de informação: o teste deixaria de ser um conjunto realmente novo. É o que exige o enunciado (secção 5.3).
 
@@ -197,15 +229,17 @@ Os desvios são pequenos (médias entre −0,0412 e 0,0536), o que confirma que 
 
 A coluna do termo independente é constante: $\tilde X_{i0} = 1$ para todo $i$. Então
 
-$$\mu_0 = 1, \qquad \sigma_0 = \sqrt{\frac{1}{N}\sum_i (1 - 1)^2} = 0,$$
+```math
+\mu_0 = 1, \qquad \sigma_0 = \sqrt{\frac{1}{N}\sum_i (1 - 1)^2} = 0,
+```
 
 e $z_{i0} = (1 - 1)/0$ não está definido. Mesmo que se contornasse a divisão por zero, padronizar a coluna de 1s apagá-la-ia (ficaria uma coluna de zeros), e o modelo perderia o termo independente $b$.
 
 Por isso a coluna de 1s é acrescentada **depois** da padronização:
 
-$$
+```math
 \tilde X_{\text{pad}} = \begin{bmatrix} 1 & z_{11} & z_{12} & z_{13} & z_{14} \\ \vdots & \vdots & \vdots & \vdots & \vdots \\ 1 & z_{N1} & z_{N2} & z_{N3} & z_{N4} \end{bmatrix} \in \mathbb R^{N \times 5}.
-$$
+```
 
 A resposta PE também não é padronizada: os pesos e as previsões ficam em MW, a unidade que interessa.
 
@@ -218,33 +252,44 @@ A pergunta natural é: se mudamos as variáveis, mudamos o problema? Não. Mostr
 ### T7 · Escrever a previsão com variáveis padronizadas
 
 **Antes:**
-$$\hat y_i = b' + \sum_{j=1}^{p} w'_j\, z_{ij}$$
+```math
+\hat y_i = b' + \sum_{j=1}^{p} w'_j\, z_{ij}
+```
 
 **Depois:**
-$$\hat y_i = b' + \sum_{j=1}^{p} w'_j\, \frac{x_{ij} - \mu_j}{\sigma_j}$$
+```math
+\hat y_i = b' + \sum_{j=1}^{p} w'_j\, \frac{x_{ij} - \mu_j}{\sigma_j}
+```
 
 **Porquê.** Definição de $z_{ij}$. As plicas ($b'$, $w'_j$) marcam os parâmetros do modelo padronizado.
 
 ### T8 · Separar a parte constante da parte que depende de $x$
 
 **Antes:**
-$$b' + \sum_{j=1}^{p} w'_j\, \frac{x_{ij} - \mu_j}{\sigma_j}$$
+```math
+b' + \sum_{j=1}^{p} w'_j\, \frac{x_{ij} - \mu_j}{\sigma_j}
+```
 
 **Depois:**
-$$\underbrace{\left(b' - \sum_{j=1}^{p} \frac{w'_j\,\mu_j}{\sigma_j}\right)}_{b} + \sum_{j=1}^{p} \underbrace{\frac{w'_j}{\sigma_j}}_{w_j}\, x_{ij}$$
+```math
+\underbrace{\left(b' - \sum_{j=1}^{p} \frac{w'_j\,\mu_j}{\sigma_j}\right)}_{b} + \sum_{j=1}^{p} \underbrace{\frac{w'_j}{\sigma_j}}_{w_j}\, x_{ij}
+```
 
 **Porquê.** Abrir cada fração e juntar os termos sem $x_{ij}$ (P1, P2).
 
 **Leitura.** A previsão padronizada é uma previsão bruta com
 
-$$\boxed{w_j = \frac{w'_j}{\sigma_j}, \qquad b = b' - \sum_{j=1}^{p} \frac{w'_j\,\mu_j}{\sigma_j}}$$
+```math
+\boxed{w_j = \frac{w'_j}{\sigma_j}, \qquad b = b' - \sum_{j=1}^{p} \frac{w'_j\,\mu_j}{\sigma_j}}
+```
 
 ### T9 · Escrever a mudança como uma matriz
 
 **Antes:** as duas fórmulas da caixa acima.
 
 **Depois:**
-$$\theta_{\text{bruto}} = T\,\theta_{\text{pad}}, \qquad
+```math
+\theta_{\text{bruto}} = T\,\theta_{\text{pad}}, \qquad
 T = \begin{bmatrix}
 1 & -\mu_1/\sigma_1 & -\mu_2/\sigma_2 & -\mu_3/\sigma_3 & -\mu_4/\sigma_4 \\
 0 & 1/\sigma_1 & 0 & 0 & 0 \\
@@ -252,30 +297,37 @@ T = \begin{bmatrix}
 0 & 0 & 0 & 1/\sigma_3 & 0 \\
 0 & 0 & 0 & 0 & 1/\sigma_4
 \end{bmatrix},
-\qquad \tilde X_{\text{pad}} = \tilde X_{\text{bruta}}\, T.$$
+\qquad \tilde X_{\text{pad}} = \tilde X_{\text{bruta}}\, T.
+```
 
 **Porquê.** A linha 0 de $T$ dá $b$ e as linhas $1$ a $4$ dão $w_j$ (T8). A igualdade $\tilde X_{\text{pad}} = \tilde X_{\text{bruta}} T$ verifica-se coluna a coluna: a coluna 0 de $\tilde X_{\text{bruta}} T$ é $\mathbf 1$, e a coluna $j$ é $-\frac{\mu_j}{\sigma_j}\mathbf 1 + \frac{1}{\sigma_j} x_{\cdot j} = z_{\cdot j}$.
 
 ### T10 · Concluir que as previsões e o custo são os mesmos
 
 **Antes:**
-$$\tilde X_{\text{pad}}\,\theta_{\text{pad}}$$
+```math
+\tilde X_{\text{pad}}\,\theta_{\text{pad}}
+```
 
 **Depois:**
-$$\tilde X_{\text{bruta}}\, T\, \theta_{\text{pad}} = \tilde X_{\text{bruta}}\, \theta_{\text{bruto}}$$
+```math
+\tilde X_{\text{bruta}}\, T\, \theta_{\text{pad}} = \tilde X_{\text{bruta}}\, \theta_{\text{bruto}}
+```
 
 **Porquê.** T9. $T$ é triangular superior com diagonal $(1, 1/\sigma_1, \dots, 1/\sigma_4)$, toda diferente de zero, logo é invertível (P7).
 
 **Conclusão.** Cada $\theta_{\text{pad}}$ corresponde a exatamente um $\theta_{\text{bruto}}$ com as mesmas previsões, logo com o mesmo custo $J$. Em particular, o mínimo é o mesmo e
 
-$$\boxed{\theta^*_{\text{bruto}} = T\,\theta^*_{\text{pad}}}$$
+```math
+\boxed{\theta^*_{\text{bruto}} = T\,\theta^*_{\text{pad}}}
+```
 
-**Verificação no CCPP.** Por QR/mínimos quadrados no treino, $\theta^*_{\text{pad}} = (454{,}408;\ -14{,}8587;\ -2{,}9385;\ 0{,}2864;\ -2{,}3104)$. Aplicando $T$:
+**Verificação no CCPP.** Por QR/mínimos quadrados no treino, $`\theta^*_{\text{pad}} = (454{,}408;\ -14{,}8587;\ -2{,}9385;\ 0{,}2864;\ -2{,}3104)`$. Aplicando $T$:
 
 | | $b$ | $w_{AT}$ | $w_V$ | $w_{AP}$ | $w_{RH}$ |
 |---|---:|---:|---:|---:|---:|
-| $T\,\theta^*_{\text{pad}}$ | 469,167879 | −1,991015 | −0,230320 | 0,047897 | −0,159222 |
-| $\theta^*_{\text{bruto}}$ (calculado à parte) | 469,167879 | −1,991015 | −0,230320 | 0,047897 | −0,159222 |
+| $`T\,\theta^*_{\text{pad}}`$ | 469,167879 | −1,991015 | −0,230320 | 0,047897 | −0,159222 |
+| $`\theta^*_{\text{bruto}}`$ (calculado à parte) | 469,167879 | −1,991015 | −0,230320 | 0,047897 | −0,159222 |
 
 As duas linhas coincidem em todas as casas decimais. ✓
 
@@ -290,42 +342,54 @@ A Hessiana de $J$ é $H = \frac{1}{N}\tilde X^\top \tilde X$ (provado em [`funda
 ### T11 · Entrada $(0, 0)$: coluna de 1s com ela própria
 
 **Antes:**
-$$H_{00} = \frac{1}{N}\mathbf 1^\top \mathbf 1$$
+```math
+H_{00} = \frac{1}{N}\mathbf 1^\top \mathbf 1
+```
 
 **Depois:**
-$$H_{00} = \frac{1}{N} \cdot N = 1$$
+```math
+H_{00} = \frac{1}{N} \cdot N = 1
+```
 
 **Porquê.** $\mathbf 1^\top \mathbf 1 = \sum_i 1 = N$ (P2).
 
 ### T12 · Entradas $(0, j)$: coluna de 1s com uma variável padronizada
 
 **Antes:**
-$$H_{0j} = \frac{1}{N}\mathbf 1^\top z_{\cdot j}$$
+```math
+H_{0j} = \frac{1}{N}\mathbf 1^\top z_{\cdot j}
+```
 
 **Depois:**
-$$H_{0j} = \frac{1}{N}\sum_i z_{ij} = \bar z_j = 0$$
+```math
+H_{0j} = \frac{1}{N}\sum_i z_{ij} = \bar z_j = 0
+```
 
 **Porquê.** $\mathbf 1^\top z_{\cdot j} = \sum_i z_{ij}$, e a média é 0 (secção 3).
 
 ### T13 · Entradas $(j, k)$, com $j, k \ge 1$
 
 **Antes:**
-$$H_{jk} = \frac{1}{N}\sum_i z_{ij}\, z_{ik}$$
+```math
+H_{jk} = \frac{1}{N}\sum_i z_{ij}\, z_{ik}
+```
 
 **Depois:**
-$$H_{jk} = \frac{1}{N \sigma_j \sigma_k}\sum_i (x_{ij} - \mu_j)(x_{ik} - \mu_k) = \frac{N\sigma_j\sigma_k\, r_{jk}}{N\sigma_j\sigma_k} = r_{jk}$$
+```math
+H_{jk} = \frac{1}{N \sigma_j \sigma_k}\sum_i (x_{ij} - \mu_j)(x_{ik} - \mu_k) = \frac{N\sigma_j\sigma_k\, r_{jk}}{N\sigma_j\sigma_k} = r_{jk}
+```
 
 **Porquê.** Definição de $z$, constantes fora da soma (P2) e definição de correlação (P5). Na diagonal, $r_{jj} = 1$ (secção 4).
 
 ### T14 · Juntar as entradas
 
-$$
+```math
 \boxed{H_{\text{pad}} = \begin{bmatrix} 1 & 0 \\ 0 & R \end{bmatrix}}
-$$
+```
 
 com $R$ a matriz $4 \times 4$ das correlações no treino. No CCPP:
 
-$$
+```math
 H_{\text{pad}} = \begin{bmatrix}
 1 & 0 & 0 & 0 & 0 \\
 0 & 1 & 0{,}8456 & -0{,}5029 & -0{,}5407 \\
@@ -333,7 +397,7 @@ H_{\text{pad}} = \begin{bmatrix}
 0 & -0{,}5029 & -0{,}4121 & 1 & 0{,}1020 \\
 0 & -0{,}5407 & -0{,}3096 & 0{,}1020 & 1
 \end{bmatrix}.
-$$
+```
 
 **Leitura.**
 - A linha e a coluna 0 só têm zeros fora da diagonal: depois de padronizar, o termo independente $b$ fica **desacoplado** dos pesos. O gradiente em $b$ já não interfere com o gradiente em $w$. Foi exatamente esse acoplamento, quase total no AP ($\cos\varphi = 0{,}999983$), que a padronização eliminou.
@@ -348,14 +412,18 @@ $$
 ### T15 · Valores próprios de $H_{\text{pad}}$
 
 **Antes:**
-$$H_{\text{pad}} = \begin{bmatrix} 1 & 0 \\ 0 & R \end{bmatrix}$$
+```math
+H_{\text{pad}} = \begin{bmatrix} 1 & 0 \\ 0 & R \end{bmatrix}
+```
 
 **Depois:**
-$$\operatorname{eig}(H_{\text{pad}}) = \{1\} \cup \operatorname{eig}(R)$$
+```math
+\mathrm{eig}(H_{\text{pad}}) = \{1\} \cup \mathrm{eig}(R)
+```
 
 **Porquê.** Matriz diagonal por blocos (P8).
 
-Como $R$ é uma matriz de correlações, o traço é $\operatorname{tr}(R) = 4$ e a soma dos seus valores próprios é 4. Os valores próprios não podem ficar arbitrariamente longe uns dos outros por causa das unidades; só a **colinearidade** entre variáveis (por exemplo, AT e V com $r = 0{,}8456$) os afasta.
+Como $R$ é uma matriz de correlações, o traço é $\mathrm{tr}(R) = 4$ e a soma dos seus valores próprios é 4. Os valores próprios não podem ficar arbitrariamente longe uns dos outros por causa das unidades; só a **colinearidade** entre variáveis (por exemplo, AT e V com $r = 0{,}8456$) os afasta.
 
 ### Os números no CCPP
 
@@ -368,14 +436,14 @@ Os valores próprios de $R$ são 0,1021; 0,5555; 0,9069 e 2,4354 (soma 4,0, como
 
 ### O que isto significa para o gradiente descendente
 
-Na [Implementação de GD, SGD e mini-batch](../README.md#implementação-de-gd-sgd-e-mini-batch) mostrámos que, no GD, o erro em cada direção própria evolui como $c_{k+1,\,j} = (1 - \eta\lambda_j)\, c_{k,\,j}$, e que é preciso $\eta < 2/\lambda_{\max}$ para não divergir.
+Na [Implementação de GD, SGD e mini-batch](../README.md#implementação-de-gd-sgd-e-mini-batch) mostrámos que, no GD, o erro em cada direção própria evolui como $`c_{k+1,\,j} = (1 - \eta\lambda_j)\, c_{k,\,j}`$, e que é preciso $\eta < 2/\lambda_{\max}$ para não divergir.
 
 - **Dados brutos.** O $\lambda_{\max} \approx 10^6$ obriga a $\eta < 1{,}93 \times 10^{-6}$. Com esse $\eta$, a direção mais plana ($\lambda_{\min} = 2{,}35 \times 10^{-5}$) encolhe por passo um fator $1 - \eta\lambda_{\min} \approx 1 - 4{,}5 \times 10^{-11}$, na prática 1: o GD não sai do sítio nessa direção.
 - **Dados padronizados.** Pode usar-se $\eta$ até 0,82, e a direção mais lenta encolhe por um fator $1 - \eta\lambda_{\min}$ que, com $\eta = 0{,}5$, é $0{,}949$ por passo. Reduzir o erro por $10^{6}$ nessa direção leva cerca de $\ln(10^{-6}) / \ln(1 - 1/\kappa) \approx 322$ iterações (com $\eta = 1/\lambda_{\max}$).
 
 **Geometria.** As curvas de nível de $J$ são elipses com eixos na razão $\sqrt\kappa$: cerca de $2{,}1 \times 10^{5}$ nos dados brutos (vales estreitíssimos, onde o GD oscila de parede em parede) e cerca de 4,9 nos padronizados (elipses quase redondas, onde o gradiente aponta quase para o mínimo).
 
-**Controlo.** No exemplo, $H_{\text{bruta}} = \frac{1}{3}\begin{bmatrix} 3 & 6 \\ 6 & 14 \end{bmatrix} = \begin{bmatrix} 1 & 2 \\ 2 & 4{,}667 \end{bmatrix}$, com valores próprios $0{,}120$ e $5{,}546$, logo $\kappa = 46{,}1$. Depois de padronizar, $H_{\text{pad}} = I$ e $\kappa = 1$: o melhor caso possível. ✓
+**Controlo.** No exemplo, $`H_{\text{bruta}} = \frac{1}{3}\begin{bmatrix} 3 & 6 \\ 6 & 14 \end{bmatrix} = \begin{bmatrix} 1 & 2 \\ 2 & 4{,}667 \end{bmatrix}`$, com valores próprios $0{,}120$ e $5{,}546$, logo $\kappa = 46{,}1$. Depois de padronizar, $H_{\text{pad}} = I$ e $\kappa = 1$: o melhor caso possível. ✓
 
 ---
 
@@ -388,7 +456,7 @@ Na [Implementação de GD, SGD e mini-batch](../README.md#implementação-de-gd-
 | Validação e teste usam $\mu$ e $\sigma$ do treino; as médias ficam entre −0,0412 e 0,0536 | secção 5 |
 | A coluna de 1s não se padroniza ($\sigma_0 = 0$) e a PE fica em MW | secção 6 |
 | Padronizar é só uma mudança de parâmetros, $\theta_{\text{bruto}} = T\theta_{\text{pad}}$: mesmas previsões, mesmo mínimo | T7 a T10 |
-| Com dados padronizados, $H = \begin{bmatrix} 1 & 0 \\ 0 & R \end{bmatrix}$: $b$ desacopla-se dos pesos | T11 a T14 |
+| Com dados padronizados, $`H = \begin{bmatrix} 1 & 0 \\ 0 & R \end{bmatrix}`$: $b$ desacopla-se dos pesos | T11 a T14 |
 | $\kappa$ passa de $4{,}41 \times 10^{10}$ para 23,84, e o limite de $\eta$ de $1{,}93 \times 10^{-6}$ para 0,82 | T15 e secção 9 |
 
 Fontes: [enunciado](enunciado_trabalho_computacional.pdf), secções 2 e 5.3; Aggarwal [[1]](../README.md#referências), secções 2.9 (matrizes mal condicionadas) e 4.5.5; [`fundamentacao_derivacao.md`](fundamentacao_derivacao.md) (gradiente e Hessiana de $J$).

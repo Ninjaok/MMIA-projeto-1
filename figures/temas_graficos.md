@@ -31,7 +31,7 @@ Cada variável do CCPP tem sempre a mesma cor, em todos os gráficos onde aparec
 
 ## Estilo dos boxplots (`01_boxplot_*.png`)
 
-- Título por cima, alinhado à esquerda, no formato `sigla - nome` (por exemplo, `AT - Temperatura ambiente`).
+- Título por cima, centrado, no formato `sigla - nome` (por exemplo, `AT - Temperatura ambiente`).
 - Caixa de Q1 a Q3 com a cor da variável e preenchimento a 20 % de opacidade (sufixo `33` no hex); a mediana é um traço mais grosso na mesma cor.
 - Bigodes pela regra de Tukey (1,5·IQR); os outliers são círculos vazios na cor da variável.
 - A média é um losango ◆ escuro com contorno branco.
@@ -55,7 +55,7 @@ Cada variável do CCPP tem sempre a mesma cor, em todos os gráficos onde aparec
 - Título centrado, a negrito, 15 % maior (13,8 pt), quebrado em duas linhas antes da segunda variável: `Correlação de PE - Produção líquida de energia elétrica` / `e <sigla> - <nome>`, com espaço por baixo.
 - Pontos na cor da variável (`CORES_VARIAVEIS`), tamanho 6, alpha 0,25, para mostrar a densidade.
 - Reta dos mínimos quadrados na cor da PE (`#008a17`).
-- Banda de predição de 95 % a preto com transparência 0,10: $\hat y \pm 1{,}96\, s \sqrt{1 + 1/n + (x - \bar x)^2 / S_{xx}}$. A banda de confiança da reta não é usada porque, com n = 9568, teria só ±0,3 a ±1 MW.
+- Banda de predição de 95 % a preto com transparência 0,10: $`\hat y \pm 1{,}96\, s \sqrt{1 + 1/n + (x - \bar x)^2 / S_{xx}}`$. A banda de confiança da reta não é usada porque, com n = 9568, teria só ±0,3 a ±1 MW.
 - Por baixo do gráfico, centrado: correlação com PE, r² e classificação (**rótulo:** valor) e, na linha seguinte, a legenda da reta e da banda, com a meia-largura da banda na média de x (por exemplo, ± 10.6 MW no AT); por baixo, uma nota em itálico, com alpha 0,5, a explicar que MW (megawatt) é a unidade da PE.
 
 ## Estilo dos boxplots combinados (`04_boxplot_combinado_*.png`)
@@ -74,7 +74,7 @@ Aplicado pela função `aplicar_tema` em `projeto_gd_ccpp.py`.
 - Título centrado, a negrito, 13,8 pt, em `#191919`, sem prefixos de secção (nada de "B1 ·").
 - Eixos, unidades e números a cinzento `#666666`; sem as margens de cima e da direita.
 - Grelha `#e6e6e6` por baixo dos dados; nos eixos logarítmicos, a grelha secundária fica em `#f2f2f2`.
-- Legenda sem caixa, com texto `#666666`. Nos gráficos de convergência (`07_*` a `13_*`) fica por baixo do gráfico, centrada, para não tapar as curvas.
+- Legenda sem caixa, com texto `#666666`. Nos cortes de J (`06_*`, com as 4 entradas numa linha) e nos gráficos de convergência (`07_*` a `13_*`) fica por baixo do gráfico, centrada, para não tapar as curvas.
 - Séries pela ordem de `CORES_SERIES`: `#257de0`, `#e4572e`, `#008a17`, `#9467bd`, `#e09b00`, `#666666`. As taxas que divergem ficam a tracejado, com "(diverge)" na legenda.
 - Algoritmos sempre com a mesma cor (`CORES_ALGORITMOS`): GD `#257de0`, mini-batch `#008a17`, SGD `#e4572e`.
 - Bandas entre sementes (mínimo–máximo) num tom claro da cor da série.
