@@ -40,6 +40,15 @@ Cada variável do CCPP tem sempre a mesma cor, em todos os gráficos onde aparec
 - Legenda da média (◆), da mediana (traço na cor da variável), dos outliers (○) e da distribuição, por baixo do gráfico, alinhada à direita na linha dos outliers.
 - Por baixo da unidade: média, desvio-padrão, amplitude, curtose (com o tipo), mínimo, Q1, mediana, Q3, máximo, número de outliers e N, no formato **rótulo:** valor (rótulo em negrito, valor normal).
 
+## Estilo da matriz de correlações (`02_matriz_correlacoes.png`)
+
+- Só o triângulo de baixo, sem a diagonal: a matriz é simétrica e a diagonal vale sempre 1. Fica uma grelha 4 × 4, com V, AP, RH e PE nas linhas e AT, V, AP e RH nas colunas (10 pares).
+- Escala de −1 a +1 com três cores (`CORES_CORRELACAO`): −1 vermelho `#f52b2b`, 0 amarelo claro `#fffa96` e +1 verde `#008a17`.
+- Células separadas por linhas brancas, com o valor (3 casas decimais) a `#191919`.
+- Título centrado, a negrito, 13,8 pt (`aplicar_tema`); nomes das variáveis a `#666666`, sem margens nem marcas nos eixos.
+- Barra de cores à direita, com a altura da matriz, os números a `#666666` e o contorno `#e6e6e6`, como nas curvas de nível.
+- Por baixo, uma nota em itálico, com alpha 0,5, a explicar porque falta metade da matriz.
+
 ## Estilo da dispersão PE vs explicativas (`03_correlacao_pe_*.png`)
 
 - Uma figura por variável explicativa (AT, V, AP e RH).

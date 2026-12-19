@@ -329,21 +329,52 @@ print(tabela_corr)
 
 
 # %% Mapa de calor da matriz de correlações
-nomes = matriz_corr.columns
+# A matriz é simétrica e a diagonal vale sempre 1, por isso só se mostra o triângulo de
+# baixo, sem a diagonal: as linhas vão de V a PE e as colunas de AT a RH.
+from matplotlib.offsetbox import TextArea
+from mpl_toolkits.axes_grid1 import make_axes_locatable
 
-plt.figure(figsize=(6.5, 5.5))
-plt.imshow(matriz_corr, cmap="coolwarm", vmin=-1, vmax=1)
-plt.colorbar(label="Correlação")
+# Escala de cores de −1 a +1, a passar pelo amarelo no 0.
+CORES_CORRELACAO = ["#f52b2b",   # -1: vermelho
+                    "#fffa96",   #  0: amarelo claro
+                    "#008a17"]   # +1: verde
+mapa_correlacao = matplotlib.colors.LinearSegmentedColormap.from_list("correlacao", CORES_CORRELACAO)
 
-plt.xticks(range(len(nomes)), nomes)
-plt.yticks(range(len(nomes)), nomes)
+nomes_corr = list(matriz_corr.columns)
+nomes_linhas = nomes_corr[1:]      # sem o AT: a sua linha só teria a diagonal
+nomes_colunas = nomes_corr[:-1]    # sem a PE: a sua coluna só teria a diagonal
+valores_corr = matriz_corr.loc[nomes_linhas, nomes_colunas].to_numpy()
+# Na grelha que fica, as células acima da diagonal repetem pares que já estão em baixo.
+acima_da_diagonal = np.triu(np.ones(valores_corr.shape, dtype=bool), k=1)
+triangulo_corr = np.ma.masked_array(valores_corr, mask=acima_da_diagonal)
 
-for linha in range(len(nomes)):
-    for coluna in range(len(nomes)):
-        valor = matriz_corr.iloc[linha, coluna]
-        plt.text(coluna, linha, f"{valor:.3f}", ha="center", va="center")
+fig, eixo = plt.subplots(figsize=(6.5, 5.8))
+celulas = eixo.pcolormesh(triangulo_corr, cmap=mapa_correlacao, vmin=-1, vmax=1,
+                          edgecolors="white", linewidth=2)   # linhas brancas entre as células
+for linha in range(len(nomes_linhas)):
+    for coluna in range(linha + 1):
+        eixo.text(coluna + 0.5, linha + 0.5, f"{valores_corr[linha, coluna]:.3f}",
+                  ha="center", va="center", fontsize=11, color="#191919")
 
-plt.title("Matriz de correlações")
+aplicar_tema(eixo, "Matriz de correlações", grelha=False, legenda=False)
+eixo.set_xticks(np.arange(len(nomes_colunas)) + 0.5, nomes_colunas)
+eixo.set_yticks(np.arange(len(nomes_linhas)) + 0.5, nomes_linhas)
+eixo.invert_yaxis()                # V na primeira linha, PE na última
+eixo.set_aspect("equal")
+eixo.tick_params(length=0, labelsize=10)
+for lado in eixo.spines.values():
+    lado.set_visible(False)
+
+# Barra de cores à direita, com a altura da matriz.
+eixo_barra = make_axes_locatable(eixo).append_axes("right", size="5%", pad=0.25)
+barra = fig.colorbar(celulas, cax=eixo_barra, ticks=[-1, -0.5, 0, 0.5, 1])
+barra.set_label("Correlação", color="#666666")
+barra.ax.tick_params(colors="#666666", labelsize=9)
+barra.outline.set_edgecolor("#e6e6e6")
+
+nota_corr = TextArea("Só os pares abaixo da diagonal: a matriz é simétrica e a diagonal vale 1.",
+                     textprops=dict(fontsize=9, color="#666666", style="italic", alpha=0.5))
+linha_distribuida(eixo, [nota_corr], -0.08)
 guardar_e_mostrar("heatmaps/02_matriz_correlacoes")
 
 

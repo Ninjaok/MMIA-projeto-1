@@ -195,10 +195,12 @@ Perto de 1, as duas variáveis sobem juntas; perto de −1, quando uma sobe a ou
 <table>
   <tr>
     <td align="center">
-      <img src="figures/heatmaps/02_matriz_correlacoes.png" alt="Mapa de calor da matriz de correlações de Pearson entre AT, V, AP, RH e PE" width="100%">
+      <img src="figures/heatmaps/02_matriz_correlacoes.png" alt="Mapa de calor das correlações de Pearson entre AT, V, AP, RH e PE, só com os pares abaixo da diagonal" width="100%">
     </td>
   </tr>
 </table>
+
+Como a matriz é simétrica e a diagonal vale sempre 1, o mapa mostra só os 10 pares abaixo da diagonal, numa escala que vai do vermelho (−1) ao verde (+1), a passar pelo amarelo (0).
 
 ### Correlação com a PE
 
