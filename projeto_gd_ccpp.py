@@ -16,23 +16,22 @@ Como executar (a partir de qualquer pasta):
     python projeto_gd_ccpp.py
 
 O ficheiro está dividido em células "# %%": no VS Code ou no Spyder cada célula
-pode ser executada à parte, como num notebook. As anotações e conclusões de cada
-secção estão no README.md, na secção "Solução".
+pode ser executada à parte, como num notebook. Os títulos das células seguem as
+secções do README.md, onde estão a explicação e as conclusões de cada resultado.
+As fórmulas citadas nos comentários (F01, F02, …) estão em documents/formulas.md.
+
+O script lê data/dados_ccpp.csv, mostra as tabelas na consola e guarda as figuras
+em figures/<tipo de gráfico>/. A divisão em treino, validação e teste usa a
+semente 42 e as experiências aleatórias usam as sementes 0 a 4 (SEMENTES).
+Uma execução completa demora cerca de um minuto e meio (depende da máquina).
 """
 
 
-
-# %% Parte A: dados, teoria e implementação
-
-
-# %% [ARTUR] A1. Carregar os dados
-
-
-# %%
+# %% Configuração: pastas do projeto e funções auxiliares das figuras
 import os
 
 # Pasta onde está este ficheiro: os dados são lidos de data/ relativo a ela,
-# por isso o script corre a partir de qualquer pasta, sem Google Colab.
+# por isso o script corre a partir de qualquer pasta.
 PASTA_DO_PROJETO = os.path.dirname(os.path.abspath(__file__))
 CAMINHO_DOS_DADOS = os.path.join(PASTA_DO_PROJETO, "data", "dados_ccpp.csv")
 
@@ -87,36 +86,40 @@ def linha_distribuida(eixo, elementos, y, x0=0.0, x1=1.0, espaco_abaixo=6):
     return y - altura - espaco_abaixo * fig.dpi / 72 / area.height
 
 
-# %%
+# %% Introdução
+# Preparação e validação do dataset, estatísticas descritivas, correlações e divisão em
+# treino, validação e teste.
+
+
+# %% Preparação e validação do dataset: leitura do ficheiro
 import time
 import numpy as np
 import pandas as pd
+import matplotlib.colors
 import matplotlib.pyplot as plt
 
 
 df = pd.read_csv(CAMINHO_DOS_DADOS)
 
 
-# %%
-#Validação de dados
-
-def val_dados(df):
-    print("Shape:",df.shape, "\n")
+# %% Dimensões, valores omissos e linhas duplicadas
+def validar_dados(df):
+    print("Shape:", df.shape, "\n")
     print("Valores omissos:", df.isna().sum(), "\n")
     print("Valores duplicados:", df.duplicated().sum())
 
-val_dados(df)
+validar_dados(df)
 
 
-# %%
-dup = df[df.duplicated(keep=False)]
-print(dup.sort_values(list(df.columns)))
+# %% Linhas duplicadas, ordenadas para ficarem lado a lado
+linhas_duplicadas = df[df.duplicated(keep=False)]
+print(linhas_duplicadas.sort_values(list(df.columns)))
 
 
-# %%
+# %% Linhas com AT, V, AP e RH iguais e PE diferente
 colunas_x = ["AT", "V", "AP", "RH"]
 
-repetidas_so_x = df.duplicated(subset = colunas_x, keep=False).sum()
+repetidas_so_x = df.duplicated(subset=colunas_x, keep=False).sum()
 repetidas_todas = df.duplicated(keep=False).sum()
 
 print("Linhas repetidas só em AT, V, AP, RH:", repetidas_so_x)
@@ -130,24 +133,19 @@ else:
     print("\n Não há linhas com AT, V, AP e RH iguais e PE diferente.")
 
 
-# %% Conclusões do carregamento e da validação
+# %% Análise das estatísticas descritivas
+exploratoria = df.describe().T
+exploratoria["amplitude"] = exploratoria["max"] - exploratoria["min"]
+exploratoria["curtose"] = df.kurt()   # curtose em excesso (Fisher): 0 na normal
 
+exploratoria = exploratoria.round(4)
 
-# %% [ARTUR] A2. Análise exploratória
+print(exploratoria)
 
-
-# %%
-explotatoria = df.describe().T
-explotatoria["amplitude"]= explotatoria["max"] - explotatoria["min"]
-explotatoria["curtose"] = df.kurt()   # curtose em excesso (Fisher): 0 na normal
-
-explotatoria = explotatoria.round(4)
-
-print(explotatoria)
-
-# %%
+# %% Boxplots das variáveis, com a distribuição ao fundo
 # Um boxplot por variável, com as estatísticas descritivas por baixo do gráfico.
 # Bigodes pela regra de Tukey (1,5·IQR); os pontos fora deles são os outliers.
+# O fundo de cada boxplot mostra a distribuição, no lugar dos histogramas.
 CORES_VARIAVEIS = {"AT": "#e09b00",   # amarelo
                    "V": "#e4572e",    # laranja avermelhado
                    "AP": "#9467bd",   # roxo médio
@@ -208,7 +206,6 @@ def densidade_kde(valores, grelha):
     return nucleos.sum(axis=1) / (len(valores) * h * np.sqrt(2 * np.pi))
 
 
-
 def tipo_curtose(k, tolerancia=0.25):
     # Curtose em excesso: perto de 0 é mesocúrtica (como a normal).
     if k < -tolerancia:
@@ -217,8 +214,6 @@ def tipo_curtose(k, tolerancia=0.25):
         return "leptocúrtica"
     return "mesocúrtica"
 
-
-import matplotlib.colors
 
 def boxplot_com_distribuicao(valores_c, cor, titulo, unidade, estat_c, nome_ficheiro):
     # Boxplot horizontal com a distribuição (KDE) ao fundo e as estatísticas descritivas por
@@ -237,8 +232,7 @@ def boxplot_com_distribuicao(valores_c, cor, titulo, unidade, estat_c, nome_fich
     # Só para cima, a partir da base do gráfico (sem espelho).
     # Preenchimento num tom claro da cor da variável (mistura com branco) com alpha 0,25,
     # e contorno a cinzento.
-    rgb = np.array(matplotlib.colors.to_rgb(cor))
-    cor_clara = tuple(rgb + (1 - rgb) * 0.6) + (0.25,)
+    cor_clara = tom_claro(cor)
     eixo.fill_between(grelha, 0.6, 0.6 + densidade, color=cor_clara, linewidth=0, zorder=0)
     eixo.plot(grelha, 0.6 + densidade, color="#999999", alpha=0.75, linewidth=1.2, zorder=1)
     eixo.boxplot([valores_c], vert=False, widths=0.5, whis=1.5, patch_artist=True, zorder=2,
@@ -297,24 +291,21 @@ def boxplot_com_distribuicao(valores_c, cor, titulo, unidade, estat_c, nome_fich
 
 for c in ["AT", "V", "AP", "RH", "PE"]:
     boxplot_com_distribuicao(df[c].to_numpy(), CORES_VARIAVEIS[c], f"{c} - {NOMES_VARIAVEIS[c]}",
-                             UNIDADES[c], explotatoria.loc[c], f"boxplots/01_boxplot_{c.lower()}")
+                             UNIDADES[c], exploratoria.loc[c], f"boxplots/01_boxplot_{c.lower()}")
 
 
-# %% Conclusões das estatísticas descritivas (o fundo de cada boxplot mostra a distribuição, no lugar dos histogramas)
-
-
-# %%
+# %% Correlações: matriz de correlações de Pearson (F01)
 matriz_corr = df.corr()
 print(matriz_corr.round(4))
 
 
-# %%
+# %% Correlação com a PE, por ordem de valor absoluto
 corr_pe = matriz_corr["PE"].drop("PE")
 corr_pe = corr_pe.sort_values(key=abs, ascending=False)
 print(corr_pe.round(4))
 
 
-# %%
+# %% Classificação das correlações com a PE (forte, moderada ou fraca)
 classificacao = []
 
 for valor in corr_pe:
@@ -337,7 +328,7 @@ tabela_corr = pd.DataFrame({"correlação com PE": corr_pe.round(4),
 print(tabela_corr)
 
 
-# %%
+# %% Mapa de calor da matriz de correlações
 nomes = matriz_corr.columns
 
 plt.figure(figsize=(6.5, 5.5))
@@ -356,14 +347,15 @@ plt.title("Matriz de correlações")
 guardar_e_mostrar("heatmaps/02_matriz_correlacoes")
 
 
-# %%
-# Dispersão da PE contra cada variável explicativa (uma figura por variável),
-# com a reta dos mínimos quadrados. Os pontos usam a cor da variável (CORES_VARIAVEIS).
-from matplotlib.offsetbox import AnnotationBbox, DrawingArea, HPacker, TextArea, VPacker
+# %% Dispersão da PE contra cada variável explicativa, com a banda de predição de 95 % (F02)
+# Uma figura por variável, com a reta dos mínimos quadrados. Os pontos usam a cor da
+# variável (CORES_VARIAVEIS).
+from matplotlib.offsetbox import DrawingArea, HPacker, TextArea
 
 for c in ["AT", "V", "AP", "RH"]:
     cor = CORES_VARIAVEIS[c]
-    x, y = df[c].to_numpy(), df["PE"].to_numpy()
+    x = df[c].to_numpy()
+    y = df["PE"].to_numpy()
     r = matriz_corr.loc[c, "PE"]
     declive, ordenada = np.polyfit(x, y, 1)
     grelha_x = np.linspace(x.min(), x.max(), 200)
@@ -421,14 +413,8 @@ for c in ["AT", "V", "AP", "RH"]:
     guardar_e_mostrar(f"scatter_plots/03_correlacao_pe_{c.lower()}")
 
 
-# %% Correlação com a PE · Correlação entre as variáveis explicativas
-
-
-# %% [ARTUR] A3. Divisão treino / validação / teste
-
-
-# %%
-def train_validation_test (df):
+# %% Divisão do dataset: 70 % treino, 15 % validação e 15 % teste (F03)
+def tamanhos_treino_validacao_teste(df):
     n = len(df)
     n_train = round(0.70 * n)
     n_valid = round(0.15 * n)
@@ -443,22 +429,22 @@ def train_validation_test (df):
 
     return n, n_train, n_valid, n_test
 
-n, n_train, n_valid, n_test = train_validation_test(df)
+n, n_train, n_valid, n_test = tamanhos_treino_validacao_teste(df)
 
 
-# %%
+# %% Permutação aleatória das linhas (semente 42)
 rng = np.random.default_rng(42)
 
 indice = rng.permutation(n)
 
 idx_train = indice[:n_train]
-idx_valid = indice[n_train: n_train+n_valid]
+idx_valid = indice[n_train:n_train + n_valid]
 idx_test = indice[n_train + n_valid:]
 
 print(len(idx_train), len(idx_valid), len(idx_test))
 
 
-# %%
+# %% Conjuntos de treino, validação e teste
 colunas_x = ["AT", "V", "AP", "RH"]
 coluna_y = "PE"
 
@@ -476,7 +462,7 @@ print(X_valid.shape, y_valid.shape)
 print(X_test.shape, y_test.shape)
 
 
-# %%
+# %% Verificação: os três conjuntos não têm linhas em comum
 treino = set(idx_train)
 validacao = set(idx_valid)
 teste = set(idx_test)
@@ -487,14 +473,15 @@ print("Validação ∩ teste: ", len(validacao & teste))
 print("Total de linhas diferentes:", len(treino | validacao | teste))
 
 
-# %%
+# %% Boxplots combinados das 5 variáveis em cada conjunto
 # Boxplot combinado das 5 variáveis em cada conjunto (treino, validação e teste).
 # As variáveis têm escalas muito diferentes (AP ≈ 1013 mbar, AT ≈ 20 °C), por isso são
 # padronizadas com μ e σ do treino: z = (x − μ_treino) / σ_treino. Assim cabem todas no
 # mesmo eixo e os três gráficos usam a mesma escala, o que permite compará-los.
 variaveis = ["AT", "V", "AP", "RH", "PE"]
 dados_treino = df.iloc[idx_train][variaveis]
-mu_z, sigma_z = dados_treino.mean(), dados_treino.std(ddof=0)
+mu_z = dados_treino.mean()
+sigma_z = dados_treino.std(ddof=0)
 conjuntos = [("treino", "Treino", idx_train), ("validacao", "Validação", idx_valid),
              ("teste", "Teste", idx_test)]
 z_todos = (df[variaveis] - mu_z) / sigma_z
@@ -503,12 +490,6 @@ limite_y = (np.floor(z_todos.min().min()) - 0.5, np.ceil(z_todos.max().max()) + 
 for numero, (chave, nome, indices) in enumerate(conjuntos):
     dados = df.iloc[indices][variaveis]
     z = (dados - mu_z) / sigma_z
-
-    def densidade_kde(valores, grelha):
-        # Densidade de probabilidade (KDE gaussiano, largura de Silverman), com área 1.
-        h = 1.06 * valores.std() * len(valores) ** (-1 / 5)
-        nucleos = np.exp(-0.5 * ((grelha[:, None] - valores[None, :]) / h) ** 2)
-        return nucleos.sum(axis=1) / (len(valores) * h * np.sqrt(2 * np.pi))
 
     fig, eixo = plt.subplots(figsize=(10, 5.2))
     for k, c in enumerate(variaveis):
@@ -519,9 +500,8 @@ for numero, (chave, nome, indices) in enumerate(conjuntos):
         grelha_z = np.linspace(valores_z.min(), valores_z.max(), 200)
         densidade = densidade_kde(valores_z, grelha_z)
         densidade = 0.42 * densidade / densidade.max()
-        rgb = np.array(matplotlib.colors.to_rgb(cor))
         eixo.fill_betweenx(grelha_z, k - densidade, k + densidade,
-                           color=tuple(rgb + (1 - rgb) * 0.6) + (0.25,), linewidth=0, zorder=0)
+                           color=tom_claro(cor), linewidth=0, zorder=0)
         eixo.plot(k - densidade, grelha_z, color="#999999", alpha=0.75, linewidth=1, zorder=1)
         eixo.plot(k + densidade, grelha_z, color="#999999", alpha=0.75, linewidth=1, zorder=1)
         eixo.boxplot([z[c]], positions=[k], widths=0.3, whis=1.5, patch_artist=True, zorder=2,
@@ -573,13 +553,12 @@ for numero, (chave, nome, indices) in enumerate(conjuntos):
     guardar_e_mostrar(f"boxplots/04_boxplot_combinado_{numero + 1}_{chave}")
 
 
-# %% Conclusões da divisão dos dados
+# %% Padronização e matriz X̃
+# A média e o desvio-padrão vêm só do treino e aplicam-se aos três conjuntos, para que a
+# validação e o teste não influenciem o modelo. X̃ junta uma coluna de 1s às variáveis.
 
 
-# %% [ARTUR] A4. Padronização e matriz X̃
-
-
-# %%
+# %% Média e desvio-padrão de cada variável no treino
 mu_train = X_train.mean()
 print(mu_train, "\n")
 
@@ -588,12 +567,12 @@ sigma_train = X_train.std(ddof=0)
 print(sigma_train)
 
 
-# %%
-X_train_padro = ((X_train - mu_train) /sigma_train)
+# %% Treino padronizado
+X_train_padro = (X_train - mu_train) / sigma_train
 print(X_train_padro.round(4))
 
 
-# %%
+# %% Validação e teste padronizados com a média e o desvio-padrão do treino
 X_valid_padro = (X_valid - mu_train) / sigma_train
 X_test_padro = (X_test - mu_train) / sigma_train
 
@@ -609,7 +588,7 @@ print("Médias do teste:")
 print(X_test_padro.mean().round(4))
 
 
-# %%
+# %% Matriz X̃: coluna de 1s seguida das variáveis, brutas e padronizadas
 def adicionar_uns(X):
     n_linhas = len(X)
     coluna_uns = np.ones((n_linhas, 1))
@@ -626,14 +605,14 @@ Xtil_valid_padro = adicionar_uns(X_valid_padro)
 Xtil_test_padro = adicionar_uns(X_test_padro)
 
 
-# %%
+# %% Dimensões das matrizes X̃ e primeiras linhas do treino padronizado
 print(Xtil_train_bruto.shape, Xtil_valid_bruto.shape, Xtil_test_bruto.shape)
 print(Xtil_train_padro.shape, Xtil_valid_padro.shape, Xtil_test_padro.shape)
 
 print("\n", Xtil_train_padro[:3].round(4))
 
 
-# %%
+# %% Vetores y dos três conjuntos, em NumPy
 y_train_np = y_train.to_numpy()
 y_valid_np = y_valid.to_numpy()
 y_test_np = y_test.to_numpy()
@@ -642,26 +621,24 @@ print(y_train_np.shape, y_valid_np.shape, y_test_np.shape)
 print(y_train_np[:3])
 
 
-# %% Conclusões da padronização e da matriz X̃
+# %% Fundamentação teórica
+# Esta parte do README não tem código: deduz o gradiente e a Hessiana de J e mostra que
+# J é estritamente convexa. As provas estão em documents/fundamentacao_derivacao.md.
 
 
-# %% [ARTUR] A5. Fundamentação teórica
+# %% Solução de referência θ*
+# θ* é o mínimo exato de J no treino, calculado por QR, sem formar nem inverter X̃ᵀX̃
+# (F16 a F18), e confirmado por lstsq. Serve para medir ‖θ − θ*‖ nos três algoritmos.
 
 
-# %% Alínea 5. Consequências da convexidade
-
-
-# %% [ARTUR] A6. Solução de referência θ*
-
-
-# %%
+# %% Resolução por QR: X̃ = QR
 Q, R = np.linalg.qr(Xtil_train_padro)
 
 print(Q.shape, R.shape)
 print(R.round(4))
 
 
-# %%
+# %% Verificação da decomposição QR
 decomp_qr = Q @ R
 
 if np.array_equal(decomp_qr, Xtil_train_padro):
@@ -669,39 +646,32 @@ if np.array_equal(decomp_qr, Xtil_train_padro):
 else:
     print("Com array equal as matrizes não são iguais \n")
 
-if np.allclose(decomp_qr, Xtil_train_padro): #verifica se os elementos são iguais com uma pequena tolerância de erro
+if np.allclose(decomp_qr, Xtil_train_padro):   # iguais a menos de uma pequena tolerância
     print("Com all close as matrizes são iguais \n")
 else:
     print("Com all close as matrizes não são iguais \n")
 
 
-diferenca = decomp_qr - Xtil_train_padro  
-erro_absoluto = np.abs(diferenca)         
-erro_maximo = np.max(erro_absoluto)          
+diferenca = decomp_qr - Xtil_train_padro
+erro_absoluto = np.abs(diferenca)
+erro_maximo = np.max(erro_absoluto)
 print("Maior erro entre Q@R e X̃:", erro_maximo)
 
 
-# %% Verificação da decomposição QR
-
-
-# %%
-#R_theta = Q^t*y
-
+# %% Lado direito do sistema Rθ = Qᵀy
 Qt_y = Q.T @ y_train_np
 print(Qt_y.shape)
 print(Qt_y.round(4))
 
 
-# %% Lado direito do sistema
-
-
-# %%
+# %% Cálculo de θ*: resolução do sistema triangular Rθ = Qᵀy
 theta_ref_padro = np.linalg.solve(R, Qt_y)
 print(theta_ref_padro.round(4))
 
 
-# %%
-# lstsq resolve os mínimos quadrados por outro método (SVD); se der o mesmo θ* que o QR, a referência fica confirmada
+# %% Verificação de θ* com lstsq
+# lstsq resolve os mínimos quadrados por outro método (SVD); se der o mesmo θ* que o QR,
+# a referência fica confirmada.
 resultado_lstsq = np.linalg.lstsq(Xtil_train_padro, y_train_np, rcond=None)
 
 theta_lstsq = resultado_lstsq[0]          # a solução θ
@@ -714,16 +684,12 @@ print("Rank de X̃:", rank)
 print("Igual ao θ* do QR?", np.allclose(theta_ref_padro, theta_lstsq))
 
 
-# %% Cálculo e verificação de θ\*
-
-
-# %%
-# Verificação da decomposição QR
+# %% Verificação do QR e de θ*: QᵀQ = I, R triangular e gradiente nulo em θ*
 print("QᵀQ = I?           ", np.allclose(Q.T @ Q, np.eye(5)))
 print("R triangular sup.? ", np.allclose(R, np.triu(R)))
-print("QR = X̃?            ", np.allclose(Q @ R, Xtil_train_padro), "\n") # Dupla Verificação
+print("QR = X̃?            ", np.allclose(Q @ R, Xtil_train_padro), "\n")
 
-# Gradiente no θ* (deve ser praticamente zero)
+# Gradiente em θ* (deve ser praticamente zero)
 N = len(y_train_np)
 residuos = Xtil_train_padro @ theta_ref_padro - y_train_np
 gradiente = Xtil_train_padro.T @ residuos / N
@@ -731,10 +697,7 @@ gradiente = Xtil_train_padro.T @ residuos / N
 print("Gradiente em θ*:", gradiente)
 
 
-# %% Verificação do QR e de θ\*
-
-
-# %%
+# %% Solução de referência com os dados brutos (sem padronização)
 # --- Decomposição QR ---
 Q_bruto, R_bruto = np.linalg.qr(Xtil_train_bruto)
 print(Q_bruto.shape, R_bruto.shape)
@@ -755,7 +718,8 @@ theta_ref_bruto = np.linalg.solve(R_bruto, Qt_y_bruto)
 print("θ* bruto (QR):   ", theta_ref_bruto.round(4))
 
 # --- Confirmar com lstsq ---
-# lstsq resolve os mínimos quadrados por outro método (SVD); se der o mesmo θ* que o QR, a referência fica confirmada
+# lstsq resolve os mínimos quadrados por outro método (SVD); se der o mesmo θ* que o QR,
+# a referência fica confirmada.
 resultado_lstsq_bruto = np.linalg.lstsq(Xtil_train_bruto, y_train_np, rcond=None)
 
 theta_lstsq_bruto = resultado_lstsq_bruto[0]          # a solução θ
@@ -773,7 +737,7 @@ gradiente_bruto = Xtil_train_bruto.T @ residuos_bruto / N
 print("Gradiente em θ*:", gradiente_bruto)
 
 
-# %%
+# %% Valores próprios da Hessiana H = X̃ᵀX̃ / N (F12)
 H_padro = Xtil_train_padro.T @ Xtil_train_padro / N
 H_bruto = Xtil_train_bruto.T @ Xtil_train_bruto / N
 
@@ -784,9 +748,8 @@ print("Padronizado:", valores_proprios_padro)
 print("Bruto:      ", valores_proprios_bruto)
 
 
-# %%
-# Número de condição: κ = λmax / λmin  (eigvalsh ordena do menor para o maior: [0] = λmin, [-1] = λmax)
-
+# %% Número de condição κ = λmax / λmin (F21)
+# eigvalsh ordena os valores próprios do menor para o maior: [0] = λmin, [-1] = λmax.
 kappa_padro = valores_proprios_padro[-1] / valores_proprios_padro[0]
 kappa_bruto = valores_proprios_bruto[-1] / valores_proprios_bruto[0]
 
@@ -794,14 +757,12 @@ print(f"κ padronizado: {kappa_padro:.2f}")
 print(f"κ bruto:       {kappa_bruto:.3e}")
 
 
-# %% Valores próprios da Hessiana e número de condição
-
-
-# %%
+# %% Visualização de J em ℝ³: superfícies e curvas de nível, sem e com padronização
 from mpl_toolkits.mplot3d import Axes3D  # ativa os gráficos 3D do Matplotlib
 
 
 def custo_J(theta, Xtil, y):
+    # J(θ) = ‖X̃θ − y‖² / (2N) (F07)
     residuos = Xtil @ theta - y
     return np.sum(residuos ** 2) / (2 * len(y))
 
@@ -839,8 +800,9 @@ for titulo, chave, Xtil, theta_ref, largura_b, largura_ap in versoes:
     ax3d.plot_surface(B, AP, Z, cmap="viridis", linewidth=0, antialiased=True)
     ax3d.set_title(f"Superfície de J {titulo.lower()}", fontsize=13.8, color="#191919",
                    fontweight="bold")
-    for nome_eixo, rotulo in (("x", "b"), ("y", "w_AP"), ("z", "J")):
-        getattr(ax3d, f"set_{nome_eixo}label")(rotulo, color="#666666", fontsize=10)
+    ax3d.set_xlabel("b", color="#666666", fontsize=10)
+    ax3d.set_ylabel("w_AP", color="#666666", fontsize=10)
+    ax3d.set_zlabel("J", color="#666666", fontsize=10)
     ax3d.tick_params(colors="#666666", labelsize=8.5)
     for eixo_3d in (ax3d.xaxis, ax3d.yaxis, ax3d.zaxis):
         eixo_3d.pane.set_facecolor("#ffffff")
@@ -862,16 +824,14 @@ for titulo, chave, Xtil, theta_ref, largura_b, largura_ap in versoes:
     guardar_e_mostrar(f"surfaces/05_curvas_de_nivel_{chave}")
 
 
-# %% Visualização de J em ℝ³
+# %% Implementação de GD, SGD e mini-batch
+# Uma só função de treino cobre as três variantes, e é o tamanho do lote B que decide
+# qual corre: B = N dá o GD, 1 < B < N o mini-batch e B = 1 o SGD. Primeiro testam-se
+# versões simples; a função final, com critérios de paragem, registos e decaimento da
+# taxa, é treinar_mix_gd_c_criterios.
 
 
-# %% Conclusões da solução de referência e do condicionamento
-
-
-# %% [ARTUR] A7. Implementação de GD, SGD e mini-batch
-
-
-# %%
+# %% Gradiente de J (F11), no mínimo θ* e no ponto de partida θ = 0
 def gradiente_J(theta, Xtil, y):
     N = len(y)                        # nº de linhas recebidas (todas, ou só as de um mini-batch)
     residuos = Xtil @ theta - y       # r = X̃θ − y
@@ -881,8 +841,8 @@ print("Fundo do vale", gradiente_J(theta_ref_padro, Xtil_train_padro, y_train_np
 print("Ponto de Partida", gradiente_J(np.zeros(5), Xtil_train_padro, y_train_np))
 
 
-# %%
-# Cortes de J em θ = 0: mexe-se num parâmetro de cada vez, com os outros fixos em 0
+# %% Cortes de J no ponto de partida θ = 0
+# Mexe-se num parâmetro de cada vez, com os outros fixos em 0.
 nomes = ["b", "w_AT", "w_V", "w_AP", "w_RH"]
 theta0 = np.zeros(5)
 J0 = custo_J(theta0, Xtil_train_padro, y_train_np)
@@ -894,7 +854,11 @@ for k in range(5):
     fig, eixo = plt.subplots(figsize=(6, 4.5))
     t_min = -grad0[k] / H_diag[k]                # mínimo deste corte
     largura = max(abs(t_min) * 1.3, 30)
-    valores_t = np.linspace(-largura * 0.15, largura, 200) if t_min > 0 else np.linspace(-largura, largura * 0.15, 200)
+    # O intervalo estende-se sobretudo para o lado do mínimo do corte.
+    if t_min > 0:
+        valores_t = np.linspace(-largura * 0.15, largura, 200)
+    else:
+        valores_t = np.linspace(-largura, largura * 0.15, 200)
 
     delta_J = []
     for t in valores_t:
@@ -916,10 +880,7 @@ for k in range(5):
     guardar_e_mostrar(f"line_charts/06_{nomes[k].lower()}")
 
 
-# %% Cortes de J no ponto de partida θ = 0
-
-
-# %%
+# %% Inicialização de θ: zeros, aleatória pequena ou aleatória grande (F34)
 def inicializar_theta(tipo, n_parametros, semente):
     rng = np.random.default_rng(semente)                # mesma semente → mesmo θ₀
     if tipo == "zeros":
@@ -936,23 +897,29 @@ print("Inicializar c/ pequena:",inicializar_theta("pequena", 5, 0), "\n")
 print("Inicializar c/ grande:", inicializar_theta("grande", 5, 0))
 
 
-# %%
+# %% Primeiro teste do gradiente descendente (lote completo)
 # Versão de validação: GD simples, só com η e número de épocas.
-# Serve para confirmar que o GD chega a θ*. A função final é a da célula 63.
+# Serve para confirmar que o GD chega a θ*. A função final é treinar_mix_gd_c_criterios.
 def treinar_gd(Xtil, y, eta, max_epocas, theta_inicial):
     theta = theta_inicial.copy()
-    historico_J = [custo_J(theta, Xtil, y)] # lista de valores de J (J = MSE/2)
+    historico_J = [custo_J(theta, Xtil, y)]   # valores de J por época (J = MSE/2)
 
     for epoca in range(max_epocas):
         grad = gradiente_J(theta, Xtil, y)
         theta = theta - eta * grad
-        historico_J.append(custo_J(theta, Xtil, y)) # valor de J
+        historico_J.append(custo_J(theta, Xtil, y))
 
     return theta, historico_J
 
 
 theta0 = inicializar_theta("zeros", 5, 0)
-theta_final, historico_J = treinar_gd(Xtil_train_padro, y_train_np, eta=0.5, max_epocas=200, theta_inicial=theta0)
+theta_final, historico_J = treinar_gd(
+    Xtil_train_padro,
+    y_train_np,
+    eta=0.5,
+    max_epocas=200,
+    theta_inicial=theta0,
+)
 
 print("θ final:", theta_final.round(4))
 print("θ*:     ", theta_ref_padro.round(4))
@@ -967,13 +934,19 @@ print("‖θ − θ*‖:", np.linalg.norm(theta_final - theta_ref_padro), "\n")
 print("J inicial:", historico_J[0], " J final:", historico_J[-1])
 
 
-# %% Primeiro teste do gradiente descendente (lote completo)
-
-
-# %%
+# %% Teste da função de treino com mini-batches
 # Versão de validação: GD, SGD e mini-batch numa só função, ainda sem critérios de paragem.
-# Serve para uma primeira comparação. A função final é a da célula 63.
-def treinar_mix_gd_s_criterios(Xtil, y, eta, max_epocas, theta_inicial, B, embaralhar=True, semente=0):
+# Serve para uma primeira comparação. A função final é treinar_mix_gd_c_criterios.
+def treinar_mix_gd_s_criterios(
+    Xtil,
+    y,
+    eta,
+    max_epocas,
+    theta_inicial,
+    B,
+    embaralhar=True,
+    semente=0,
+):
     rng = np.random.default_rng(semente)
     N = len(y)
     theta = theta_inicial.copy()
@@ -984,15 +957,15 @@ def treinar_mix_gd_s_criterios(Xtil, y, eta, max_epocas, theta_inicial, B, embar
         if embaralhar:
             ordem = rng.permutation(N)
         else:
-            ordem = np.arange(N) #organiza os indíces
+            ordem = np.arange(N)   # ordem original das linhas
 
-        for inicio in range (0, N, B):
-            idx = ordem[inicio:inicio + B]
+        for inicio in range(0, N, B):
+            idx = ordem[inicio:inicio + B]   # lote de B linhas (o último pode ser mais pequeno)
             grad = gradiente_J(theta, Xtil[idx], y[idx])
             theta = theta - eta * grad
             n_atualizacoes += 1
 
-        historico_J.append(custo_J(theta, Xtil, y)) 
+        historico_J.append(custo_J(theta, Xtil, y))
 
     return theta, historico_J, n_atualizacoes
 
@@ -1032,17 +1005,33 @@ for nome, tamanho_lote in testes:
     print()
 
 
-# %% Teste da função de treino com mini-batches
-
-
-# %% [ARTUR] A8. Critérios de paragem e métricas
-
-
-# %%
-def treinar_mix_gd_c_criterios(Xtil, y, eta, max_epocas, 
-theta_inicial, B, embaralhar=True, semente=0, tolerancia_J=None, 
-tolerancia_gradiente=None, Xtil_validacao=None, y_validacao=None, decaimento=0.0,
-historico_por_atualizacao=None, registar_cada=100):
+# %% Critérios de paragem e métricas: função de treino final
+def treinar_mix_gd_c_criterios(
+    Xtil,
+    y,
+    eta,
+    max_epocas,
+    theta_inicial,
+    B,
+    embaralhar=True,
+    semente=0,
+    tolerancia_J=None,
+    tolerancia_gradiente=None,
+    Xtil_validacao=None,
+    y_validacao=None,
+    decaimento=0.0,
+    historico_por_atualizacao=None,
+    registar_cada=100,
+):
+    # GD (B = N), mini-batch (1 < B < N) ou SGD (B = 1), consoante o tamanho do lote (F24).
+    # Em cada época, as linhas são baralhadas (embaralhar=True) e percorridas em lotes de
+    # B linhas; a taxa da época k é eta / (1 + decaimento·k) (F30).
+    # O treino para no fim da época em que |ΔJ| < tolerancia_J ou ‖∇J‖ < tolerancia_gradiente,
+    # com o gradiente do treino completo, ou ao fim de max_epocas (F28). None desliga o
+    # critério. Com Xtil_validacao e y_validacao, regista também J na validação em cada época.
+    # Devolve θ final, J por época, nº de atualizações, motivo da paragem, tempo acumulado
+    # das atualizações por época e J na validação por época.
+    #
     # historico_por_atualizacao: lista opcional. Se for dada, a função junta-lhe
     # (número de atualizações, J no treino) de registar_cada em registar_cada atualizações.
     # Serve para desenhar J por atualização com pontos reais, e não só um por época.
@@ -1111,7 +1100,7 @@ historico_por_atualizacao=None, registar_cada=100):
     return theta, historico_J, n_atualizacoes, motivo_paragem, historico_tempo, historico_J_validacao
 
 
-# %%
+# %% Teste dos critérios de paragem (GD, η = 0,5, até 1000 épocas)
 theta0 = inicializar_theta("zeros", 5, 0)
 N_treino = len(y_train_np)
 
@@ -1146,11 +1135,9 @@ for nome, tol_J, tol_gradiente in testes_paragem:
     print()
 
 
-# %% Critérios de paragem · Registos e decaimento da taxa de aprendizagem
-
-
-# %%
+# %% Métricas de avaliação: MSE, RMSE, R² e ‖θ − θ*‖ (F31)
 def metricas(theta, Xtil, y, theta_ref):
+    # Avalia θ num conjunto qualquer (treino, validação ou teste).
     previsoes = Xtil @ theta
     residuos = previsoes - y
 
@@ -1172,7 +1159,7 @@ def metricas(theta, Xtil, y, theta_ref):
     return resultado
 
 
-# %%
+# %% Métricas da referência θ* no treino e na validação
 metricas_treino = metricas(theta_ref_padro, Xtil_train_padro, y_train_np, theta_ref_padro)
 metricas_validacao = metricas(theta_ref_padro, Xtil_valid_padro, y_valid_np, theta_ref_padro)
 
@@ -1184,10 +1171,7 @@ tabela_metricas = pd.DataFrame(
 print(tabela_metricas.round(4))
 
 
-# %% Métricas de avaliação
-
-
-# %%
+# %% Síntese da implementação: as três variantes com os critérios de paragem ligados
 theta0 = inicializar_theta("zeros", 5, 0)
 N_treino = len(y_train_np)
 
@@ -1231,11 +1215,11 @@ for nome, tamanho_lote, taxa, epocas_maximas in configuracoes:
     }
     linhas_tabela.append(linha)
 
-tabela_9a = pd.DataFrame(linhas_tabela)
-print(tabela_9a.round(4))
+tabela_sintese = pd.DataFrame(linhas_tabela)
+print(tabela_sintese.round(4))
 
 
-# %%
+# %% Síntese da implementação: o GD diverge nos dados brutos com η = 0,01
 theta0_bruto = inicializar_theta("zeros", 5, 0)
 
 theta_final_bruto, historico_J_bruto, n_atualizacoes_bruto, motivo_bruto, historico_tempo_bruto, historico_J_validacao_bruto = treinar_mix_gd_c_criterios(
@@ -1253,7 +1237,7 @@ for numero_epoca, valor_J in enumerate(historico_J_bruto):
     print(f"Época {numero_epoca}: J = {valor_J:.3e}")
 
 
-# %%
+# %% Síntese da implementação: SGD com η constante e com decaimento
 theta0 = inicializar_theta("zeros", 5, 0)
 
 # (nome, decaimento)
@@ -1262,7 +1246,7 @@ versoes_sgd = [
     ("SGD com decaimento 0.2", 0.2),
 ]
 
-linhas_tabela_9c = []
+linhas_decaimento_sgd = []
 
 for nome, valor_decaimento in versoes_sgd:
     theta_final, historico_J, n_atualizacoes, motivo_paragem, historico_tempo, historico_J_validacao = treinar_mix_gd_c_criterios(
@@ -1290,28 +1274,17 @@ for nome, valor_decaimento in versoes_sgd:
         "RMSE validação": metricas_validacao["RMSE"],
         "‖θ − θ*‖": metricas_validacao["distancia_theta_ref"],
     }
-    linhas_tabela_9c.append(linha)
+    linhas_decaimento_sgd.append(linha)
 
-tabela_9c = pd.DataFrame(linhas_tabela_9c)
-print(tabela_9c.round(4))
-
-
-# %% Síntese da implementação (A7 e A8)
+tabela_decaimento_sgd = pd.DataFrame(linhas_decaimento_sgd)
+print(tabela_decaimento_sgd.round(4))
 
 
-# %% Objetos usados na Parte B
-
-
-# %% Parte B: experiências
-
-
-# %% [LUAN] B1. Taxa de aprendizagem (com e sem padronização)
-
-
-# %%
-# Infraestrutura partilhada por B1–B6: fixa as sementes e define treinar_e_resumir,
-# que corre uma configuração e devolve o resumo numérico e as trajetórias para os gráficos.
+# %% Preparação das experiências: sementes e função treinar_e_resumir
+# Comum a todas as experiências: fixa as sementes e define treinar_e_resumir, que corre
+# uma configuração e devolve o resumo numérico e as trajetórias para os gráficos.
 import warnings
+# As taxas que divergem fazem J crescer até ao overflow; o aviso do NumPy é esperado.
 warnings.filterwarnings("ignore", message="overflow encountered in power")
 
 SEMENTES = [0, 1, 2, 3, 4]
@@ -1387,25 +1360,29 @@ def treinar_e_resumir(
     }
 
 
-# %%
-# B1 · taxa de aprendizagem por variante (dados padronizados). As grelhas atravessam de
-# propósito o limite η < 2/λmax ≈ 0,821; as tolerâncias ficam desligadas para ver a
-# trajetória completa num número fixo de épocas. O mini-batch e o SGD correm cada η
-# com as 5 sementes; o GD corre uma vez, porque não depende da semente.
-theta0_B1 = inicializar_theta("zeros", 5, 0)
+# %% Taxa de aprendizagem
+# Para cada variante, uma grelha de η que atravessa o limite η < 2/λmax (F27), com dados
+# padronizados e com dados brutos.
 
-variantes_B1 = [
+
+# %% Taxa de aprendizagem: grelha de η por variante, com dados padronizados
+# As grelhas atravessam de propósito o limite η < 2/λmax ≈ 0,821; as tolerâncias ficam
+# desligadas para ver a trajetória completa num número fixo de épocas. O mini-batch e o
+# SGD correm cada η com as 5 sementes; o GD corre uma vez, porque não depende da semente.
+theta0_taxas = inicializar_theta("zeros", 5, 0)
+
+variantes_taxas = [
     # (nome, B, máx. épocas, taxas)
     ("GD",         N_treino, 300, [0.001, 0.01, 0.1, 0.5, 0.8, 1.0]),
     ("Mini-batch", 32,        60, [0.001, 0.01, 0.05, 0.1, 0.2]),
     ("SGD",        1,         30, [0.0001, 0.001, 0.005, 0.01, 0.05]),
 ]
 
-historicos_B1 = {}
-linhas_B1 = []
+historicos_taxas = {}
+linhas_taxas = []
 
-for nome, tamanho_lote, epocas_maximas, taxas in variantes_B1:
-    historicos_B1[nome] = {}
+for nome, tamanho_lote, epocas_maximas, taxas in variantes_taxas:
+    historicos_taxas[nome] = {}
     if tamanho_lote == N_treino:
         sementes_desta_variante = [0]
     else:
@@ -1422,7 +1399,7 @@ for nome, tamanho_lote, epocas_maximas, taxas in variantes_B1:
                     eta=taxa,
                     B=tamanho_lote,
                     max_epocas=epocas_maximas,
-                    theta_inicial=theta0_B1,
+                    theta_inicial=theta0_taxas,
                     semente=semente,
                     tolerancia_J=None,
                     tolerancia_gradiente=None,
@@ -1432,7 +1409,7 @@ for nome, tamanho_lote, epocas_maximas, taxas in variantes_B1:
         # Curva média das sementes, para o gráfico da célula seguinte.
         with np.errstate(all="ignore"):
             historicos_sementes = np.array([resumo["historico_J"] for resumo in resumos_sementes], dtype=float)
-            historicos_B1[nome][taxa] = historicos_sementes.mean(axis=0)
+            historicos_taxas[nome][taxa] = historicos_sementes.mean(axis=0)
 
         J_inicial = resumos_sementes[0]["historico_J"][0]
         J_finais = np.array([resumo["J_final"] for resumo in resumos_sementes], dtype=float)
@@ -1440,7 +1417,7 @@ for nome, tamanho_lote, epocas_maximas, taxas in variantes_B1:
         distancias = np.array([resumo["distancia_theta_ref"] for resumo in resumos_sementes], dtype=float)
         divergiu = (not np.all(np.isfinite(J_finais))) or np.any(J_finais > J_inicial)
         with np.errstate(all="ignore"):
-            linhas_B1.append({
+            linhas_taxas.append({
                 "Variante": nome,
                 "η": taxa,
                 "Sementes": len(sementes_desta_variante),
@@ -1453,20 +1430,18 @@ for nome, tamanho_lote, epocas_maximas, taxas in variantes_B1:
                 "Estado": "diverge" if divergiu else "converge",
             })
 
-tabela_B1 = pd.DataFrame(linhas_B1)
+tabela_taxas = pd.DataFrame(linhas_taxas)
 print("Varrimento da taxa de aprendizagem (dados padronizados, θ0 = 0; mini-batch e SGD: média de 5 sementes)")
-print(tabela_B1.round(4))
+print(tabela_taxas.round(4))
 
 
-# %%
-# Trajetórias de J por época, uma subfigura por variante, com escala
-# logarítmica no eixo de J. No mini-batch e no SGD, cada curva é a média das 5
-# sementes. As taxas que divergem aparecem a tracejado.
-# Um gráfico por variante.
-for nome, tamanho_lote, epocas_maximas, taxas in variantes_B1:
-    figura_B1, eixo = plt.subplots(figsize=(7, 4.8))
+# %% Gráficos de J por época para cada η (dados padronizados)
+# Um gráfico por variante, com escala logarítmica no eixo de J. No mini-batch e no SGD,
+# cada curva é a média das 5 sementes. As taxas que divergem aparecem a tracejado.
+for nome, tamanho_lote, epocas_maximas, taxas in variantes_taxas:
+    figura_taxas, eixo = plt.subplots(figsize=(7, 4.8))
     for i, taxa in enumerate(taxas):
-        historico = np.array(historicos_B1[nome][taxa], dtype=float)
+        historico = np.array(historicos_taxas[nome][taxa], dtype=float)
         finito = np.isfinite(historico)
         divergiu = (not np.isfinite(historico[-1])) or (historico[-1] > historico[0])
         eixo.plot(
@@ -1481,15 +1456,15 @@ for nome, tamanho_lote, epocas_maximas, taxas in variantes_B1:
     eixo.set_ylim(5, 2e5)          # as taxas que divergem saem pelo topo
     aplicar_tema(eixo, f"{nome} (B = {tamanho_lote}): taxa de aprendizagem, dados padronizados",
                  "época", "J (treino)", legenda_loc="abaixo")
-    figura_B1.tight_layout()
+    figura_taxas.tight_layout()
     guardar_e_mostrar(f"line_charts/07_taxa_aprendizagem_padronizado_{nome.lower().replace('-', '_')}")
 
 
-# %%
-# B1 · padronização vs dados brutos (GD). Nos brutos λmax ≈ 1,035e6, logo η < 1,9e-6:
+# %% Taxa de aprendizagem com dados brutos
+# Padronização vs dados brutos (GD). Nos brutos λmax ≈ 1,035e6, logo η < 1,9e-6:
 # a taxa que converge nos padronizados explode nos brutos, e a maior taxa estável nos
 # brutos quase não progride (κ ≈ 4,4e10).
-theta0_B1_bruto = inicializar_theta("zeros", 5, 0)
+theta0_padro_bruto = inicializar_theta("zeros", 5, 0)
 
 configuracoes_padro_bruto = [
     # (rótulo, Xtil treino, Xtil validação, θ*, η)
@@ -1499,7 +1474,7 @@ configuracoes_padro_bruto = [
 ]
 
 historicos_padro_bruto = {}
-linhas_B1_pb = []
+linhas_padro_bruto = []
 
 for rotulo, Xtil_tr, Xtil_val, theta_ref, taxa in configuracoes_padro_bruto:
     with np.errstate(all="ignore"):
@@ -1510,13 +1485,13 @@ for rotulo, Xtil_tr, Xtil_val, theta_ref, taxa in configuracoes_padro_bruto:
             eta=taxa,
             B=N_treino,
             max_epocas=300,
-            theta_inicial=theta0_B1_bruto,
+            theta_inicial=theta0_padro_bruto,
             semente=0,
             tolerancia_J=None,
             tolerancia_gradiente=None,
         )
     historicos_padro_bruto[rotulo] = resumo["historico_J"]
-    linhas_B1_pb.append({
+    linhas_padro_bruto.append({
         "Configuração": rotulo,
         "J inicial": resumo["historico_J"][0],
         "J final": resumo["J_final"],
@@ -1524,15 +1499,15 @@ for rotulo, Xtil_tr, Xtil_val, theta_ref, taxa in configuracoes_padro_bruto:
         "‖θ − θ*‖": resumo["distancia_theta_ref"],
     })
 
-tabela_B1_pb = pd.DataFrame(linhas_B1_pb)
+tabela_padro_bruto = pd.DataFrame(linhas_padro_bruto)
 print("Padronização vs dados brutos (GD, θ0 = 0, 300 épocas)")
-print(tabela_B1_pb.round(4))
+print(tabela_padro_bruto.round(4))
 
-figura_B1pb, eixo_B1pb = plt.subplots(figsize=(7.5, 4.6))
+figura_padro_bruto, eixo_padro_bruto = plt.subplots(figsize=(7.5, 4.6))
 for i, rotulo in enumerate(historicos_padro_bruto):
     historico = np.array(historicos_padro_bruto[rotulo], dtype=float)
     finito = np.isfinite(historico)
-    eixo_B1pb.plot(
+    eixo_padro_bruto.plot(
         np.arange(len(historico))[finito],
         historico[finito],
         marker="o" if finito.sum() <= 3 else None,
@@ -1540,10 +1515,10 @@ for i, rotulo in enumerate(historicos_padro_bruto):
         linewidth=1.8,
         label=rotulo,
     )
-eixo_B1pb.set_yscale("log")
-eixo_B1pb.set_ylim(5, 1e6)
-aplicar_tema(eixo_B1pb, "Padronização vs dados brutos (GD, θ0 = 0)", "época", "J (treino)", legenda_loc="abaixo")
-figura_B1pb.tight_layout()
+eixo_padro_bruto.set_yscale("log")
+eixo_padro_bruto.set_ylim(5, 1e6)
+aplicar_tema(eixo_padro_bruto, "Padronização vs dados brutos (GD, θ0 = 0)", "época", "J (treino)", legenda_loc="abaixo")
+figura_padro_bruto.tight_layout()
 guardar_e_mostrar("line_charts/08_padronizado_vs_bruto")
 
 # Grelha de η nos dados brutos para as três variantes. O limite teórico é
@@ -1551,7 +1526,7 @@ guardar_e_mostrar("line_charts/08_padronizado_vs_bruto")
 TAXAS_BRUTO = [1e-8, 1e-7, 5e-7, 1e-6, 2e-6]
 
 variantes_bruto = [
-    # (nome, B, máx. épocas): as mesmas épocas da B1 padronizada
+    # (nome, B, máx. épocas): as mesmas épocas da grelha com dados padronizados
     ("GD",         N_treino, 300),
     ("Mini-batch", 32,        60),
     ("SGD",        1,         30),
@@ -1578,7 +1553,7 @@ for nome, tamanho_lote, epocas_maximas in variantes_bruto:
                     eta=taxa,
                     B=tamanho_lote,
                     max_epocas=epocas_maximas,
-                    theta_inicial=theta0_B1_bruto,
+                    theta_inicial=theta0_padro_bruto,
                     semente=semente,
                     tolerancia_J=None,
                     tolerancia_gradiente=None,
@@ -1633,22 +1608,20 @@ for nome, tamanho_lote, epocas_maximas in variantes_bruto:
     guardar_e_mostrar(f"line_charts/09_taxa_aprendizagem_bruto_{nome.lower().replace('-', '_')}")
 
 
-# %% Conclusões da taxa de aprendizagem
+# %% Dimensão do mini-batch
+# B = 1, 8, 32, 128 e N, com a mesma taxa η = 0,01 e as mesmas 100 épocas, para isolar
+# o efeito do lote (F32 e F33).
 
 
-# %% [LUAN] B2. Dimensão do mini-batch
+# %% Dimensão do mini-batch: épocas, atualizações, tempo, J final e erro de validação
+# Tolerâncias desligadas, para que todas as configurações corram as mesmas épocas.
+# 5 sementes (o GD é determinista).
+theta0_lotes = inicializar_theta("zeros", 5, 0)
 
+ETA_LOTES = 0.01
+EPOCAS_LOTES = 100
 
-# %%
-# B2 · dimensão do mini-batch. Mesma taxa η = 0,01 e mesmas épocas para isolar o efeito
-# do lote; tolerâncias desligadas para que todas corram as mesmas épocas. 5 sementes
-# (o GD é determinista).
-theta0_B2 = inicializar_theta("zeros", 5, 0)
-
-ETA_B2 = 0.01
-EPOCAS_B2 = 100
-
-tamanhos_lote_B2 = [
+tamanhos_lote = [
     # (rótulo, B)
     ("SGD (B = 1)",        1),
     ("Mini-batch B = 8",   8),
@@ -1657,32 +1630,32 @@ tamanhos_lote_B2 = [
     ("GD (B = N)",         N_treino),
 ]
 
-historicos_B2 = {}
-linhas_B2 = []
+historicos_lotes = {}
+linhas_lotes = []
 
-for rotulo, tamanho_lote in tamanhos_lote_B2:
+for rotulo, tamanho_lote in tamanhos_lote:
     resumos_sementes = []
     for semente in SEMENTES:
         resumo = treinar_e_resumir(
             Xtil_treino=Xtil_train_padro,
             Xtil_validacao=Xtil_valid_padro,
             theta_referencia=theta_ref_padro,
-            eta=ETA_B2,
+            eta=ETA_LOTES,
             B=tamanho_lote,
-            max_epocas=EPOCAS_B2,
-            theta_inicial=theta0_B2,
+            max_epocas=EPOCAS_LOTES,
+            theta_inicial=theta0_lotes,
             semente=semente,
             tolerancia_J=None,
             tolerancia_gradiente=None,
             registar_cada=1 if tamanho_lote == N_treino else 100,
         )
         resumos_sementes.append(resumo)
-    historicos_B2[rotulo] = resumos_sementes
+    historicos_lotes[rotulo] = resumos_sementes
 
     J_finais = np.array([resumo["J_final"] for resumo in resumos_sementes])
     rmse_validacao = np.array([resumo["RMSE_validacao"] for resumo in resumos_sementes])
     tempos = np.array([resumo["tempo"] for resumo in resumos_sementes])
-    linhas_B2.append({
+    linhas_lotes.append({
         "Configuração": rotulo,
         "Épocas": resumos_sementes[0]["epocas"],
         "Atualizações": resumos_sementes[0]["n_atualizacoes"],
@@ -1692,21 +1665,20 @@ for rotulo, tamanho_lote in tamanhos_lote_B2:
         "RMSE val (desvio)": rmse_validacao.std(),
     })
 
-tabela_B2 = pd.DataFrame(linhas_B2)
+tabela_lotes = pd.DataFrame(linhas_lotes)
 print("Dimensão do mini-batch (η = 0,01, 100 épocas, 5 sementes)")
-print(tabela_B2.round(4))
+print(tabela_lotes.round(4))
 
 
-# %%
-# A mesma descida vista por época e por atualização. Por época, os lotes
-# pequenos descem mais depressa, porque fazem mais atualizações em cada época.
-# O painel por atualização usa J registado de facto de 100 em 100 atualizações
-# (de 1 em 1 no GD), e não um ponto por época.
-# Dois gráficos: J por época e J por atualização. Primeiro reúnem-se as curvas de cada B;
-# depois desenha-se cada gráfico (guardar_e_mostrar fecha as figuras abertas).
-curvas_B2 = []
-for rotulo, tamanho_lote in tamanhos_lote_B2:
-    resumos = historicos_B2[rotulo]
+# %% Gráficos de J por época e por atualização para cada B
+# Por época, os lotes pequenos descem mais depressa, porque fazem mais atualizações em
+# cada época. O gráfico por atualização usa J registado de facto de 100 em 100
+# atualizações (de 1 em 1 no GD), e não um ponto por época.
+# Primeiro reúnem-se as curvas de cada B; depois desenha-se cada gráfico, um de cada vez,
+# porque guardar_e_mostrar fecha as figuras abertas.
+curvas_lotes = []
+for rotulo, tamanho_lote in tamanhos_lote:
+    resumos = historicos_lotes[rotulo]
     historico_medio = np.array([resumo["historico_J"] for resumo in resumos]).mean(axis=0)
     # Média das 5 sementes do J registado por atualização (todas registam nos mesmos pontos).
     registos_sementes = [resumo["historico_por_atualizacao"] for resumo in resumos]
@@ -1714,17 +1686,24 @@ for rotulo, tamanho_lote in tamanhos_lote_B2:
     J_por_atualizacao_medio = np.array(
         [[ponto[1] for ponto in registo] for registo in registos_sementes]
     ).mean(axis=0)
-    curvas_B2.append((rotulo, (np.arange(len(historico_medio)), historico_medio),
-                      (numeros_atualizacao[1:], J_por_atualizacao_medio[1:])))
+    # (rótulo, (épocas, J por época), (nº de atualizações, J por atualização))
+    curvas_lotes.append((rotulo, (np.arange(len(historico_medio)), historico_medio),
+                         (numeros_atualizacao[1:], J_por_atualizacao_medio[1:])))
 
-for indice, titulo, rotulo_x, escala_x, chave in [
+graficos_lotes = [
+    # (posição das curvas no tuplo, título, eixo x, escala do eixo x, nome do ficheiro)
     (1, "Dimensão do mini-batch: J por época", "época", "linear", "por_epoca"),
     (2, "Dimensão do mini-batch: J por atualização", "nº de atualizações", "log", "por_atualizacao"),
-]:
+]
+
+for indice, titulo, rotulo_x, escala_x, chave in graficos_lotes:
     figura, eixo = plt.subplots(figsize=(7, 4.8))
-    for i, curva in enumerate(curvas_B2):
-        eixo.plot(*curva[indice], color=CORES_SERIES[i % len(CORES_SERIES)], linewidth=1.8,
-                  label=curva[0])
+    for i, curva in enumerate(curvas_lotes):
+        rotulo_curva = curva[0]
+        valores_x = curva[indice][0]
+        valores_J = curva[indice][1]
+        eixo.plot(valores_x, valores_J, color=CORES_SERIES[i % len(CORES_SERIES)], linewidth=1.8,
+                  label=rotulo_curva)
     eixo.set_yscale("log")
     eixo.set_xscale(escala_x)
     aplicar_tema(eixo, titulo, rotulo_x, "J (treino)", legenda_loc="abaixo")
@@ -1732,36 +1711,34 @@ for indice, titulo, rotulo_x, escala_x, chave in [
     guardar_e_mostrar(f"line_charts/10_dimensao_mini_batch_{chave}")
 
 
-# %% Conclusões da dimensão do mini-batch
+# %% Inicialização
+# Três pontos de partida, os mesmos em todas as variantes: θ0 = 0 e valores aleatórios
+# normais de média 0 e desvio-padrão 0,01 ou 100 (F34 e F35).
 
 
-# %% [LUAN] B3. Inicialização
+# %% Inicialização: efeito do ponto de partida em cada variante
+# Como J é estritamente convexa (README, «Fundamentação teórica»), todas as inicializações
+# convergem para o mesmo θ*; só muda o caminho. As inicializações são geradas com a
+# semente 0; no mini-batch e no SGD, a ordem dos exemplos muda com as 5 sementes.
+tipos_inicializacao = ["zeros", "pequena", "grande"]
 
-
-# %%
-# B3 · inicialização. Três pontos de partida (zeros, N(0;0,01), N(0;100)). Como J é
-# convexa (A5), todas convergem para o mesmo θ*; só muda o caminho. As inicializações
-# são as mesmas em todas as variantes (semente 0); no mini-batch e no SGD, a ordem
-# dos exemplos muda com as 5 sementes.
-inicializacoes_B3 = ["zeros", "pequena", "grande"]
-
-variantes_B3 = [
+variantes_inicializacao = [
     # (nome, B, η, máx. épocas)
     ("GD",         N_treino, 0.5,   300),
     ("Mini-batch", 32,       0.01,  60),
     ("SGD",        1,        0.005, 40),
 ]
 
-historicos_B3 = {}
-linhas_B3 = []
+historicos_inicializacao = {}
+linhas_inicializacao = []
 
-for nome, tamanho_lote, taxa, epocas_maximas in variantes_B3:
+for nome, tamanho_lote, taxa, epocas_maximas in variantes_inicializacao:
     if tamanho_lote == N_treino:
         sementes_desta_variante = [0]
     else:
         sementes_desta_variante = SEMENTES
 
-    for tipo_init in inicializacoes_B3:
+    for tipo_init in tipos_inicializacao:
         theta_inicial = inicializar_theta(tipo_init, 5, 0)
         resumos_sementes = []
         for semente in sementes_desta_variante:
@@ -1782,11 +1759,11 @@ for nome, tamanho_lote, taxa, epocas_maximas in variantes_B3:
         historicos_sementes = np.array(
             [resumo["historico_J"][:comprimento_minimo] for resumo in resumos_sementes]
         )
-        historicos_B3[(nome, tipo_init)] = historicos_sementes.mean(axis=0)
+        historicos_inicializacao[(nome, tipo_init)] = historicos_sementes.mean(axis=0)
 
         J_finais = np.array([resumo["J_final"] for resumo in resumos_sementes])
         distancias = np.array([resumo["distancia_theta_ref"] for resumo in resumos_sementes])
-        linhas_B3.append({
+        linhas_inicializacao.append({
             "Variante": nome,
             "Inicialização": tipo_init,
             "Sementes": len(sementes_desta_variante),
@@ -1798,68 +1775,65 @@ for nome, tamanho_lote, taxa, epocas_maximas in variantes_B3:
             "‖θ − θ*‖ (desvio)": distancias.std(),
         })
 
-tabela_B3 = pd.DataFrame(linhas_B3)
+tabela_inicializacao = pd.DataFrame(linhas_inicializacao)
 print("Efeito da inicialização (dados padronizados)")
-print(tabela_B3.round(4))
+print(tabela_inicializacao.round(4))
 
 
-# %%
-# Trajetórias por inicialização. A inicialização "grande" começa com um J
-# enorme, mas desce para o mesmo mínimo das outras. No mini-batch e no SGD, cada
-# curva é a média das 5 sementes.
-# Um gráfico por variante.
-for nome, tamanho_lote, taxa, epocas_maximas in variantes_B3:
-    figura_B3, eixo = plt.subplots(figsize=(7, 4.8))
-    for i, tipo_init in enumerate(inicializacoes_B3):
-        historico = historicos_B3[(nome, tipo_init)]
+# %% Gráficos de J por época para cada inicialização
+# Um gráfico por variante. As três inicializações descem para o mesmo mínimo; no GD, a
+# «grande» precisa de mais épocas, porque parte mais longe de θ* na direção mais plana.
+# No mini-batch e no SGD, cada curva é a média das 5 sementes.
+for nome, tamanho_lote, taxa, epocas_maximas in variantes_inicializacao:
+    figura_inicializacao, eixo = plt.subplots(figsize=(7, 4.8))
+    for i, tipo_init in enumerate(tipos_inicializacao):
+        historico = historicos_inicializacao[(nome, tipo_init)]
         eixo.plot(np.arange(len(historico)), historico, color=CORES_SERIES[i], linewidth=1.8,
                   linestyle=["-", "--", ":"][i], label=f"θ0 = {tipo_init}")
     eixo.set_yscale("log")
     aplicar_tema(eixo, f"{nome} (η = {taxa:g}): inicializações diferentes, mesmo mínimo",
                  "época", "J (treino)", legenda_loc="abaixo")
-    figura_B3.tight_layout()
+    figura_inicializacao.tight_layout()
     guardar_e_mostrar(f"line_charts/11_inicializacao_{nome.lower().replace('-', '_')}")
 
 
-# %% Conclusões da inicialização
+# %% Decaimento da taxa de aprendizagem
+# No SGD, η constante comparado com o decaimento ηk = η0 / (1 + γk) (F36 e F37).
 
 
-# %% [LUAN] B4. Decaimento da taxa de aprendizagem
+# %% Decaimento da taxa de aprendizagem: γ = 0, 0,1 e 0,5 no SGD
+# O SGD é a variante em que o η constante deixa o patamar de ruído mais alto.
+# Média de 5 sementes.
+theta0_decaimento = inicializar_theta("zeros", 5, 0)
 
+ETA_DECAIMENTO = 0.01
+EPOCAS_DECAIMENTO = 40
+valores_decaimento = [0.0, 0.1, 0.5]
 
-# %%
-# B4 · decaimento da taxa: ηk = η / (1 + γk). Compara η constante (γ = 0) com dois
-# decaimentos, no SGD, onde o η constante deixa um patamar de ruído. Média de 5 sementes.
-theta0_B4 = inicializar_theta("zeros", 5, 0)
+historicos_decaimento = {}
+linhas_decaimento = []
 
-ETA_B4 = 0.01
-EPOCAS_B4 = 40
-decaimentos_B4 = [0.0, 0.1, 0.5]
-
-historicos_B4 = {}
-linhas_B4 = []
-
-for gamma in decaimentos_B4:
+for gamma in valores_decaimento:
     resumos_sementes = []
     for semente in SEMENTES:
         resumo = treinar_e_resumir(
             Xtil_treino=Xtil_train_padro,
             Xtil_validacao=Xtil_valid_padro,
             theta_referencia=theta_ref_padro,
-            eta=ETA_B4,
+            eta=ETA_DECAIMENTO,
             B=1,
-            max_epocas=EPOCAS_B4,
-            theta_inicial=theta0_B4,
+            max_epocas=EPOCAS_DECAIMENTO,
+            theta_inicial=theta0_decaimento,
             semente=semente,
             decaimento=gamma,
         )
         resumos_sementes.append(resumo)
-    historicos_B4[gamma] = np.array([resumo["historico_J"] for resumo in resumos_sementes])
+    historicos_decaimento[gamma] = np.array([resumo["historico_J"] for resumo in resumos_sementes])
 
     J_finais = np.array([resumo["J_final"] for resumo in resumos_sementes])
     rmse_validacao = np.array([resumo["RMSE_validacao"] for resumo in resumos_sementes])
     distancias = np.array([resumo["distancia_theta_ref"] for resumo in resumos_sementes])
-    linhas_B4.append({
+    linhas_decaimento.append({
         "Decaimento γ": gamma,
         "J final (média)": J_finais.mean(),
         "J final (desvio)": J_finais.std(),
@@ -1867,22 +1841,21 @@ for gamma in decaimentos_B4:
         "‖θ − θ*‖ (média)": distancias.mean(),
     })
 
-tabela_B4 = pd.DataFrame(linhas_B4)
+tabela_decaimento = pd.DataFrame(linhas_decaimento)
 print("Decaimento da taxa no SGD (η0 = 0,01, 40 épocas, 5 sementes)")
-print(tabela_B4.round(4))
+print(tabela_decaimento.round(4))
 
 
-# %%
-# Curva média de J por época para cada decaimento, com a banda min–max das 5
-# sementes a sombreado. À esquerda, a vista completa (a descida inicial é igual,
-# porque o η0 é o mesmo); à direita, um zoom no patamar, onde se vê que o η
-# constante oscila mais alto e o decaimento assenta mais baixo e mais apertado.
-# Dois gráficos: vista completa e zoom no patamar (um de cada vez, porque guardar_e_mostrar
-# fecha as figuras abertas).
+# %% Gráficos de J por época para cada decaimento
+# Curva média de J por época para cada decaimento, com a banda mín–máx das 5 sementes a
+# sombreado. Primeiro a vista completa (a descida inicial é igual, porque o η0 é o
+# mesmo); depois um zoom no patamar, onde se vê que o η constante oscila mais alto e o
+# decaimento assenta mais baixo e mais apertado. Os gráficos são feitos um de cada vez,
+# porque guardar_e_mostrar fecha as figuras abertas.
 for zoom in (False, True):
-    figura_B4, eixo = plt.subplots(figsize=(7, 4.8))
-    for i, gamma in enumerate(decaimentos_B4):
-        matriz = historicos_B4[gamma]
+    figura_decaimento, eixo = plt.subplots(figsize=(7, 4.8))
+    for i, gamma in enumerate(valores_decaimento):
+        matriz = historicos_decaimento[gamma]
         eixo_tempo = np.arange(matriz.shape[1])
         cor = CORES_SERIES[i % len(CORES_SERIES)]
         eixo.plot(eixo_tempo, matriz.mean(axis=0), color=cor, linewidth=1.8,
@@ -1891,7 +1864,8 @@ for zoom in (False, True):
                           color=tom_claro(cor, alpha=0.35), linewidth=0)
     if zoom:
         eixo.set_ylim(10.15, 11.2)      # zoom no patamar de ruído
-        eixo.set_xlim(1, EPOCAS_B4)
+        eixo.set_xlim(1, EPOCAS_DECAIMENTO)
+        # J(θ*) no treino, calculado na solução de referência
         eixo.axhline(10.2788, color="#999999", linestyle="--", linewidth=1, label="J(θ*) ≈ 10,28")
         aplicar_tema(eixo, "Decaimento da taxa (SGD, 5 sementes): zoom no patamar",
                      "época", "J (treino)", grelha="major", legenda_loc="abaixo")
@@ -1899,40 +1873,37 @@ for zoom in (False, True):
         eixo.set_yscale("log")
         aplicar_tema(eixo, "Decaimento da taxa (SGD, 5 sementes): vista completa",
                      "época", "J (treino)", legenda_loc="abaixo")
-    figura_B4.tight_layout()
+    figura_decaimento.tight_layout()
     guardar_e_mostrar("line_charts/12_decaimento_" + ("zoom_no_patamar" if zoom else "vista_completa"))
 
 
-# %% Conclusões do decaimento
+# %% Comparação experimental
+# Uma configuração por variante, escolhida na validação a partir das experiências
+# anteriores, avaliada em treino, validação e teste com 5 sementes (F38).
 
 
-# %% [LUAN] B5. Comparação experimental
+# %% Comparação experimental: métricas em treino, validação e teste
+# Cada configuração corre com as 5 sementes. O conjunto de teste só é usado a partir daqui.
+theta0_comparacao = inicializar_theta("zeros", 5, 0)
 
-
-# %%
-# B5 · comparação experimental. A partir de B1–B4 escolhe-se uma configuração razoável
-# por variante; cada uma corre com 5 sementes e avalia-se em treino, validação e teste
-# (o teste só é usado aqui).
-theta0_B5 = inicializar_theta("zeros", 5, 0)
-
-configuracoes_B5 = [
+configuracoes_finais = [
     # (nome, B, η, máx. épocas, decaimento)
     ("GD",         N_treino, 0.5,  500, 0.0),
     ("Mini-batch", 32,       0.01, 150, 0.0),
     ("SGD",        1,        0.01,  60, 0.5),
 ]
 
-conjuntos_B5 = [
+conjuntos_avaliacao = [
     # (nome, Xtil, y)
     ("treino",    Xtil_train_padro, y_train_np),
     ("validação", Xtil_valid_padro, y_valid_np),
     ("teste",     Xtil_test_padro,  y_test_np),
 ]
 
-resultados_B5 = {}
-linhas_metricas_B5 = []
+resultados_finais = {}
+linhas_metricas_finais = []
 
-for nome, tamanho_lote, taxa, epocas_maximas, gamma in configuracoes_B5:
+for nome, tamanho_lote, taxa, epocas_maximas, gamma in configuracoes_finais:
     resumos_sementes = []
     for semente in SEMENTES:
         resumo = treinar_e_resumir(
@@ -1942,20 +1913,20 @@ for nome, tamanho_lote, taxa, epocas_maximas, gamma in configuracoes_B5:
             eta=taxa,
             B=tamanho_lote,
             max_epocas=epocas_maximas,
-            theta_inicial=theta0_B5,
+            theta_inicial=theta0_comparacao,
             semente=semente,
             decaimento=gamma,
             registar_cada=1 if tamanho_lote == N_treino else 100,
         )
         resumos_sementes.append(resumo)
-    resultados_B5[nome] = resumos_sementes
+    resultados_finais[nome] = resumos_sementes
 
-    for nome_conjunto, Xtil_conjunto, y_conjunto in conjuntos_B5:
+    for nome_conjunto, Xtil_conjunto, y_conjunto in conjuntos_avaliacao:
         metricas_sementes = [
             metricas(resumo["theta_final"], Xtil_conjunto, y_conjunto, theta_ref_padro)
             for resumo in resumos_sementes
         ]
-        linhas_metricas_B5.append({
+        linhas_metricas_finais.append({
             "Algoritmo": nome,
             "Conjunto": nome_conjunto,
             "MSE": np.mean([m["MSE"] for m in metricas_sementes]),
@@ -1964,54 +1935,59 @@ for nome, tamanho_lote, taxa, epocas_maximas, gamma in configuracoes_B5:
             "‖θ − θ*‖": np.mean([m["distancia_theta_ref"] for m in metricas_sementes]),
         })
 
-tabela_metricas_B5 = pd.DataFrame(linhas_metricas_B5)
-print("B5 · Métricas finais por algoritmo e conjunto (média de 5 sementes)")
-print(tabela_metricas_B5.round(4).to_string(index=False))
+tabela_metricas_finais = pd.DataFrame(linhas_metricas_finais)
+print("Métricas finais por algoritmo e conjunto (média de 5 sementes)")
+print(tabela_metricas_finais.round(4).to_string(index=False))
 
 
-# %%
-# A mesma descida vista por época, por atualização e por tempo (semente 0). A
-# leitura muda com a escala: por época o GD precisa de mais; por atualização
+# %% Gráficos de J por época, por atualização e por tempo (semente 0)
+# A leitura muda com a escala: por época o GD precisa de mais; por atualização
 # usa-se J registado de facto (de 100 em 100, ou de 1 em 1 no GD); por tempo
 # pesa o custo de cada atualização.
-# Três gráficos, um por escala: época, atualização e tempo.
-curvas_B5 = []
-for nome, tamanho_lote, taxa, epocas_maximas, gamma in configuracoes_B5:
-    resumo = resultados_B5[nome][0]           # semente 0
+curvas_comparacao = []
+for nome, tamanho_lote, taxa, epocas_maximas, gamma in configuracoes_finais:
+    resumo = resultados_finais[nome][0]           # semente 0
     historico = np.array(resumo["historico_J"])
     registo = resumo["historico_por_atualizacao"]
     numeros_atualizacao = np.array([ponto[0] for ponto in registo])
     J_por_atualizacao = np.array([ponto[1] for ponto in registo])
-    curvas_B5.append((nome, (np.arange(len(historico)), historico),
-                      (numeros_atualizacao[1:], J_por_atualizacao[1:]),
-                      (np.array(resumo["historico_tempo"]), historico)))
+    # (nome, (épocas, J), (nº de atualizações, J), (tempo, J))
+    curvas_comparacao.append((nome, (np.arange(len(historico)), historico),
+                              (numeros_atualizacao[1:], J_por_atualizacao[1:]),
+                              (np.array(resumo["historico_tempo"]), historico)))
 
-for indice, titulo, rotulo_x, escala_x, chave in [
+graficos_comparacao = [
+    # (posição das curvas no tuplo, título, eixo x, escala do eixo x, nome do ficheiro)
     (1, "GD vs mini-batch vs SGD: J por época", "época", "linear", "por_epoca"),
     (2, "GD vs mini-batch vs SGD: J por atualização", "nº de atualizações", "log", "por_atualizacao"),
     (3, "GD vs mini-batch vs SGD: J por tempo", "tempo (s)", "linear", "por_tempo"),
-]:
-    figura_B5, eixo = plt.subplots(figsize=(7, 4.8))
-    for curva in curvas_B5:
-        eixo.plot(*curva[indice], color=CORES_ALGORITMOS[curva[0]], linewidth=1.8, label=curva[0])
+]
+
+for indice, titulo, rotulo_x, escala_x, chave in graficos_comparacao:
+    figura_comparacao, eixo = plt.subplots(figsize=(7, 4.8))
+    for curva in curvas_comparacao:
+        nome_algoritmo = curva[0]
+        valores_x = curva[indice][0]
+        valores_J = curva[indice][1]
+        eixo.plot(valores_x, valores_J, color=CORES_ALGORITMOS[nome_algoritmo], linewidth=1.8,
+                  label=nome_algoritmo)
     eixo.set_yscale("log")
     eixo.set_xscale(escala_x)
     aplicar_tema(eixo, titulo, rotulo_x, "J (treino, semente 0)", legenda_loc="abaixo")
-    figura_B5.tight_layout()
+    figura_comparacao.tight_layout()
     guardar_e_mostrar(f"line_charts/13_comparacao_{chave}")
 
 
-# %%
-# Variabilidade entre as 5 sementes: média, desvio-padrão, melhor e pior RMSE de
-# teste. O GD é determinista (desvio nulo).
-linhas_B5c = []
-for nome, tamanho_lote, taxa, epocas_maximas, gamma in configuracoes_B5:
-    resumos = resultados_B5[nome]
+# %% Variabilidade do RMSE de teste entre as 5 sementes
+# Média, desvio-padrão, melhor e pior RMSE de teste. O GD é determinista (desvio nulo).
+linhas_variabilidade = []
+for nome, tamanho_lote, taxa, epocas_maximas, gamma in configuracoes_finais:
+    resumos = resultados_finais[nome]
     rmse_teste = np.array([
         metricas(resumo["theta_final"], Xtil_test_padro, y_test_np, theta_ref_padro)["RMSE"]
         for resumo in resumos
     ])
-    linhas_B5c.append({
+    linhas_variabilidade.append({
         "Algoritmo": nome,
         "RMSE teste (média)": rmse_teste.mean(),
         "Desvio-padrão": rmse_teste.std(),
@@ -2019,28 +1995,27 @@ for nome, tamanho_lote, taxa, epocas_maximas, gamma in configuracoes_B5:
         "Pior": rmse_teste.max(),
     })
 
-tabela_B5c = pd.DataFrame(linhas_B5c)
-print("B5 · Variabilidade do RMSE de teste entre 5 sementes")
-print(tabela_B5c.round(4).to_string(index=False))
+tabela_variabilidade = pd.DataFrame(linhas_variabilidade)
+print("Variabilidade do RMSE de teste entre 5 sementes")
+print(tabela_variabilidade.round(4).to_string(index=False))
 
 
-# %% Conclusões da comparação experimental
+# %% Resultados obrigatórios
+# Variabilidade entre sementes, observado vs previsto, resíduos no teste (F39) e
+# tabela-resumo das configurações e resultados finais.
 
 
-# %% [LUAN] B6. Resultados obrigatórios
-
-
-# %%
-# Variabilidade entre sementes: boxplot com o violino da distribuição por trás, como nos
-# boxplots combinados. A linha a tracejado é o RMSE da referência θ*.
+# %% Variabilidade do RMSE de validação entre as 5 sementes
+# Boxplot com o violino da distribuição por trás, como nos boxplots combinados.
+# A linha a tracejado é o RMSE da referência θ*.
 rmse_validacao_por_algoritmo = {}
-for nome, tamanho_lote, taxa, epocas_maximas, gamma in configuracoes_B5:
+for nome, tamanho_lote, taxa, epocas_maximas, gamma in configuracoes_finais:
     rmse_validacao_por_algoritmo[nome] = [
         metricas(resumo["theta_final"], Xtil_valid_padro, y_valid_np, theta_ref_padro)["RMSE"]
-        for resumo in resultados_B5[nome]
+        for resumo in resultados_finais[nome]
     ]
 
-figura_B6a, eixo_B6a = plt.subplots(figsize=(9, 4.8))
+figura_sementes, eixo_sementes = plt.subplots(figsize=(9, 4.8))
 for k, (nome, valores) in enumerate(rmse_validacao_por_algoritmo.items()):
     cor = CORES_ALGORITMOS[nome]
     valores = np.array(valores, dtype=float)
@@ -2051,30 +2026,30 @@ for k, (nome, valores) in enumerate(rmse_validacao_por_algoritmo.items()):
         grelha_v = np.linspace(valores.min() - margem, valores.max() + margem, 200)
         densidade = densidade_kde(valores, grelha_v)
         densidade = 0.42 * densidade / densidade.max()
-        eixo_B6a.fill_between(grelha_v, k - densidade, k + densidade, color=tom_claro(cor),
-                              linewidth=0, zorder=0)
-        eixo_B6a.plot(grelha_v, k - densidade, color="#999999", alpha=0.75, linewidth=1, zorder=1)
-        eixo_B6a.plot(grelha_v, k + densidade, color="#999999", alpha=0.75, linewidth=1, zorder=1)
-    eixo_B6a.boxplot([valores], positions=[k], vert=False, widths=0.3, whis=1.5,
-                     patch_artist=True, zorder=2,
-                     boxprops=dict(facecolor=cor + "33", edgecolor=cor, linewidth=1.5),
-                     medianprops=dict(color=cor, linewidth=2.5),
-                     whiskerprops=dict(color=cor, linewidth=1.5),
-                     capprops=dict(color=cor, linewidth=1.5),
-                     flierprops=dict(marker="o", markersize=5, markerfacecolor="none",
-                                     markeredgecolor=cor, alpha=0.7))
-    eixo_B6a.scatter([valores.mean()], [k], marker="D", s=40, color="#191919",
-                     edgecolor="white", linewidth=1.5, zorder=3)
-eixo_B6a.axvline(rmse_referencia_validacao, color="#999999", linestyle="--", linewidth=1,
-                 zorder=0)
-eixo_B6a.set_yticks(range(len(rmse_validacao_por_algoritmo)), list(rmse_validacao_por_algoritmo),
-                    color="#191919")
-eixo_B6a.set_ylim(len(rmse_validacao_por_algoritmo) - 0.5, -0.5)   # GD em cima
-aplicar_tema(eixo_B6a, "Variabilidade do RMSE de validação entre 5 sementes",
+        eixo_sementes.fill_between(grelha_v, k - densidade, k + densidade, color=tom_claro(cor),
+                                   linewidth=0, zorder=0)
+        eixo_sementes.plot(grelha_v, k - densidade, color="#999999", alpha=0.75, linewidth=1, zorder=1)
+        eixo_sementes.plot(grelha_v, k + densidade, color="#999999", alpha=0.75, linewidth=1, zorder=1)
+    eixo_sementes.boxplot([valores], positions=[k], vert=False, widths=0.3, whis=1.5,
+                          patch_artist=True, zorder=2,
+                          boxprops=dict(facecolor=cor + "33", edgecolor=cor, linewidth=1.5),
+                          medianprops=dict(color=cor, linewidth=2.5),
+                          whiskerprops=dict(color=cor, linewidth=1.5),
+                          capprops=dict(color=cor, linewidth=1.5),
+                          flierprops=dict(marker="o", markersize=5, markerfacecolor="none",
+                                          markeredgecolor=cor, alpha=0.7))
+    eixo_sementes.scatter([valores.mean()], [k], marker="D", s=40, color="#191919",
+                          edgecolor="white", linewidth=1.5, zorder=3)
+eixo_sementes.axvline(rmse_referencia_validacao, color="#999999", linestyle="--", linewidth=1,
+                      zorder=0)
+eixo_sementes.set_yticks(range(len(rmse_validacao_por_algoritmo)), list(rmse_validacao_por_algoritmo),
+                         color="#191919")
+eixo_sementes.set_ylim(len(rmse_validacao_por_algoritmo) - 0.5, -0.5)   # GD em cima
+aplicar_tema(eixo_sementes, "Variabilidade do RMSE de validação entre 5 sementes",
              "RMSE validação (MW)", None, grelha="major", legenda=False)
-eixo_B6a.grid(False, axis="y")
-eixo_B6a.tick_params(axis="y", length=0)
-eixo_B6a.legend(handles=[
+eixo_sementes.grid(False, axis="y")
+eixo_sementes.tick_params(axis="y", length=0)
+eixo_sementes.legend(handles=[
     plt.Line2D([], [], marker="D", linestyle="none", markersize=7, color="#191919",
                markeredgecolor="white", label="média"),
     plt.Line2D([], [], color="#666666", linewidth=2.5, label="mediana"),
@@ -2086,41 +2061,40 @@ eixo_B6a.legend(handles=[
                label=f"θ* ({rmse_referencia_validacao:.4f} MW)")],
     loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=5, frameon=False, fontsize=9,
     labelcolor="#666666", handletextpad=0.4, columnspacing=1.2)
-figura_B6a.tight_layout()
+figura_sementes.tight_layout()
 guardar_e_mostrar("boxplots/14_variabilidade_rmse_sementes")
 
 
-# %%
-# Observado vs previsto no teste, com o modelo final (o GD convergiu para θ*).
-theta_modelo_final = resultados_B5["GD"][0]["theta_final"]
+# %% Observado vs previsto no teste
+# Com o modelo final: o GD, que convergiu para θ*.
+theta_modelo_final = resultados_finais["GD"][0]["theta_final"]
 previsoes_teste = Xtil_test_padro @ theta_modelo_final
 
-figura_B6b, eixo_B6b = plt.subplots(figsize=(6.5, 6.5))
-eixo_B6b.scatter(y_test_np, previsoes_teste, s=6, alpha=0.25, color=CORES_VARIAVEIS["PE"],
-                 linewidth=0)
+figura_observado, eixo_observado = plt.subplots(figsize=(6.5, 6.5))
+eixo_observado.scatter(y_test_np, previsoes_teste, s=6, alpha=0.25, color=CORES_VARIAVEIS["PE"],
+                       linewidth=0)
 limites_pe = [y_test_np.min(), y_test_np.max()]
-eixo_B6b.plot(limites_pe, limites_pe, color="#191919", alpha=0.5, linewidth=1.5,
-              label="previsão perfeita (ŷ = y)")
-aplicar_tema(eixo_B6b, "Observado vs previsto (teste)", "PE observado (MW)", "PE previsto (MW)",
+eixo_observado.plot(limites_pe, limites_pe, color="#191919", alpha=0.5, linewidth=1.5,
+                    label="previsão perfeita (ŷ = y)")
+aplicar_tema(eixo_observado, "Observado vs previsto (teste)", "PE observado (MW)", "PE previsto (MW)",
              grelha="major", legenda_loc="abaixo")
-figura_B6b.tight_layout()
+figura_observado.tight_layout()
 guardar_e_mostrar("scatter_plots/15_observado_vs_previsto_teste")
 
 
-# %%
-# Análise dos resíduos no teste: resíduo vs previsão e distribuição.
-residuos_teste = previsoes_teste - y_test_np
+# %% Resíduos no teste: resíduo vs previsão e distribuição
+residuos_teste = previsoes_teste - y_test_np   # e = ŷ − y (F39)
 
 # Dois gráficos: resíduo vs previsão e o boxplot dos resíduos com a distribuição ao fundo
 # e as estatísticas por baixo, no mesmo estilo dos boxplots das variáveis.
-figura_B6c, eixo_disp = plt.subplots(figsize=(7, 4.8))
+figura_residuos, eixo_disp = plt.subplots(figsize=(7, 4.8))
 eixo_disp.scatter(previsoes_teste, residuos_teste, s=6, alpha=0.25, color=CORES_VARIAVEIS["PE"],
                   linewidth=0)
 eixo_disp.axhline(0, color="#191919", alpha=0.5, linewidth=1.5,
                   label="previsão perfeita (resíduo = 0)")
 aplicar_tema(eixo_disp, "Resíduo vs previsão (teste)", "PE previsto (MW)", "resíduo (MW)",
              grelha="major", legenda_loc="abaixo")
-figura_B6c.tight_layout()
+figura_residuos.tight_layout()
 guardar_e_mostrar("scatter_plots/16_residuos_vs_previsao")
 
 serie_residuos = pd.Series(residuos_teste)
@@ -2131,14 +2105,14 @@ boxplot_com_distribuicao(residuos_teste, CORES_VARIAVEIS["PE"], "Resíduos no te
                          estat_residuos.round(4), "boxplots/16_boxplot_residuos_teste")
 
 
-# %%
-# Tabela-resumo final: a referência θ*, as três configurações escolhidas e o GD
-# nos dados brutos (η = 1e-6), para mostrar o efeito da padronização.
+# %% Tabela-resumo das configurações e resultados finais
+# A referência θ*, as três configurações escolhidas e o GD nos dados brutos (η = 1e-6),
+# para mostrar o efeito da padronização.
 linhas_resumo = []
 
 metricas_referencia = {
     nome_conjunto: metricas(theta_ref_padro, Xtil_conjunto, y_conjunto, theta_ref_padro)
-    for nome_conjunto, Xtil_conjunto, y_conjunto in conjuntos_B5
+    for nome_conjunto, Xtil_conjunto, y_conjunto in conjuntos_avaliacao
 }
 linhas_resumo.append({
     "Configuração": "Referência θ* (QR)",
@@ -2154,9 +2128,9 @@ linhas_resumo.append({
     "‖θ − θ*‖": 0.0,
 })
 
-for nome, tamanho_lote, taxa, epocas_maximas, gamma in configuracoes_B5:
+for nome, tamanho_lote, taxa, epocas_maximas, gamma in configuracoes_finais:
     # Média das 5 sementes: uma conclusão sobre SGD ou mini-batch não pode vir de uma só execução.
-    resumos_sementes = resultados_B5[nome]
+    resumos_sementes = resultados_finais[nome]
     rmse_treino_sementes = []
     rmse_validacao_sementes = []
     rmse_teste_sementes = []
@@ -2215,17 +2189,11 @@ linhas_resumo.append({
 tabela_resumo_final = pd.DataFrame(linhas_resumo)
 colunas_numericas = ["RMSE treino", "RMSE validação", "RMSE teste", "R² teste", "‖θ − θ*‖"]
 tabela_resumo_final[colunas_numericas] = tabela_resumo_final[colunas_numericas].round(4)
-print("B6 · Tabela-resumo das configurações e resultados finais")
+print("Tabela-resumo das configurações e resultados finais")
 print(tabela_resumo_final.to_string(index=False))
 
 
-# %% Conclusões dos resultados finais
-
-
-# %% Parte C: integração e conclusões
-
-
-# %% C1. Integração e validação
-
-
-# %% C2. Conclusões
+# %% Integração e validação
+# O script corre do início ao fim sem alterações manuais. A estrutura dos ficheiros, as
+# versões usadas e a conclusão do trabalho estão no README, nas secções «Integração e
+# validação» e «Conclusão».

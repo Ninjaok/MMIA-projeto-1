@@ -35,8 +35,8 @@ Fórmulas usadas no [README](../README.md) do projeto MMIA-projeto-1, numeradas 
 | [F27](#f27-condição-de-convergência-do-gd) | Condição de convergência do GD | [Implementação de GD, SGD e mini-batch](../README.md#implementação-de-gd-sgd-e-mini-batch) |
 | [F28](#f28-critérios-de-paragem) | Critérios de paragem | [Critérios de paragem e métricas](../README.md#critérios-de-paragem-e-métricas) |
 | [F29](#f29-distância-a-θ-a-partir-da-norma-do-gradiente) | Distância a θ* a partir da norma do gradiente | [Critérios de paragem e métricas](../README.md#critérios-de-paragem-e-métricas) |
-| [F30](#f30-decaimento-da-taxa-de-aprendizagem) | Decaimento da taxa de aprendizagem | [Critérios de paragem e métricas](../README.md#critérios-de-paragem-e-métricas) |
-| [F31](#f31-métricas-mse-rmse-e-r²) | Métricas MSE, RMSE e R² | [Critérios de paragem e métricas](../README.md#critérios-de-paragem-e-métricas) |
+| [F30](#f30-decaimento-da-taxa-de-aprendizagem) | Decaimento da taxa de aprendizagem | [Registos e decaimento da taxa de aprendizagem](../README.md#registos-e-decaimento-da-taxa-de-aprendizagem) |
+| [F31](#f31-métricas-mse-rmse-e-r²) | Métricas MSE, RMSE e R² | [Métricas de avaliação](../README.md#métricas-de-avaliação) |
 | [F32](#f32-gradiente-do-mini-batch-não-enviesado) | Gradiente do mini-batch não enviesado | [Dimensão do mini-batch](../README.md#dimensão-do-mini-batch) |
 | [F33](#f33-número-de-atualizações) | Número de atualizações | [Dimensão do mini-batch](../README.md#dimensão-do-mini-batch) |
 | [F34](#f34-inicializações-de-θ₀) | Inicializações de θ₀ | [Inicialização](../README.md#inicialização) |
@@ -80,7 +80,7 @@ $$
 Usada em: [Divisão do dataset](../README.md#divisão-do-dataset).
 
 
-## Conclusões da padronização e da matriz X̃
+## Padronização e matriz X̃
 
 ### F04: Padronização com a média e o desvio-padrão do treino
 
@@ -305,13 +305,19 @@ $$
 
 Usada em: [Critérios de paragem e métricas](../README.md#critérios-de-paragem-e-métricas).
 
+
+## Registos e decaimento da taxa de aprendizagem
+
 ### F30: Decaimento da taxa de aprendizagem
 
 $$
 \eta_k = \frac{\eta_0}{1 + \gamma k}
 $$
 
-Usada em: [Critérios de paragem e métricas](../README.md#critérios-de-paragem-e-métricas).
+Usada em: [Registos e decaimento da taxa de aprendizagem](../README.md#registos-e-decaimento-da-taxa-de-aprendizagem).
+
+
+## Métricas de avaliação
 
 ### F31: Métricas MSE, RMSE e R²
 
@@ -319,7 +325,7 @@ $$
 \text{MSE} = \frac{1}{n}\sum_{i=1}^{n}\left(y_i - \hat y_i\right)^2, \qquad \text{RMSE} = \sqrt{\text{MSE}}, \qquad R^2 = 1 - \frac{\sum_i\left(y_i - \hat y_i\right)^2}{\sum_i\left(y_i - \bar y\right)^2}, \qquad \left\lVert\theta - \theta^*\right\rVert_2
 $$
 
-Usada em: [Critérios de paragem e métricas](../README.md#critérios-de-paragem-e-métricas).
+Usada em: [Métricas de avaliação](../README.md#métricas-de-avaliação).
 
 
 ## Dimensão do mini-batch
@@ -373,7 +379,7 @@ Usada em: [Decaimento da taxa de aprendizagem](../README.md#decaimento-da-taxa-d
 ### F37: Decaimento usado nas experiências
 
 $$
-\eta_k = \frac{\eta_0}{1 + \gamma k}, \qquad \eta_0 = 0{,}01, \qquad \gamma \in \{0;\ 0{,}1;\ 0{,}5\}
+\eta_k = \frac{\eta_0}{1 + \gamma k}, \qquad \eta_0 = 0{,}01, \qquad \gamma \in \lbrace 0;\ 0{,}1;\ 0{,}5 \rbrace
 $$
 
 Usada em: [Decaimento da taxa de aprendizagem](../README.md#decaimento-da-taxa-de-aprendizagem).
@@ -395,7 +401,7 @@ Usada em: [Comparação experimental](../README.md#comparação-experimental).
 ### F39: Estatísticas dos resíduos
 
 $$
-e_i = y_i - \hat y_i, \qquad \bar e = \frac{1}{n}\sum_{i=1}^{n} e_i, \qquad s_e = \sqrt{\frac{1}{n}\sum_{i=1}^{n}\left(e_i - \bar e\right)^2}
+e_i = \hat y_i - y_i, \qquad \bar e = \frac{1}{n}\sum_{i=1}^{n} e_i, \qquad s_e = \sqrt{\frac{1}{n}\sum_{i=1}^{n}\left(e_i - \bar e\right)^2}
 $$
 
 Usada em: [Resultados obrigatórios](../README.md#resultados-obrigatórios).
