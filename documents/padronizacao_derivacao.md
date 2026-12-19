@@ -368,7 +368,7 @@ Os valores próprios de $R$ são 0,1021; 0,5555; 0,9069 e 2,4354 (soma 4,0, como
 
 ### O que isto significa para o gradiente descendente
 
-No A6 mostrámos que, no GD, o erro em cada direção própria evolui como $c_{k+1,\,j} = (1 - \eta\lambda_j)\, c_{k,\,j}$, e que é preciso $\eta < 2/\lambda_{\max}$ para não divergir.
+Na [Implementação de GD, SGD e mini-batch](../README.md#implementação-de-gd-sgd-e-mini-batch) mostrámos que, no GD, o erro em cada direção própria evolui como $c_{k+1,\,j} = (1 - \eta\lambda_j)\, c_{k,\,j}$, e que é preciso $\eta < 2/\lambda_{\max}$ para não divergir.
 
 - **Dados brutos.** O $\lambda_{\max} \approx 10^6$ obriga a $\eta < 1{,}93 \times 10^{-6}$. Com esse $\eta$, a direção mais plana ($\lambda_{\min} = 2{,}35 \times 10^{-5}$) encolhe por passo um fator $1 - \eta\lambda_{\min} \approx 1 - 4{,}5 \times 10^{-11}$, na prática 1: o GD não sai do sítio nessa direção.
 - **Dados padronizados.** Pode usar-se $\eta$ até 0,82, e a direção mais lenta encolhe por um fator $1 - \eta\lambda_{\min}$ que, com $\eta = 0{,}5$, é $0{,}949$ por passo. Reduzir o erro por $10^{6}$ nessa direção leva cerca de $\ln(10^{-6}) / \ln(1 - 1/\kappa) \approx 322$ iterações (com $\eta = 1/\lambda_{\max}$).

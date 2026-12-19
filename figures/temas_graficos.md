@@ -58,14 +58,45 @@ Cada variável do CCPP tem sempre a mesma cor, em todos os gráficos onde aparec
 - Título centrado, a negrito, 13,8 pt: `Boxplot combinado do conjunto de <nome>`.
 - Por baixo, centrado: tamanho, proporção e, por variável, média, desvio-padrão, mínimo e máximo na unidade original (**rótulo:** valor), e a legenda dos símbolos.
 
+## Tema dos gráficos de linhas, superfícies e dispersão (`05_*` a `16_*`)
+
+Aplicado pela função `aplicar_tema` em `projeto_gd_ccpp.py`.
+
+- Título centrado, a negrito, 13,8 pt, em `#191919`, sem prefixos de secção (nada de "B1 ·").
+- Eixos, unidades e números a cinzento `#666666`; sem as margens de cima e da direita.
+- Grelha `#e6e6e6` por baixo dos dados; nos eixos logarítmicos, a grelha secundária fica em `#f2f2f2`.
+- Legenda sem caixa, com texto `#666666`. Nos gráficos de convergência (`07_*` a `13_*`) fica por baixo do gráfico, centrada, para não tapar as curvas.
+- Séries pela ordem de `CORES_SERIES`: `#257de0`, `#e4572e`, `#008a17`, `#9467bd`, `#e09b00`, `#666666`. As taxas que divergem ficam a tracejado, com "(diverge)" na legenda.
+- Algoritmos sempre com a mesma cor (`CORES_ALGORITMOS`): GD `#257de0`, mini-batch `#008a17`, SGD `#e4572e`.
+- Bandas entre sementes (mínimo–máximo) num tom claro da cor da série.
+- Superfícies e curvas de nível com o mapa de cores `viridis`; θ\* é uma estrela `#191919` com contorno branco.
+- Um gráfico por ficheiro sempre que a figura tinha painéis independentes (por variante, por versão dos dados ou por escala). No README, os gráficos da mesma figura ficam numa `<table>` de duas colunas; o último, se sobrar, fica centrado a 50 %.
+
+## Estilo da variabilidade entre sementes (`14_variabilidade_rmse_sementes.png`)
+
+- Horizontal: os algoritmos no eixo y (GD em cima) e o RMSE de validação no eixo x.
+- Um boxplot por algoritmo, na cor do algoritmo, com o violino da distribuição por trás (KDE espelhado, largura de Silverman), como nos boxplots combinados.
+- O GD é determinista (as 5 sementes dão o mesmo valor), por isso não tem violino.
+- A média é um losango ◆ escuro com contorno branco; o RMSE de θ\* é uma linha tracejada cinzenta.
+- Legenda por baixo do gráfico: média, mediana, outlier, violino e θ\*.
+
+## Estilo dos resíduos no teste (`16_*.png`)
+
+- `scatter_plots/16_residuos_vs_previsao`: resíduo contra previsão, com pontos na cor da PE (alpha 0,25) e a linha do zero a `#191919` com alpha 0,5; legenda por baixo do gráfico.
+- `boxplots/16_boxplot_residuos_teste`: o mesmo estilo dos boxplots `01_boxplot_*` (função `boxplot_com_distribuicao`), na cor da PE. Ao fundo, a distribuição real dos resíduos (KDE); por baixo, média, desvio-padrão, amplitude, curtose, mínimo, Q1, mediana, Q3, máximo, outliers e N. Não se usa histograma.
+
+## Estilo do observado vs previsto (`15_observado_vs_previsto_teste.png`)
+
+- Pontos na cor da PE (alpha 0,25) e a reta ŷ = y a `#191919` com alpha 0,5, para não pesar sobre os pontos; legenda por baixo do gráfico.
+
 ## Organização das pastas
 
 Cada tipo de gráfico tem a sua subpasta. Os ficheiros chamam-se `NN_descricao.png`, numerados pela ordem em que aparecem no trabalho.
 
 | Pasta | Tipo de gráfico | Figuras |
 | --- | --- | --- |
-| `boxplots/` | boxplot | `01_boxplot_at` … `01_boxplot_pe`, `04_boxplot_combinado_1_treino` … `04_boxplot_combinado_3_teste`, `14_variabilidade_rmse_sementes` |
+| `boxplots/` | boxplot | `01_boxplot_at` … `01_boxplot_pe`, `04_boxplot_combinado_1_treino` … `04_boxplot_combinado_3_teste`, `14_variabilidade_rmse_sementes`, `16_boxplot_residuos_teste` |
 | `heatmaps/` | mapa de calor | `02_matriz_correlacoes` |
-| `surfaces/` | superfície 3D e curvas de nível | `05_superficie_e_curvas_de_nivel_de_j` |
-| `line_charts/` | gráfico de linhas | `06_cortes_de_j_em_theta_zero` a `13_comparacao_gd_sgd_mini_batch` |
-| `scatter_plots/` | gráfico de dispersão | `03_correlacao_pe_at` … `03_correlacao_pe_rh`, `15_observado_vs_previsto_teste`, `16_residuos_teste` |
+| `surfaces/` | superfície 3D e curvas de nível | `05_superficie_sem_padronizacao`, `05_curvas_de_nivel_sem_padronizacao`, `05_superficie_com_padronizacao`, `05_curvas_de_nivel_com_padronizacao` |
+| `line_charts/` | gráfico de linhas | `06_b` … `06_w_rh` (um por parâmetro), `07_taxa_aprendizagem_padronizado_{gd,mini_batch,sgd}`, `08_padronizado_vs_bruto`, `09_taxa_aprendizagem_bruto_{gd,mini_batch,sgd}`, `10_dimensao_mini_batch_{por_epoca,por_atualizacao}`, `11_inicializacao_{gd,mini_batch,sgd}`, `12_decaimento_{vista_completa,zoom_no_patamar}`, `13_comparacao_{por_epoca,por_atualizacao,por_tempo}` |
+| `scatter_plots/` | gráfico de dispersão | `03_correlacao_pe_at` … `03_correlacao_pe_rh`, `15_observado_vs_previsto_teste`, `16_residuos_vs_previsao` |

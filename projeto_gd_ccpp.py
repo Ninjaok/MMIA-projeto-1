@@ -158,6 +158,55 @@ NOMES_VARIAVEIS = {"AT": "Temperatura ambiente", "V": "Vácuo de exaustão",
                    "AP": "Pressão ambiente", "RH": "Humidade relativa",
                    "PE": "Produção líquida de energia elétrica"}
 
+# Tema comum dos gráficos de linhas, superfícies e dispersão (ver figures/temas_graficos.md).
+CORES_SERIES = ["#257de0", "#e4572e", "#008a17", "#9467bd", "#e09b00", "#666666"]
+CORES_ALGORITMOS = {"GD": "#257de0", "Mini-batch": "#008a17", "SGD": "#e4572e"}
+
+
+def aplicar_tema(eixo, titulo=None, rotulo_x=None, rotulo_y=None, grelha="both", legenda=True,
+                 legenda_loc="best"):
+    # Título centrado a negrito, eixos e textos de apoio a cinzento, sem as margens de cima e
+    # da direita, grelha clara por baixo dos dados e legenda sem caixa.
+    if titulo:
+        eixo.set_title(titulo, loc="center", fontsize=13.8, color="#191919",
+                       fontweight="bold", pad=12)
+    if rotulo_x:
+        eixo.set_xlabel(rotulo_x, color="#666666", fontsize=10)
+    if rotulo_y:
+        eixo.set_ylabel(rotulo_y, color="#666666", fontsize=10)
+    for lado in ("top", "right"):
+        eixo.spines[lado].set_visible(False)
+    for lado in ("bottom", "left"):
+        eixo.spines[lado].set_color("#666666")
+    eixo.tick_params(colors="#666666", labelsize=9.5, which="both")
+    if grelha:
+        eixo.grid(True, which="major", color="#e6e6e6", linewidth=0.8)
+        if grelha == "both":
+            eixo.grid(True, which="minor", color="#f2f2f2", linewidth=0.5)
+    eixo.set_axisbelow(True)
+    entradas = eixo.get_legend_handles_labels()[0]
+    if legenda and entradas:
+        if legenda_loc == "abaixo":
+            # Por baixo do gráfico, centrada, para não tapar as curvas.
+            eixo.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=min(len(entradas), 3),
+                        frameon=False, fontsize=9.5, labelcolor="#666666", columnspacing=1.5)
+        else:
+            eixo.legend(loc=legenda_loc, frameon=False, fontsize=9.5, labelcolor="#666666")
+
+
+def tom_claro(cor, mistura=0.6, alpha=0.25):
+    # Tom claro de uma cor (mistura com branco), usado no fundo das distribuições.
+    rgb = np.array(matplotlib.colors.to_rgb(cor))
+    return tuple(rgb + (1 - rgb) * mistura) + (alpha,)
+
+
+def densidade_kde(valores, grelha):
+    # Densidade de probabilidade (KDE gaussiano, largura de banda de Silverman), com área 1.
+    valores = np.asarray(valores, dtype=float)
+    h = 1.06 * valores.std() * len(valores) ** (-1 / 5)
+    nucleos = np.exp(-0.5 * ((grelha[:, None] - valores[None, :]) / h) ** 2)
+    return nucleos.sum(axis=1) / (len(valores) * h * np.sqrt(2 * np.pi))
+
 
 
 def tipo_curtose(k, tolerancia=0.25):
@@ -171,16 +220,16 @@ def tipo_curtose(k, tolerancia=0.25):
 
 import matplotlib.colors
 
-for c in ["AT", "V", "AP", "RH", "PE"]:
-    cor = CORES_VARIAVEIS[c]
-    estat_c = explotatoria.loc[c]
+def boxplot_com_distribuicao(valores_c, cor, titulo, unidade, estat_c, nome_ficheiro):
+    # Boxplot horizontal com a distribuição (KDE) ao fundo e as estatísticas descritivas por
+    # baixo. estat_c tem mean, std, amplitude, curtose, min, 25%, 50%, 75%, max e count.
+    valores_c = np.asarray(valores_c, dtype=float)
     iqr = estat_c["75%"] - estat_c["25%"]
-    n_outliers = int(((df[c] < estat_c["25%"] - 1.5 * iqr) | (df[c] > estat_c["75%"] + 1.5 * iqr)).sum())
+    n_outliers = int(((valores_c < estat_c["25%"] - 1.5 * iqr) | (valores_c > estat_c["75%"] + 1.5 * iqr)).sum())
 
     fig, eixo = plt.subplots(figsize=(9, 3.4))
     # Distribuição ao fundo, a cinzento: densidade estimada por núcleo gaussiano (KDE),
     # feita em NumPy, com a largura de banda da regra de Silverman.
-    valores_c = df[c].to_numpy()
     largura = 1.06 * valores_c.std() * len(valores_c) ** (-1 / 5)
     grelha = np.linspace(valores_c.min(), valores_c.max(), 300)
     densidade = np.exp(-0.5 * ((grelha[:, None] - valores_c[None, :]) / largura) ** 2).sum(axis=1)
@@ -192,7 +241,7 @@ for c in ["AT", "V", "AP", "RH", "PE"]:
     cor_clara = tuple(rgb + (1 - rgb) * 0.6) + (0.25,)
     eixo.fill_between(grelha, 0.6, 0.6 + densidade, color=cor_clara, linewidth=0, zorder=0)
     eixo.plot(grelha, 0.6 + densidade, color="#999999", alpha=0.75, linewidth=1.2, zorder=1)
-    eixo.boxplot([df[c]], vert=False, widths=0.5, whis=1.5, patch_artist=True, zorder=2,
+    eixo.boxplot([valores_c], vert=False, widths=0.5, whis=1.5, patch_artist=True, zorder=2,
                  boxprops=dict(facecolor=cor + "33", edgecolor=cor, linewidth=1.5),
                  medianprops=dict(color=cor, linewidth=2.5),
                  whiskerprops=dict(color=cor, linewidth=1.5),
@@ -214,7 +263,7 @@ for c in ["AT", "V", "AP", "RH", "PE"]:
         fontsize=9.5, labelcolor="#666666", handletextpad=0.4, columnspacing=1.2,
         borderaxespad=0, borderpad=0)
 
-    eixo.set_title(f"{c} - {NOMES_VARIAVEIS[c]}", loc="left", fontsize=13,
+    eixo.set_title(titulo, loc="left", fontsize=13,
                    color="#191919", fontweight="bold", pad=10)
     eixo.set_yticks([])
     eixo.set_ylim(0.6, 1.4)
@@ -224,7 +273,7 @@ for c in ["AT", "V", "AP", "RH", "PE"]:
     eixo.tick_params(colors="#666666", labelsize=10)
     eixo.grid(axis="x", color="#e6e6e6", linewidth=0.8)
     eixo.set_axisbelow(True)
-    eixo.set_xlabel(UNIDADES[c], color="#666666", fontsize=10)
+    eixo.set_xlabel(unidade, color="#666666", fontsize=10)
     # Estatísticas por baixo da unidade: rótulo em negrito, valor normal.
     linhas = [
         [("média:", f"{estat_c['mean']:.2f}"), ("desvio-padrão:", f"{estat_c['std']:.2f}"),
@@ -243,7 +292,12 @@ for c in ["AT", "V", "AP", "RH", "PE"]:
     for k, pares in enumerate(linhas):
         linha_distribuida(eixo, [texto_rotulo_valor(rotulo, valor) for rotulo, valor in pares],
                           -0.24 - 0.1 * k, x1=limite_legenda - 0.02 if k == len(linhas) - 1 else 1.0)
-    guardar_e_mostrar(f"boxplots/01_boxplot_{c.lower()}")
+    guardar_e_mostrar(nome_ficheiro)
+
+
+for c in ["AT", "V", "AP", "RH", "PE"]:
+    boxplot_com_distribuicao(df[c].to_numpy(), CORES_VARIAVEIS[c], f"{c} - {NOMES_VARIAVEIS[c]}",
+                             UNIDADES[c], explotatoria.loc[c], f"boxplots/01_boxplot_{c.lower()}")
 
 
 # %% Conclusões das estatísticas descritivas (o fundo de cada boxplot mostra a distribuição, no lugar dos histogramas)
@@ -771,35 +825,41 @@ def corte_J(Xtil, y, theta_ref, largura_b, largura_ap, n_pontos=60):
 
 
 versoes = [
-    ("Sem padronização", Xtil_train_bruto, theta_ref_bruto, 300, 0.3),
-    ("Com padronização", Xtil_train_padro, theta_ref_padro, 20, 20),
+    ("Sem padronização", "sem_padronizacao", Xtil_train_bruto, theta_ref_bruto, 300, 0.3),
+    ("Com padronização", "com_padronizacao", Xtil_train_padro, theta_ref_padro, 20, 20),
 ]
 
-fig = plt.figure(figsize=(14, 11))
-
-for linha, (titulo, Xtil, theta_ref, largura_b, largura_ap) in enumerate(versoes):
+# Quatro gráficos: superfície e curvas de nível, sem e com padronização.
+for titulo, chave, Xtil, theta_ref, largura_b, largura_ap in versoes:
     B, AP, Z = corte_J(Xtil, y_train_np, theta_ref, largura_b, largura_ap)
 
     # Superfície em ℝ³
-    ax3d = fig.add_subplot(2, 2, 2 * linha + 1, projection="3d")
-    ax3d.plot_surface(B, AP, Z, cmap="viridis")
-    ax3d.set_title(f"{titulo}: superfície de J")
-    ax3d.set_xlabel("b")
-    ax3d.set_ylabel("w_AP")
-    ax3d.set_zlabel("J")
+    fig = plt.figure(figsize=(7, 6))
+    ax3d = fig.add_subplot(projection="3d")
+    ax3d.plot_surface(B, AP, Z, cmap="viridis", linewidth=0, antialiased=True)
+    ax3d.set_title(f"Superfície de J {titulo.lower()}", fontsize=13.8, color="#191919",
+                   fontweight="bold")
+    for nome_eixo, rotulo in (("x", "b"), ("y", "w_AP"), ("z", "J")):
+        getattr(ax3d, f"set_{nome_eixo}label")(rotulo, color="#666666", fontsize=10)
+    ax3d.tick_params(colors="#666666", labelsize=8.5)
+    for eixo_3d in (ax3d.xaxis, ax3d.yaxis, ax3d.zaxis):
+        eixo_3d.pane.set_facecolor("#ffffff")
+        eixo_3d.pane.set_edgecolor("#e6e6e6")
+        eixo_3d._axinfo["grid"]["color"] = "#e6e6e6"
+    guardar_e_mostrar(f"surfaces/05_superficie_{chave}")
 
     # Curvas de nível (a mesma superfície vista de cima)
-    ax2d = fig.add_subplot(2, 2, 2 * linha + 2)
-    curvas = ax2d.contour(B, AP, Z, levels=20, cmap="viridis")
-    ax2d.plot(theta_ref[0], theta_ref[3], "r*", markersize=12, label="θ*")
-    ax2d.set_title(f"{titulo}: curvas de nível de J")
-    ax2d.set_xlabel("b")
-    ax2d.set_ylabel("w_AP")
-    ax2d.legend()
-    fig.colorbar(curvas, ax=ax2d, label="J")
-
-plt.tight_layout()
-guardar_e_mostrar("surfaces/05_superficie_e_curvas_de_nivel_de_j")
+    fig, ax2d = plt.subplots(figsize=(7, 5.6))
+    curvas = ax2d.contour(B, AP, Z, levels=20, cmap="viridis", linewidths=1.1)
+    ax2d.scatter([theta_ref[0]], [theta_ref[3]], marker="*", s=220, color="#191919",
+                 edgecolor="white", linewidth=1, zorder=3, label="θ*")
+    aplicar_tema(ax2d, f"Curvas de nível de J {titulo.lower()}", "b", "w_AP", grelha=False)
+    barra = fig.colorbar(curvas, ax=ax2d)
+    barra.set_label("J", color="#666666")
+    barra.ax.tick_params(colors="#666666", labelsize=9)
+    barra.outline.set_edgecolor("#e6e6e6")
+    plt.tight_layout()
+    guardar_e_mostrar(f"surfaces/05_curvas_de_nivel_{chave}")
 
 
 # %% Visualização de J em ℝ³
@@ -829,9 +889,9 @@ J0 = custo_J(theta0, Xtil_train_padro, y_train_np)
 grad0 = gradiente_J(theta0, Xtil_train_padro, y_train_np)
 H_diag = np.diag(H_padro)                        # curvatura de cada corte (= 1 nos dados padronizados)
 
-fig, eixos = plt.subplots(1, 5, figsize=(20, 4))
-
 for k in range(5):
+    # Um gráfico por parâmetro
+    fig, eixo = plt.subplots(figsize=(6, 4.5))
     t_min = -grad0[k] / H_diag[k]                # mínimo deste corte
     largura = max(abs(t_min) * 1.3, 30)
     valores_t = np.linspace(-largura * 0.15, largura, 200) if t_min > 0 else np.linspace(-largura, largura * 0.15, 200)
@@ -842,18 +902,18 @@ for k in range(5):
         theta[k] = t                             # só o parâmetro k muda
         delta_J.append(custo_J(theta, Xtil_train_padro, y_train_np) - J0)
 
-    eixos[k].plot(valores_t, delta_J, label="ΔJ")
-    eixos[k].plot(valores_t, grad0[k] * valores_t, "--", label="tangente em 0")
-    eixos[k].scatter([t_min], [-(grad0[k] ** 2) / (2 * H_diag[k])], color="green", zorder=3, label="mínimo do corte")
-    eixos[k].scatter([0], [0], color="orange", zorder=3)
-    eixos[k].set_title(f"{nomes[k]}: gradiente = {grad0[k]:.2f}")
-    eixos[k].set_xlabel(nomes[k])
-    eixos[k].set_ylim(-(grad0[k] ** 2) / (2 * H_diag[k]) * 1.15, max(delta_J))
-
-eixos[0].set_ylabel("ΔJ = J(θ) − J(0)")
-eixos[0].legend()
-plt.tight_layout()
-guardar_e_mostrar("line_charts/06_cortes_de_j_em_theta_zero")
+    eixo.plot(valores_t, delta_J, color=CORES_SERIES[0], linewidth=2, label="ΔJ")
+    eixo.plot(valores_t, grad0[k] * valores_t, "--", color=CORES_SERIES[1], linewidth=1.5,
+              label="tangente em 0")
+    eixo.scatter([t_min], [-(grad0[k] ** 2) / (2 * H_diag[k])], color=CORES_SERIES[2], s=45,
+                 edgecolor="white", linewidth=1, zorder=3, label="mínimo")
+    eixo.scatter([0], [0], marker="D", color="#191919", s=40, edgecolor="white", linewidth=1,
+                 zorder=3, label="ponto de partida (θ = 0)")
+    eixo.set_ylim(-(grad0[k] ** 2) / (2 * H_diag[k]) * 1.15, max(delta_J))
+    aplicar_tema(eixo, f"{nomes[k]}: gradiente = {grad0[k]:.2f}", nomes[k], "ΔJ = J(θ) − J(0)",
+                 grelha="major")
+    plt.tight_layout()
+    guardar_e_mostrar(f"line_charts/06_{nomes[k].lower()}")
 
 
 # %% Cortes de J no ponto de partida θ = 0
@@ -1402,10 +1462,10 @@ print(tabela_B1.round(4))
 # Trajetórias de J por época, uma subfigura por variante, com escala
 # logarítmica no eixo de J. No mini-batch e no SGD, cada curva é a média das 5
 # sementes. As taxas que divergem aparecem a tracejado.
-figura_B1, eixos_B1 = plt.subplots(1, 3, figsize=(16, 4.6))
-
-for eixo, (nome, tamanho_lote, epocas_maximas, taxas) in zip(eixos_B1, variantes_B1):
-    for taxa in taxas:
+# Um gráfico por variante.
+for nome, tamanho_lote, epocas_maximas, taxas in variantes_B1:
+    figura_B1, eixo = plt.subplots(figsize=(7, 4.8))
+    for i, taxa in enumerate(taxas):
         historico = np.array(historicos_B1[nome][taxa], dtype=float)
         finito = np.isfinite(historico)
         divergiu = (not np.isfinite(historico[-1])) or (historico[-1] > historico[0])
@@ -1413,19 +1473,16 @@ for eixo, (nome, tamanho_lote, epocas_maximas, taxas) in zip(eixos_B1, variantes
             np.arange(len(historico))[finito],
             historico[finito],
             linestyle="--" if divergiu else "-",
-            label=f"η = {taxa:g}",
+            color=CORES_SERIES[i % len(CORES_SERIES)],
+            linewidth=1.8,
+            label=f"η = {taxa:g}" + (" (diverge)" if divergiu else ""),
         )
     eixo.set_yscale("log")
     eixo.set_ylim(5, 2e5)          # as taxas que divergem saem pelo topo
-    eixo.set_title(f"{nome} (B = {tamanho_lote})")
-    eixo.set_xlabel("época")
-    eixo.set_ylabel("J (treino)")
-    eixo.legend(fontsize=8)
-    eixo.grid(True, which="both", alpha=0.3)
-
-figura_B1.suptitle("B1 · Efeito da taxa de aprendizagem em cada variante (dados padronizados; média de 5 sementes no mini-batch e no SGD)")
-figura_B1.tight_layout()
-guardar_e_mostrar("line_charts/07_taxa_aprendizagem_padronizado")
+    aplicar_tema(eixo, f"{nome} (B = {tamanho_lote}): taxa de aprendizagem, dados padronizados",
+                 "época", "J (treino)", legenda_loc="abaixo")
+    figura_B1.tight_layout()
+    guardar_e_mostrar(f"line_charts/07_taxa_aprendizagem_padronizado_{nome.lower().replace('-', '_')}")
 
 
 # %%
@@ -1472,22 +1529,20 @@ print("Padronização vs dados brutos (GD, θ0 = 0, 300 épocas)")
 print(tabela_B1_pb.round(4))
 
 figura_B1pb, eixo_B1pb = plt.subplots(figsize=(7.5, 4.6))
-for rotulo in historicos_padro_bruto:
+for i, rotulo in enumerate(historicos_padro_bruto):
     historico = np.array(historicos_padro_bruto[rotulo], dtype=float)
     finito = np.isfinite(historico)
     eixo_B1pb.plot(
         np.arange(len(historico))[finito],
         historico[finito],
         marker="o" if finito.sum() <= 3 else None,
+        color=CORES_SERIES[i],
+        linewidth=1.8,
         label=rotulo,
     )
 eixo_B1pb.set_yscale("log")
 eixo_B1pb.set_ylim(5, 1e6)
-eixo_B1pb.set_title("B1 · Padronização vs dados brutos (GD, θ0 = 0)")
-eixo_B1pb.set_xlabel("época")
-eixo_B1pb.set_ylabel("J (treino)")
-eixo_B1pb.legend()
-eixo_B1pb.grid(True, which="both", alpha=0.3)
+aplicar_tema(eixo_B1pb, "Padronização vs dados brutos (GD, θ0 = 0)", "época", "J (treino)", legenda_loc="abaixo")
 figura_B1pb.tight_layout()
 guardar_e_mostrar("line_charts/08_padronizado_vs_bruto")
 
@@ -1555,9 +1610,10 @@ tabela_bruto = pd.DataFrame(linhas_bruto)
 print("Grelha de η nos dados brutos (θ0 = 0; mini-batch e SGD: média de 5 sementes)")
 print(tabela_bruto.to_string(index=False))
 
-figura_bruto, eixos_bruto = plt.subplots(1, 3, figsize=(16, 4.6))
-for eixo, (nome, tamanho_lote, epocas_maximas) in zip(eixos_bruto, variantes_bruto):
-    for taxa in TAXAS_BRUTO:
+# Um gráfico por variante.
+for nome, tamanho_lote, epocas_maximas in variantes_bruto:
+    figura_bruto, eixo = plt.subplots(figsize=(7, 4.8))
+    for i, taxa in enumerate(TAXAS_BRUTO):
         historico = np.array(historicos_bruto[nome][taxa], dtype=float)
         finito = np.isfinite(historico)
         divergiu = (not np.isfinite(historico[-1])) or (historico[-1] > historico[0])
@@ -1565,19 +1621,16 @@ for eixo, (nome, tamanho_lote, epocas_maximas) in zip(eixos_bruto, variantes_bru
             np.arange(len(historico))[finito],
             historico[finito],
             linestyle="--" if divergiu else "-",
-            label=f"η = {taxa:g}",
+            color=CORES_SERIES[i % len(CORES_SERIES)],
+            linewidth=1.8,
+            label=f"η = {taxa:g}" + (" (diverge)" if divergiu else ""),
         )
     eixo.set_yscale("log")
     eixo.set_ylim(5, 2e5)          # as taxas que divergem saem pelo topo
-    eixo.set_title(f"{nome} (B = {tamanho_lote})")
-    eixo.set_xlabel("época")
-    eixo.set_ylabel("J (treino)")
-    eixo.legend(fontsize=8)
-    eixo.grid(True, which="both", alpha=0.3)
-
-figura_bruto.suptitle("B1 · Taxa de aprendizagem nos dados brutos, nas três variantes")
-figura_bruto.tight_layout()
-guardar_e_mostrar("line_charts/09_taxa_aprendizagem_bruto")
+    aplicar_tema(eixo, f"{nome} (B = {tamanho_lote}): taxa de aprendizagem, dados brutos",
+                 "época", "J (treino)", legenda_loc="abaixo")
+    figura_bruto.tight_layout()
+    guardar_e_mostrar(f"line_charts/09_taxa_aprendizagem_bruto_{nome.lower().replace('-', '_')}")
 
 
 # %% Conclusões da taxa de aprendizagem
@@ -1649,38 +1702,34 @@ print(tabela_B2.round(4))
 # pequenos descem mais depressa, porque fazem mais atualizações em cada época.
 # O painel por atualização usa J registado de facto de 100 em 100 atualizações
 # (de 1 em 1 no GD), e não um ponto por época.
-figura_B2, (eixo_epoca_B2, eixo_atualizacao_B2) = plt.subplots(1, 2, figsize=(14, 5))
-
+# Dois gráficos: J por época e J por atualização. Primeiro reúnem-se as curvas de cada B;
+# depois desenha-se cada gráfico (guardar_e_mostrar fecha as figuras abertas).
+curvas_B2 = []
 for rotulo, tamanho_lote in tamanhos_lote_B2:
     resumos = historicos_B2[rotulo]
     historico_medio = np.array([resumo["historico_J"] for resumo in resumos]).mean(axis=0)
-    eixo_tempo = np.arange(len(historico_medio))
-    atualizacoes_por_epoca = resumos[0]["n_atualizacoes"] / resumos[0]["epocas"]
-
-    eixo_epoca_B2.plot(eixo_tempo, historico_medio, label=rotulo)
     # Média das 5 sementes do J registado por atualização (todas registam nos mesmos pontos).
     registos_sementes = [resumo["historico_por_atualizacao"] for resumo in resumos]
     numeros_atualizacao = np.array([ponto[0] for ponto in registos_sementes[0]])
     J_por_atualizacao_medio = np.array(
         [[ponto[1] for ponto in registo] for registo in registos_sementes]
     ).mean(axis=0)
-    eixo_atualizacao_B2.plot(numeros_atualizacao[1:], J_por_atualizacao_medio[1:], label=rotulo)
+    curvas_B2.append((rotulo, (np.arange(len(historico_medio)), historico_medio),
+                      (numeros_atualizacao[1:], J_por_atualizacao_medio[1:])))
 
-for eixo, titulo, rotulo_x, escala_x in [
-    (eixo_epoca_B2, "J por época", "época", "linear"),
-    (eixo_atualizacao_B2, "J por atualização", "nº de atualizações", "log"),
+for indice, titulo, rotulo_x, escala_x, chave in [
+    (1, "Dimensão do mini-batch: J por época", "época", "linear", "por_epoca"),
+    (2, "Dimensão do mini-batch: J por atualização", "nº de atualizações", "log", "por_atualizacao"),
 ]:
+    figura, eixo = plt.subplots(figsize=(7, 4.8))
+    for i, curva in enumerate(curvas_B2):
+        eixo.plot(*curva[indice], color=CORES_SERIES[i % len(CORES_SERIES)], linewidth=1.8,
+                  label=curva[0])
     eixo.set_yscale("log")
     eixo.set_xscale(escala_x)
-    eixo.set_title(titulo)
-    eixo.set_xlabel(rotulo_x)
-    eixo.set_ylabel("J (treino)")
-    eixo.legend(fontsize=8)
-    eixo.grid(True, which="both", alpha=0.3)
-
-figura_B2.suptitle("B2 · Mesma taxa, lotes diferentes: por época vs por atualização")
-figura_B2.tight_layout()
-guardar_e_mostrar("line_charts/10_dimensao_mini_batch")
+    aplicar_tema(eixo, titulo, rotulo_x, "J (treino)", legenda_loc="abaixo")
+    figura.tight_layout()
+    guardar_e_mostrar(f"line_charts/10_dimensao_mini_batch_{chave}")
 
 
 # %% Conclusões da dimensão do mini-batch
@@ -1758,22 +1807,18 @@ print(tabela_B3.round(4))
 # Trajetórias por inicialização. A inicialização "grande" começa com um J
 # enorme, mas desce para o mesmo mínimo das outras. No mini-batch e no SGD, cada
 # curva é a média das 5 sementes.
-figura_B3, eixos_B3 = plt.subplots(1, 3, figsize=(18, 5))
-
-for eixo, (nome, tamanho_lote, taxa, epocas_maximas) in zip(eixos_B3, variantes_B3):
-    for tipo_init in inicializacoes_B3:
+# Um gráfico por variante.
+for nome, tamanho_lote, taxa, epocas_maximas in variantes_B3:
+    figura_B3, eixo = plt.subplots(figsize=(7, 4.8))
+    for i, tipo_init in enumerate(inicializacoes_B3):
         historico = historicos_B3[(nome, tipo_init)]
-        eixo.plot(np.arange(len(historico)), historico, label=f"θ0 = {tipo_init}")
+        eixo.plot(np.arange(len(historico)), historico, color=CORES_SERIES[i], linewidth=1.8,
+                  linestyle=["-", "--", ":"][i], label=f"θ0 = {tipo_init}")
     eixo.set_yscale("log")
-    eixo.set_title(f"{nome} (η = {taxa:g})")
-    eixo.set_xlabel("época")
-    eixo.set_ylabel("J (treino)")
-    eixo.legend()
-    eixo.grid(True, which="both", alpha=0.3)
-
-figura_B3.suptitle("B3 · Convexidade: inicializações diferentes, mesmo mínimo")
-figura_B3.tight_layout()
-guardar_e_mostrar("line_charts/11_inicializacao")
+    aplicar_tema(eixo, f"{nome} (η = {taxa:g}): inicializações diferentes, mesmo mínimo",
+                 "época", "J (treino)", legenda_loc="abaixo")
+    figura_B3.tight_layout()
+    guardar_e_mostrar(f"line_charts/11_inicializacao_{nome.lower().replace('-', '_')}")
 
 
 # %% Conclusões da inicialização
@@ -1832,41 +1877,30 @@ print(tabela_B4.round(4))
 # sementes a sombreado. À esquerda, a vista completa (a descida inicial é igual,
 # porque o η0 é o mesmo); à direita, um zoom no patamar, onde se vê que o η
 # constante oscila mais alto e o decaimento assenta mais baixo e mais apertado.
-figura_B4, (eixo_B4_total, eixo_B4_zoom) = plt.subplots(1, 2, figsize=(14, 5))
-
-for gamma in decaimentos_B4:
-    matriz = historicos_B4[gamma]
-    historico_medio = matriz.mean(axis=0)
-    eixo_tempo = np.arange(matriz.shape[1])
-    for eixo in (eixo_B4_total, eixo_B4_zoom):
-        linha = eixo.plot(eixo_tempo, historico_medio, label=f"γ = {gamma:g}")[0]
-        eixo.fill_between(
-            eixo_tempo,
-            matriz.min(axis=0),
-            matriz.max(axis=0),
-            color=linha.get_color(),
-            alpha=0.15,
-        )
-
-eixo_B4_total.set_yscale("log")
-eixo_B4_total.set_title("Vista completa")
-eixo_B4_total.set_xlabel("época")
-eixo_B4_total.set_ylabel("J (treino)")
-eixo_B4_total.legend()
-eixo_B4_total.grid(True, which="both", alpha=0.3)
-
-eixo_B4_zoom.set_ylim(10.15, 11.2)      # zoom no patamar de ruído
-eixo_B4_zoom.set_xlim(1, EPOCAS_B4)
-eixo_B4_zoom.axhline(10.2788, color="gray", linestyle=":", label="J(θ*) ≈ 10,28")
-eixo_B4_zoom.set_title("Zoom no patamar")
-eixo_B4_zoom.set_xlabel("época")
-eixo_B4_zoom.set_ylabel("J (treino)")
-eixo_B4_zoom.legend()
-eixo_B4_zoom.grid(True, alpha=0.3)
-
-figura_B4.suptitle("B4 · η constante vs decaimento (SGD, 5 sementes)")
-figura_B4.tight_layout()
-guardar_e_mostrar("line_charts/12_decaimento_taxa_aprendizagem")
+# Dois gráficos: vista completa e zoom no patamar (um de cada vez, porque guardar_e_mostrar
+# fecha as figuras abertas).
+for zoom in (False, True):
+    figura_B4, eixo = plt.subplots(figsize=(7, 4.8))
+    for i, gamma in enumerate(decaimentos_B4):
+        matriz = historicos_B4[gamma]
+        eixo_tempo = np.arange(matriz.shape[1])
+        cor = CORES_SERIES[i % len(CORES_SERIES)]
+        eixo.plot(eixo_tempo, matriz.mean(axis=0), color=cor, linewidth=1.8,
+                  label=f"γ = {gamma:g}")
+        eixo.fill_between(eixo_tempo, matriz.min(axis=0), matriz.max(axis=0),
+                          color=tom_claro(cor, alpha=0.35), linewidth=0)
+    if zoom:
+        eixo.set_ylim(10.15, 11.2)      # zoom no patamar de ruído
+        eixo.set_xlim(1, EPOCAS_B4)
+        eixo.axhline(10.2788, color="#999999", linestyle="--", linewidth=1, label="J(θ*) ≈ 10,28")
+        aplicar_tema(eixo, "Decaimento da taxa (SGD, 5 sementes): zoom no patamar",
+                     "época", "J (treino)", grelha="major", legenda_loc="abaixo")
+    else:
+        eixo.set_yscale("log")
+        aplicar_tema(eixo, "Decaimento da taxa (SGD, 5 sementes): vista completa",
+                     "época", "J (treino)", legenda_loc="abaixo")
+    figura_B4.tight_layout()
+    guardar_e_mostrar("line_charts/12_decaimento_" + ("zoom_no_patamar" if zoom else "vista_completa"))
 
 
 # %% Conclusões do decaimento
@@ -1940,38 +1974,31 @@ print(tabela_metricas_B5.round(4).to_string(index=False))
 # leitura muda com a escala: por época o GD precisa de mais; por atualização
 # usa-se J registado de facto (de 100 em 100, ou de 1 em 1 no GD); por tempo
 # pesa o custo de cada atualização.
-figura_B5, eixos_B5 = plt.subplots(1, 3, figsize=(16, 5))
-
+# Três gráficos, um por escala: época, atualização e tempo.
+curvas_B5 = []
 for nome, tamanho_lote, taxa, epocas_maximas, gamma in configuracoes_B5:
     resumo = resultados_B5[nome][0]           # semente 0
     historico = np.array(resumo["historico_J"])
-    epocas_eixo = np.arange(len(historico))
-    atualizacoes_por_epoca = resumo["n_atualizacoes"] / resumo["epocas"]
-    tempo_eixo = np.array(resumo["historico_tempo"])
-
-    eixos_B5[0].plot(epocas_eixo, historico, label=nome)
     registo = resumo["historico_por_atualizacao"]
     numeros_atualizacao = np.array([ponto[0] for ponto in registo])
     J_por_atualizacao = np.array([ponto[1] for ponto in registo])
-    eixos_B5[1].plot(numeros_atualizacao[1:], J_por_atualizacao[1:], label=nome)
-    eixos_B5[2].plot(tempo_eixo, historico, label=nome)
+    curvas_B5.append((nome, (np.arange(len(historico)), historico),
+                      (numeros_atualizacao[1:], J_por_atualizacao[1:]),
+                      (np.array(resumo["historico_tempo"]), historico)))
 
-for eixo, titulo, rotulo_x, escala_x in [
-    (eixos_B5[0], "J por época", "época", "linear"),
-    (eixos_B5[1], "J por atualização", "nº de atualizações", "log"),
-    (eixos_B5[2], "J por tempo", "tempo (s)", "linear"),
+for indice, titulo, rotulo_x, escala_x, chave in [
+    (1, "GD vs mini-batch vs SGD: J por época", "época", "linear", "por_epoca"),
+    (2, "GD vs mini-batch vs SGD: J por atualização", "nº de atualizações", "log", "por_atualizacao"),
+    (3, "GD vs mini-batch vs SGD: J por tempo", "tempo (s)", "linear", "por_tempo"),
 ]:
+    figura_B5, eixo = plt.subplots(figsize=(7, 4.8))
+    for curva in curvas_B5:
+        eixo.plot(*curva[indice], color=CORES_ALGORITMOS[curva[0]], linewidth=1.8, label=curva[0])
     eixo.set_yscale("log")
     eixo.set_xscale(escala_x)
-    eixo.set_title(titulo)
-    eixo.set_xlabel(rotulo_x)
-    eixo.set_ylabel("J (treino)")
-    eixo.legend()
-    eixo.grid(True, which="both", alpha=0.3)
-
-figura_B5.suptitle("B5 · GD vs mini-batch vs SGD (semente 0): a escala muda a leitura")
-figura_B5.tight_layout()
-guardar_e_mostrar("line_charts/13_comparacao_gd_sgd_mini_batch")
+    aplicar_tema(eixo, titulo, rotulo_x, "J (treino, semente 0)", legenda_loc="abaixo")
+    figura_B5.tight_layout()
+    guardar_e_mostrar(f"line_charts/13_comparacao_{chave}")
 
 
 # %%
@@ -2004,7 +2031,8 @@ print(tabela_B5c.round(4).to_string(index=False))
 
 
 # %%
-# B6 · variabilidade entre sementes (boxplot). A linha a tracejado é o RMSE da referência θ*.
+# Variabilidade entre sementes: boxplot com o violino da distribuição por trás, como nos
+# boxplots combinados. A linha a tracejado é o RMSE da referência θ*.
 rmse_validacao_por_algoritmo = {}
 for nome, tamanho_lote, taxa, epocas_maximas, gamma in configuracoes_B5:
     rmse_validacao_por_algoritmo[nome] = [
@@ -2012,23 +2040,52 @@ for nome, tamanho_lote, taxa, epocas_maximas, gamma in configuracoes_B5:
         for resumo in resultados_B5[nome]
     ]
 
-figura_B6a, eixo_B6a = plt.subplots(figsize=(7.5, 5))
-eixo_B6a.boxplot(
-    rmse_validacao_por_algoritmo.values(),
-    tick_labels=list(rmse_validacao_por_algoritmo.keys()),
-    medianprops=dict(color="#e09b00", linewidth=2),
-)
-eixo_B6a.plot([], [], color="#e09b00", linewidth=2, label="mediana")
-eixo_B6a.axhline(
-    rmse_referencia_validacao,
-    color="red",
-    linestyle="--",
-    label=f"θ* ({rmse_referencia_validacao:.4f} MW)",
-)
-eixo_B6a.set_title("B6 · Variabilidade do RMSE de validação entre 5 sementes")
-eixo_B6a.set_ylabel("RMSE validação (MW)")
-eixo_B6a.legend()
-eixo_B6a.grid(True, alpha=0.3)
+figura_B6a, eixo_B6a = plt.subplots(figsize=(9, 4.8))
+for k, (nome, valores) in enumerate(rmse_validacao_por_algoritmo.items()):
+    cor = CORES_ALGORITMOS[nome]
+    valores = np.array(valores, dtype=float)
+    # Violino: densidade espelhada à volta da posição do algoritmo. O GD é determinista
+    # (as 5 sementes dão o mesmo valor), por isso não tem violino.
+    if valores.std() > 0:
+        margem = 3 * 1.06 * valores.std() * len(valores) ** (-1 / 5)
+        grelha_v = np.linspace(valores.min() - margem, valores.max() + margem, 200)
+        densidade = densidade_kde(valores, grelha_v)
+        densidade = 0.42 * densidade / densidade.max()
+        eixo_B6a.fill_between(grelha_v, k - densidade, k + densidade, color=tom_claro(cor),
+                              linewidth=0, zorder=0)
+        eixo_B6a.plot(grelha_v, k - densidade, color="#999999", alpha=0.75, linewidth=1, zorder=1)
+        eixo_B6a.plot(grelha_v, k + densidade, color="#999999", alpha=0.75, linewidth=1, zorder=1)
+    eixo_B6a.boxplot([valores], positions=[k], vert=False, widths=0.3, whis=1.5,
+                     patch_artist=True, zorder=2,
+                     boxprops=dict(facecolor=cor + "33", edgecolor=cor, linewidth=1.5),
+                     medianprops=dict(color=cor, linewidth=2.5),
+                     whiskerprops=dict(color=cor, linewidth=1.5),
+                     capprops=dict(color=cor, linewidth=1.5),
+                     flierprops=dict(marker="o", markersize=5, markerfacecolor="none",
+                                     markeredgecolor=cor, alpha=0.7))
+    eixo_B6a.scatter([valores.mean()], [k], marker="D", s=40, color="#191919",
+                     edgecolor="white", linewidth=1.5, zorder=3)
+eixo_B6a.axvline(rmse_referencia_validacao, color="#999999", linestyle="--", linewidth=1,
+                 zorder=0)
+eixo_B6a.set_yticks(range(len(rmse_validacao_por_algoritmo)), list(rmse_validacao_por_algoritmo),
+                    color="#191919")
+eixo_B6a.set_ylim(len(rmse_validacao_por_algoritmo) - 0.5, -0.5)   # GD em cima
+aplicar_tema(eixo_B6a, "Variabilidade do RMSE de validação entre 5 sementes",
+             "RMSE validação (MW)", None, grelha="major", legenda=False)
+eixo_B6a.grid(False, axis="y")
+eixo_B6a.tick_params(axis="y", length=0)
+eixo_B6a.legend(handles=[
+    plt.Line2D([], [], marker="D", linestyle="none", markersize=7, color="#191919",
+               markeredgecolor="white", label="média"),
+    plt.Line2D([], [], color="#666666", linewidth=2.5, label="mediana"),
+    plt.Line2D([], [], marker="o", linestyle="none", markersize=6, markerfacecolor="none",
+               markeredgecolor="#666666", label="outlier"),
+    plt.Rectangle((0, 0), 1, 1, facecolor=tom_claro("#666666"), edgecolor="#999999",
+                  label="violino: distribuição"),
+    plt.Line2D([], [], color="#999999", linestyle="--", linewidth=1,
+               label=f"θ* ({rmse_referencia_validacao:.4f} MW)")],
+    loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=5, frameon=False, fontsize=9,
+    labelcolor="#666666", handletextpad=0.4, columnspacing=1.2)
 figura_B6a.tight_layout()
 guardar_e_mostrar("boxplots/14_variabilidade_rmse_sementes")
 
@@ -2039,14 +2096,13 @@ theta_modelo_final = resultados_B5["GD"][0]["theta_final"]
 previsoes_teste = Xtil_test_padro @ theta_modelo_final
 
 figura_B6b, eixo_B6b = plt.subplots(figsize=(6.5, 6.5))
-eixo_B6b.scatter(y_test_np, previsoes_teste, s=8, alpha=0.3)
+eixo_B6b.scatter(y_test_np, previsoes_teste, s=6, alpha=0.25, color=CORES_VARIAVEIS["PE"],
+                 linewidth=0)
 limites_pe = [y_test_np.min(), y_test_np.max()]
-eixo_B6b.plot(limites_pe, limites_pe, "r-", label="previsão perfeita (ŷ = y)")
-eixo_B6b.set_title("B6 · Observado vs previsto (teste)")
-eixo_B6b.set_xlabel("PE observado (MW)")
-eixo_B6b.set_ylabel("PE previsto (MW)")
-eixo_B6b.legend()
-eixo_B6b.grid(True, alpha=0.3)
+eixo_B6b.plot(limites_pe, limites_pe, color="#191919", alpha=0.5, linewidth=1.5,
+              label="previsão perfeita (ŷ = y)")
+aplicar_tema(eixo_B6b, "Observado vs previsto (teste)", "PE observado (MW)", "PE previsto (MW)",
+             grelha="major", legenda_loc="abaixo")
 figura_B6b.tight_layout()
 guardar_e_mostrar("scatter_plots/15_observado_vs_previsto_teste")
 
@@ -2055,27 +2111,24 @@ guardar_e_mostrar("scatter_plots/15_observado_vs_previsto_teste")
 # Análise dos resíduos no teste: resíduo vs previsão e distribuição.
 residuos_teste = previsoes_teste - y_test_np
 
-figura_B6c, (eixo_disp, eixo_hist) = plt.subplots(1, 2, figsize=(13, 5))
-eixo_disp.scatter(previsoes_teste, residuos_teste, s=8, alpha=0.3)
-eixo_disp.axhline(0, color="red")
-eixo_disp.set_title("Resíduo vs previsão (teste)")
-eixo_disp.set_xlabel("PE previsto (MW)")
-eixo_disp.set_ylabel("resíduo (MW)")
-eixo_disp.grid(True, alpha=0.3)
-
-eixo_hist.hist(residuos_teste, bins=40)
-eixo_hist.axvline(0, color="red")
-eixo_hist.set_title("Distribuição dos resíduos (teste)")
-eixo_hist.set_xlabel("resíduo (MW)")
-eixo_hist.set_ylabel("frequência")
-eixo_hist.grid(True, alpha=0.3)
-
-figura_B6c.suptitle(
-    f"B6 · Resíduos no teste (média = {residuos_teste.mean():.3f} MW, "
-    f"desvio-padrão = {residuos_teste.std():.3f} MW)"
-)
+# Dois gráficos: resíduo vs previsão e o boxplot dos resíduos com a distribuição ao fundo
+# e as estatísticas por baixo, no mesmo estilo dos boxplots das variáveis.
+figura_B6c, eixo_disp = plt.subplots(figsize=(7, 4.8))
+eixo_disp.scatter(previsoes_teste, residuos_teste, s=6, alpha=0.25, color=CORES_VARIAVEIS["PE"],
+                  linewidth=0)
+eixo_disp.axhline(0, color="#191919", alpha=0.5, linewidth=1.5,
+                  label="previsão perfeita (resíduo = 0)")
+aplicar_tema(eixo_disp, "Resíduo vs previsão (teste)", "PE previsto (MW)", "resíduo (MW)",
+             grelha="major", legenda_loc="abaixo")
 figura_B6c.tight_layout()
-guardar_e_mostrar("scatter_plots/16_residuos_teste")
+guardar_e_mostrar("scatter_plots/16_residuos_vs_previsao")
+
+serie_residuos = pd.Series(residuos_teste)
+estat_residuos = serie_residuos.describe()
+estat_residuos["amplitude"] = estat_residuos["max"] - estat_residuos["min"]
+estat_residuos["curtose"] = serie_residuos.kurt()
+boxplot_com_distribuicao(residuos_teste, CORES_VARIAVEIS["PE"], "Resíduos no teste (ŷ − y)", "MW",
+                         estat_residuos.round(4), "boxplots/16_boxplot_residuos_teste")
 
 
 # %%
