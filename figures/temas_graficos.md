@@ -108,4 +108,4 @@ Cada tipo de gráfico tem a sua subpasta. Os ficheiros chamam-se `NN_descricao.p
 | `heatmaps/` | mapa de calor | `02_matriz_correlacoes` |
 | `surfaces/` | superfície 3D e curvas de nível | `05_superficie_sem_padronizacao`, `05_curvas_de_nivel_sem_padronizacao`, `05_superficie_com_padronizacao`, `05_curvas_de_nivel_com_padronizacao` |
 | `line_charts/` | gráfico de linhas | `06_b` … `06_w_rh` (um por parâmetro), `07_taxa_aprendizagem_padronizado_{gd,mini_batch,sgd}`, `08_padronizado_vs_bruto`, `09_taxa_aprendizagem_bruto_{gd,mini_batch,sgd}`, `10_dimensao_mini_batch_{por_epoca,por_atualizacao}`, `11_inicializacao_{gd,mini_batch,sgd}`, `12_decaimento_{vista_completa,zoom_no_patamar}`, `13_comparacao_{por_epoca,por_atualizacao,por_tempo}` |
-| `scatter_plots/` | gráfico de dispersão | `03_correlacao_pe_at` … `03_correlacao_pe_rh`, `15_observado_vs_previsto_teste`, `16_residuos_vs_previsao` |
+| `scatter_plots/` | gráfico de dispersão | `03_correlacao_pe_at` … `03_correlacao_pe_rh`, `10_dimensao_mini_batch_multiplos_minimos` (ilustração com dados simulados, não gerada pelo script), `15_observado_vs_previsto_teste`, `16_residuos_vs_previsao` |

@@ -50,6 +50,7 @@
    - [Síntese da implementação](#síntese-da-implementação)
 10. [Taxa de aprendizagem](#taxa-de-aprendizagem)
 11. [Dimensão do mini-batch](#dimensão-do-mini-batch)
+    - [Curiosidade: o tamanho do lote quando há vários mínimos](#curiosidade-o-tamanho-do-lote-quando-há-vários-mínimos)
 12. [Inicialização](#inicialização)
 13. [Decaimento da taxa de aprendizagem](#decaimento-da-taxa-de-aprendizagem)
 14. [Comparação experimental](#comparação-experimental)
@@ -131,7 +132,7 @@ Durante o processo de validação, identificámos **41 linhas duplicadas**, corr
 
 Optámos por **não remover as observações duplicadas**, uma vez que, de acordo com o enunciado, a sua remoção altera as médias e os desvios-padrão em menos de 0,03. Esta variação é considerada pouco significativa, pelo que a manutenção de todas as observações não compromete de forma relevante os resultados da análise.
 
-Fontes: [enunciado](documents/enunciado_trabalho_computacional.pdf), secção 2; dados [[5]](#referências).
+Fontes: [enunciado](documents/enunciado_trabalho_computacional.pdf), secção 2; dados [[6]](#referências).
 
 ### Análise das estatísticas descritivas
 
@@ -879,7 +880,36 @@ Por tempo, a ordem muda. Uma atualização custa quase o mesmo com B = 1, 8 ou 3
 
 Lotes maiores reduzem o ruído: o desvio-padrão do RMSE de validação entre as 5 sementes desce de 0,021 com B = 1 para 0,0005 com B = 128, e o GD é determinista. Com B = 32 e B = 128, o treino termina as 100 épocas com um J mais baixo do que o do SGD, em menos tempo e com menos variação entre sementes.
 
-Fontes: [enunciado](documents/enunciado_trabalho_computacional.pdf), secção 6.2; Aggarwal [[1]](#referências), secção 4.5.2.
+### Curiosidade: o tamanho do lote quando há vários mínimos
+
+Como vimos acima, o gradiente de um lote é, em média, igual ao gradiente completo, mas cada lote tem um erro aleatório, que diminui à medida que B aumenta e desaparece no GD, que usa o treino inteiro. No nosso problema, J é estritamente convexa e tem um único mínimo, θ\*: o tamanho do lote muda a velocidade e a oscilação do treino, mas todos os lotes se aproximam do mesmo ponto.
+
+Em problemas não convexos, como o treino de redes neuronais, a função de custo pode ter vários vales, cada um com o seu mínimo. Aí, o ruído dos lotes pequenos ganha outro papel: empurra θ numa direção diferente a cada passo e pode tirá-lo de um vale pouco profundo, para continuar a descer noutro. Com lotes grandes, o gradiente é quase exato e o método comporta-se como o GD: desce até ao fundo do vale onde começou e fica lá, mesmo que haja mínimos mais baixos noutros vales.
+
+A figura ilustra esta ideia com dados simulados: não é um resultado deste trabalho, nem foi gerada pelo script.
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="figures/scatter_plots/10_dimensao_mini_batch_multiplos_minimos.png" alt="Dimensão do mini-batch: MSE final por tamanho do lote, com vários mínimos (dados simulados)" width="100%">
+    </td>
+  </tr>
+</table>
+
+**Como ler a figura.**
+
+- **Paisagem de perda.** O quadro no canto superior esquerdo mostra uma função de custo com uma só variável e vários vales, com as cores do gráfico principal: o ponto verde está no mínimo global, o mais baixo de todos, e os outros estão em mínimos locais, mais altos.
+- **Pontos.** Cada ponto é uma execução simulada do treino, com 14 execuções por tamanho de lote. A altura é o MSE final, e a cor indica o mínimo onde a execução parou.
+- **Linhas horizontais.** Marcam o MSE de cada mínimo: 10 no global (a tracejado) e 11,5, 14,5, 16 e 18,5 nos quatro mínimos locais (a pontilhado).
+- **Zonas e rótulos em baixo.** Indicam até que tamanho de lote cada mínimo ainda é alcançado: o global só com B < 150 (a zona verde), o 2.º mínimo com B < 672, o 3.º com B < 1224 e o 4.º com B < 2000. O 5.º, o mais alto, aparece em todos os tamanhos.
+- **Curva cinzenta.** É o MSE médio esperado para cada tamanho de lote. Sobe de cerca de 12, com os lotes mais pequenos, para cerca de 18, com B = 2000: quanto menor o ruído, mais execuções ficam no primeiro vale que encontram.
+- **Eixo horizontal.** Está em escala n log n: os valores marcados (16, 373, 672, …, 2000) ficam igualmente espaçados em n log n, e não em n. Em relação a uma escala linear, a zona dos lotes pequenos fica mais apertada.
+
+**No nosso problema.** J tem um só vale, por isso não há mínimos locais onde ficar preso. Na tabela acima, os lotes de 1 a 128 terminam todos com J entre 10,28 e 10,43, junto de J(θ\*) = 10,2788; as diferenças vêm sobretudo da oscilação à volta do mesmo mínimo, que é maior com lotes pequenos. O J de 13 850,68 do GD também não é outro mínimo: com η = 0,01, o GD fez só 100 atualizações em 100 épocas e ainda não tinha chegado ao fundo. Aqui, o ruído dos lotes pequenos é só um custo, que se vê na variação entre sementes: o desvio-padrão do RMSE de validação é de 0,021 MW com B = 1 e de 0,0005 MW com B = 128.
+
+Em redes neuronais, o mesmo ruído pode ser uma vantagem. Keskar et al. [[3]](#referências) observaram que o treino com lotes grandes tende a parar em mínimos estreitos, que dão piores resultados em dados novos, e que o ruído dos lotes pequenos ajuda a sair desses vales e a chegar a mínimos mais largos. A figura mostra a ideia de forma simplificada: nesse estudo, os dois tipos de lote chegavam a resultados parecidos no treino, e a diferença aparecia nos dados de teste.
+
+Fontes: [enunciado](documents/enunciado_trabalho_computacional.pdf), secção 6.2; Aggarwal [[1]](#referências), secção 4.5.2; Keskar et al. [[3]](#referências).
 
 ## Inicialização
 
@@ -1142,7 +1172,7 @@ Fontes: [enunciado](documents/enunciado_trabalho_computacional.pdf), secção 8.
 
 ## Integração e validação
 
-O script [`projeto_gd_ccpp.py`](projeto_gd_ccpp.py) corre do início ao fim sem alterações manuais e sem erros, a partir de qualquer pasta, como descrito em [Como Executar o Projeto](#como-executar-o-projeto). Mostra as tabelas na consola e guarda as 43 figuras em `figures/`, organizadas por tipo de gráfico. Uma execução completa demorou cerca de 90 s, com Python 3.9.6, NumPy 2.0.2, pandas 2.3.3 e matplotlib 3.9.4. O tempo foi medido sem janelas, com `MPLBACKEND=Agg python projeto_gd_ccpp.py`: com o modo interativo do matplotlib, cada figura abre numa janela e o script só avança quando essa janela é fechada.
+O script [`projeto_gd_ccpp.py`](projeto_gd_ccpp.py) corre do início ao fim sem alterações manuais e sem erros, a partir de qualquer pasta, como descrito em [Como Executar o Projeto](#como-executar-o-projeto). Mostra as tabelas na consola e guarda as 43 figuras em `figures/`, organizadas por tipo de gráfico. A ilustração da [curiosidade sobre o mini-batch](#curiosidade-o-tamanho-do-lote-quando-há-vários-mínimos), com dados simulados, é a única figura da pasta que o script não gera. Uma execução completa demorou cerca de 90 s, com Python 3.9.6, NumPy 2.0.2, pandas 2.3.3 e matplotlib 3.9.4. O tempo foi medido sem janelas, com `MPLBACKEND=Agg python projeto_gd_ccpp.py`: com o modo interativo do matplotlib, cada figura abre numa janela e o script só avança quando essa janela é fechada.
 
 **Reprodutibilidade.**
 
@@ -1184,7 +1214,8 @@ O trabalho foi dividido em três partes: dados, teoria e implementação (Artur)
 
 1. **Aggarwal, C. C.** (2020). *Linear Algebra and Optimization for Machine Learning*. Springer. Livro de referência da unidade curricular, usado sobretudo nos capítulos de álgebra linear, valores próprios e otimização.
 2. **Bishop, C. M.** (2006). *Pattern Recognition and Machine Learning*. Springer. Capítulo 3, sobre modelos de regressão linear.
-3. [Silva, L.](https://www.isel.pt/docentes/luis-manuel-ferreira-da-silva) (2026). *Métodos Matemáticos em Inteligência Artificial*: slides das aulas. ISEL, Departamento de Matemática.
-4. [Silva, L.](https://www.isel.pt/docentes/luis-manuel-ferreira-da-silva) (2026). *Fichas de exercícios de Métodos Matemáticos em Inteligência Artificial*. ISEL, Departamento de Matemática.
-5. **Tüfekci, P. e Kaya, H.** (2014). *Combined Cycle Power Plant* [conjunto de dados]. UCI Machine Learning Repository. Disponível em <https://doi.org/10.24432/C5002N>.
-6. **Tüfekci, P.** (2014). Prediction of full load electrical power output of a base load operated combined cycle power plant using machine learning methods. *International Journal of Electrical Power & Energy Systems*, 60, 126-140.
+3. **Keskar, N. S., Mudigere, D., Nocedal, J., Smelyanskiy, M. e Tang, P. T. P.** (2017). On large-batch training for deep learning: generalization gap and sharp minima. *International Conference on Learning Representations (ICLR)*. Disponível em <https://arxiv.org/abs/1609.04836>.
+4. [Silva, L.](https://www.isel.pt/docentes/luis-manuel-ferreira-da-silva) (2026). *Métodos Matemáticos em Inteligência Artificial*: slides das aulas. ISEL, Departamento de Matemática.
+5. [Silva, L.](https://www.isel.pt/docentes/luis-manuel-ferreira-da-silva) (2026). *Fichas de exercícios de Métodos Matemáticos em Inteligência Artificial*. ISEL, Departamento de Matemática.
+6. **Tüfekci, P. e Kaya, H.** (2014). *Combined Cycle Power Plant* [conjunto de dados]. UCI Machine Learning Repository. Disponível em <https://doi.org/10.24432/C5002N>.
+7. **Tüfekci, P.** (2014). Prediction of full load electrical power output of a base load operated combined cycle power plant using machine learning methods. *International Journal of Electrical Power & Energy Systems*, 60, 126-140.
