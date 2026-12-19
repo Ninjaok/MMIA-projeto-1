@@ -1148,22 +1148,6 @@ O script [`projeto_gd_ccpp.py`](projeto_gd_ccpp.py) corre do início ao fim sem 
 - As experiências aleatórias usam as sementes 0, 1, 2, 3 e 4 (`SEMENTES`), que fixam a ordem dos exemplos em cada época. Os pontos de partida aleatórios são gerados com a semente 0.
 - As métricas, os valores de J e os θ finais repetem-se entre execuções. Só mudam os tempos e, de máquina para máquina, os erros de arredondamento, muito abaixo das casas decimais apresentadas.
 
-**Estrutura dos ficheiros.**
-
-| Caminho | Conteúdo |
-| --- | --- |
-| [`projeto_gd_ccpp.py`](projeto_gd_ccpp.py) | todo o código, em células `# %%` com os nomes das secções deste README |
-| [`requirements.txt`](requirements.txt) | dependências: NumPy, pandas e matplotlib |
-| [`data/`](data) | o dataset (`dados_ccpp.csv`), a descrição da UCI (`descricao_uci.txt`) e tabelas auxiliares exportadas (`exports/`) |
-| [`documents/formulas.md`](documents/formulas.md) | catálogo das fórmulas F01 a F39 |
-| [`documents/calculos.md`](documents/calculos.md) | contas numéricas, passo a passo |
-| [`documents/fundamentacao_derivacao.md`](documents/fundamentacao_derivacao.md) | provas da fundamentação teórica |
-| [`documents/padronizacao_derivacao.md`](documents/padronizacao_derivacao.md) | provas da padronização |
-| [`documents/enunciado_trabalho_computacional.pdf`](documents/enunciado_trabalho_computacional.pdf) | enunciado do trabalho |
-| [`figures/`](figures) | figuras geradas pelo script, por tipo de gráfico, e o guia de estilo [`temas_graficos.md`](figures/temas_graficos.md) |
-
-Fontes: [enunciado](documents/enunciado_trabalho_computacional.pdf), secção 9.
-
 ## Conclusão
 
 O problema tem uma solução única. A Hessiana (1/N)X̃ᵀX̃ tem todos os valores próprios positivos, o menor igual a 0,1021, por isso J é estritamente convexa e θ\* é o único mínimo. Obtida por QR, sem inverter X̃ᵀX̃, a referência tem RMSE de 4,53 MW no treino e de 4,74 MW na validação. As três inicializações levaram o GD ao mesmo ponto, a 0,013 de θ\*; a mais afastada precisou de mais 30 épocas, como a recursão do erro prevê.
