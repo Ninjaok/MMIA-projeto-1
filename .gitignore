@@ -1,13 +1,16 @@
-# Ambiente virtual
+# Virtual environment
 .venv/
 
 # Python
 __pycache__/
 *.pyc
 
-# Notebooks: o código vive em projeto_gd_ccpp.py
+# Notebooks: the code lives in gd_ccpp.py
 *.ipynb
 .ipynb_checkpoints/
 
 # macOS
 .DS_Store
+
+# Personal notes of the presentation
+minha_parte_slides_10_16.md
