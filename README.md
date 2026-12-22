@@ -40,6 +40,7 @@
    - [Fórmulas da Hessiana e do condicionamento](#fórmulas-da-hessiana-e-do-condicionamento)
    - [Valores próprios da Hessiana e número de condição](#valores-próprios-da-hessiana-e-número-de-condição)
    - [Visualização de J em ℝ³](#visualização-de-j-em-ℝ³)
+   - [Conclusões da solução de referência e do condicionamento](#conclusões-da-solução-de-referência-e-do-condicionamento)
 9. [Implementação de GD, SGD e mini-batch](#implementação-de-gd-sgd-e-mini-batch)
    - [Cortes de J no ponto de partida θ = 0](#cortes-de-j-no-ponto-de-partida-θ--0)
    - [Primeiro teste do gradiente descendente (lote completo)](#primeiro-teste-do-gradiente-descendente-lote-completo)
@@ -59,6 +60,7 @@
 17. [Conclusão](#conclusão)
 18. [Plano de Trabalho](#plano-de-trabalho)
 19. [Referências](#referências)
+20. [Licença](#licença)
 
 ## Elementos da Equipa
 
@@ -1221,3 +1223,12 @@ O trabalho foi dividido em três partes: dados, teoria e implementação (Artur)
 5. [Silva, L.](https://www.isel.pt/docentes/luis-manuel-ferreira-da-silva) (2026). *Fichas de exercícios de Métodos Matemáticos em Inteligência Artificial*. ISEL, Departamento de Matemática.
 6. **Tüfekci, P. e Kaya, H.** (2014). *Combined Cycle Power Plant* [conjunto de dados]. UCI Machine Learning Repository. Disponível em <https://doi.org/10.24432/C5002N>.
 7. **Tüfekci, P.** (2014). Prediction of full load electrical power output of a base load operated combined cycle power plant using machine learning methods. *International Journal of Electrical Power & Energy Systems*, 60, 126-140.
+
+## Licença
+
+O código, os textos, as figuras, os relatórios e a apresentação deste projeto estão sob a [licença MIT](LICENSE): podem ser usados, modificados e distribuídos, inclusive para fins comerciais, desde que se mantenha o aviso de autoria.
+
+A licença MIT não abrange os materiais de terceiros incluídos no repositório:
+
+- **Dados CCPP** (`data/dados_ccpp.csv`, `data/descricao_uci.txt` e os dados derivados em `data/exports/`): conjunto de dados de Tüfekci e Kaya, distribuído pelo [UCI Machine Learning Repository](https://doi.org/10.24432/C5002N) sob a licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). O CSV foi obtido a partir da primeira folha do ficheiro original.
+- **Logótipo do ISEL** (`documents/logo/logo_isel.png`, também quando surge noutros documentos) e **enunciado do trabalho** (`documents/enunciado_trabalho_computacional.pdf`): pertencem aos respetivos titulares.
