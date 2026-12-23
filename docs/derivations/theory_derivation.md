@@ -2,7 +2,7 @@
 
 [Português](theory_derivation.pt.md)
 
-This document holds the full proofs of the section [Theoretical background](../README.md#theoretical-background) of the README. It answers the five items of section 3.1 of the assignment:
+This document holds the full proofs of the section [Theoretical background](../../README.md#theoretical-background) of the README. It answers the five items of section 3.1 of the assignment:
 1. $\nabla_w J(w,b)$ and $\partial J/\partial b$ → section 2; 2. $\nabla J(\theta)$ in matrix form → sections 3 and 4;
 3. the Hessian $\nabla^2 J(\theta)$ → section 5;
 4. convexity, strict convexity and uniqueness of the minimiser → section 6;
@@ -578,4 +578,4 @@ Let $`d = \theta - \theta^*`$ and $H = V\Lambda V^\top$ (P14), with $c = V^\top 
 | $\mathrm{rank}(\tilde X) = p+1$ ⇒ $H$ positive definite ⇒ unique minimiser | 4 | T19, T20 |
 | Local minimum = global minimum; $`\nabla J = H(\theta - \theta^*)`$; $`\lVert\theta - \theta^*\rVert \le \lVert\nabla J\rVert/\lambda_{\min}`$ | 5 | T21 to T23 |
 
-Sources: [assignment](assignment.md), section 3.1; Aggarwal [[1]](../README.md#references), sections 3.3.8 (positive semidefinite matrices), 4.3 (convex functions) and 4.6.2 (matrix calculus identities); Bishop [[2]](../README.md#references), section 3.1.1.
+Sources: [assignment](../assignment/assignment.md), section 3.1; Aggarwal [[1]](../../README.md#references), sections 3.3.8 (positive semidefinite matrices), 4.3 (convex functions) and 4.6.2 (matrix calculus identities); Bishop [[2]](../../README.md#references), section 3.1.1.

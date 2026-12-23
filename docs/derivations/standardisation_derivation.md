@@ -2,7 +2,7 @@
 
 [Português](standardisation_derivation.pt.md)
 
-This document holds the mathematical construction of the section [Standardisation and matrix X̃](../README.md#standardisation-and-matrix-x̃) of the README: why we standardised, what standardisation does, the proofs of its properties and the effect on gradient descent. Each transformation has a number (**T1, T2, …**) and three parts:
+This document holds the mathematical construction of the section [Standardisation and matrix X̃](../../README.md#standardisation-and-matrix-x̃) of the README: why we standardised, what standardisation does, the proofs of its properties and the effect on gradient descent. Each transformation has a number (**T1, T2, …**) and three parts:
 
 > **Before** → **After** · **Why** (the rule or property used, with the number **P** of the table in section 0)
 
@@ -436,7 +436,7 @@ The eigenvalues of $R$ are 0.1021, 0.5555, 0.9069 and 2.4354 (sum 4.0, as predic
 
 ### What this means for gradient descent
 
-In [Implementation of GD, SGD and mini-batch](../README.md#implementation-of-gd-sgd-and-mini-batch) we showed that, in GD, the error in each eigendirection evolves as $`c_{k+1,\,j} = (1 - \eta\lambda_j)\, c_{k,\,j}`$, and that $\eta < 2/\lambda_{\max}$ is needed not to diverge.
+In [Implementation of GD, SGD and mini-batch](../../README.md#implementation-of-gd-sgd-and-mini-batch) we showed that, in GD, the error in each eigendirection evolves as $`c_{k+1,\,j} = (1 - \eta\lambda_j)\, c_{k,\,j}`$, and that $\eta < 2/\lambda_{\max}$ is needed not to diverge.
 
 - **Raw data.** $\lambda_{\max} \approx 10^6$ forces $\eta < 1.93 \times 10^{-6}$. With that $\eta$, the flattest direction ($\lambda_{\min} = 2.35 \times 10^{-5}$) shrinks per step by a factor $1 - \eta\lambda_{\min} \approx 1 - 4.5 \times 10^{-11}$, in practice 1: GD does not move in that direction.
 - **Standardised data.** $\eta$ can go up to 0.82, and the slowest direction shrinks by a factor $1 - \eta\lambda_{\min}$ which, with $\eta = 0.5$, is $0.949$ per step. Reducing the error by $10^{6}$ in that direction takes about $\ln(10^{-6}) / \ln(1 - 1/\kappa) \approx 322$ iterations (with $\eta = 1/\lambda_{\max}$).
@@ -459,4 +459,4 @@ In [Implementation of GD, SGD and mini-batch](../README.md#implementation-of-gd-
 | With standardised data, $`H = \begin{bmatrix} 1 & 0 \\ 0 & R \end{bmatrix}`$: $b$ decouples from the weights | T11 to T14 |
 | $\kappa$ goes from $4.41 \times 10^{10}$ to 23.84, and the limit of $\eta$ from $1.93 \times 10^{-6}$ to 0.82 | T15 and section 9 |
 
-Sources: [assignment](assignment.md), sections 2 and 5.3; Aggarwal [[1]](../README.md#references), sections 2.9 (ill-conditioned matrices) and 4.5.5; [`theory_derivation.md`](theory_derivation.md) (gradient and Hessian of $J$).
+Sources: [assignment](../assignment/assignment.md), sections 2 and 5.3; Aggarwal [[1]](../../README.md#references), sections 2.9 (ill-conditioned matrices) and 4.5.5; [`theory_derivation.md`](theory_derivation.md) (gradient and Hessian of $J$).

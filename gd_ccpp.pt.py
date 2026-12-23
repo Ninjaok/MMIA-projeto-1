@@ -18,10 +18,10 @@ Como executar (a partir de qualquer pasta):
 O ficheiro está dividido em células "# %%": no VS Code ou no Spyder cada célula
 pode ser executada à parte, como num notebook. Os títulos das células seguem as
 secções do README.pt.md, onde estão a explicação e as conclusões de cada resultado.
-As fórmulas citadas nos comentários (F01, F02, …) estão em docs/formulas.pt.md.
+As fórmulas citadas nos comentários (F01, F02, …) estão em docs/formulas/formulas.pt.md.
 
 O script lê data/ccpp.csv, mostra as tabelas na consola e guarda as figuras
-em figures_pt/<tipo de gráfico>/. A divisão em treino, validação e teste usa a
+em docs/figures/pt/<tipo de gráfico>/. A divisão em treino, validação e teste usa a
 semente 42 e as experiências aleatórias usam as sementes 0 a 4 (SEMENTES).
 Uma execução completa demora cerca de um minuto e meio (depende da máquina).
 """
@@ -29,6 +29,7 @@ Uma execução completa demora cerca de um minuto e meio (depende da máquina).
 
 # %% Configuração: pastas do projeto e funções auxiliares das figuras
 import os
+import sys
 
 # Pasta onde está este ficheiro: os dados são lidos de data/ relativo a ela,
 # por isso o script corre a partir de qualquer pasta.
@@ -38,8 +39,8 @@ CAMINHO_DOS_DADOS = os.path.join(PASTA_DO_PROJETO, "data", "ccpp.csv")
 print("Pasta do projeto:", PASTA_DO_PROJETO)
 print("Ficheiro de dados:", CAMINHO_DOS_DADOS)
 
-# Todas as figuras são guardadas em figures_pt/<tipo de gráfico>/ (PNG) antes de serem mostradas.
-PASTA_FIGURAS = os.path.join(PASTA_DO_PROJETO, "figures_pt")
+# Todas as figuras são guardadas em docs/figures/pt/<tipo de gráfico>/ (PNG) antes de serem mostradas.
+PASTA_FIGURAS = os.path.join(PASTA_DO_PROJETO, "docs", "figures", "pt")
 os.makedirs(PASTA_FIGURAS, exist_ok=True)
 
 
@@ -98,6 +99,13 @@ import pandas as pd
 import matplotlib.colors
 import matplotlib.pyplot as plt
 
+# Tema comum dos gráficos, guardado junto das figuras.
+sys.path.insert(0, os.path.join(PASTA_DO_PROJETO, "docs", "figures"))
+from plot_theme import VARIABLE_COLORS as CORES_VARIAVEIS
+from plot_theme import SERIES_COLORS as CORES_SERIES
+from plot_theme import ALGORITHM_COLORS as CORES_ALGORITMOS
+from plot_theme import CORRELATION_COLORS as CORES_CORRELACAO
+
 
 df = pd.read_csv(CAMINHO_DOS_DADOS)
 
@@ -146,19 +154,12 @@ print(exploratoria)
 # Um boxplot por variável, com as estatísticas descritivas por baixo do gráfico.
 # Bigodes pela regra de Tukey (1,5·IQR); os pontos fora deles são os outliers.
 # O fundo de cada boxplot mostra a distribuição, no lugar dos histogramas.
-CORES_VARIAVEIS = {"AT": "#e09b00",   # amarelo
-                   "V": "#e4572e",    # laranja avermelhado
-                   "AP": "#9467bd",   # roxo médio
-                   "RH": "#257de0",   # azul
-                   "PE": "#008a17"}   # verde
 UNIDADES = {"AT": "°C", "V": "cm Hg", "AP": "mbar", "RH": "%", "PE": "MW"}
 NOMES_VARIAVEIS = {"AT": "Temperatura ambiente", "V": "Vácuo de exaustão",
                    "AP": "Pressão ambiente", "RH": "Humidade relativa",
                    "PE": "Produção líquida de energia elétrica"}
 
-# Tema comum dos gráficos de linhas, superfícies e dispersão (ver docs/plot_theme.pt.md).
-CORES_SERIES = ["#257de0", "#e4572e", "#008a17", "#9467bd", "#e09b00", "#666666"]
-CORES_ALGORITMOS = {"GD": "#257de0", "Mini-batch": "#008a17", "SGD": "#e4572e"}
+# Tema comum dos gráficos de linhas, superfícies e dispersão (ver docs/figures/plot_theme.md).
 
 
 def aplicar_tema(eixo, titulo=None, rotulo_x=None, rotulo_y=None, grelha="both", legenda=True,
@@ -339,9 +340,6 @@ from matplotlib.offsetbox import TextArea
 from mpl_toolkits.axes_grid1 import make_axes_locatable
 
 # Escala de cores de −1 a +1, a passar pelo amarelo no 0.
-CORES_CORRELACAO = ["#f52b2b",   # -1: vermelho
-                    "#fffa96",   #  0: amarelo claro
-                    "#008a17"]   # +1: verde
 mapa_correlacao = matplotlib.colors.LinearSegmentedColormap.from_list("correlacao", CORES_CORRELACAO)
 
 nomes_corr = list(matriz_corr.columns)
@@ -658,7 +656,7 @@ print(y_train_np[:3])
 
 # %% Fundamentação teórica
 # Esta parte do README não tem código: deduz o gradiente e a Hessiana de J e mostra que
-# J é estritamente convexa. As provas estão em docs/theory_derivation.pt.md.
+# J é estritamente convexa. As provas estão em docs/derivations/theory_derivation.pt.md.
 
 
 # %% Solução de referência θ*

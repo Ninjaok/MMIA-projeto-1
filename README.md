@@ -84,7 +84,7 @@ The [MMIA-projeto-1](https://github.com/Ninjaok/MMIA-projeto-1) project presents
 
 ## How to Run
 
-The project runs locally, without Google Colab or Jupyter. All the code is in [`gd_ccpp.py`](gd_ccpp.py), split into `# %%` cells that can also be run one by one in VS Code or Spyder. The notes and conclusions of each section start at the [Introduction](#introduction). The assignment is in [`docs/assignment.md`](docs/assignment.md) ([original PDF](docs/assignment.pdf), in Portuguese).
+The project runs locally, without Google Colab or Jupyter. All the code is in [`gd_ccpp.py`](gd_ccpp.py), split into `# %%` cells that can also be run one by one in VS Code or Spyder. The notes and conclusions of each section start at the [Introduction](#introduction). The assignment is in [`docs/assignment/assignment.md`](docs/assignment/assignment.md) ([original PDF](docs/assignment/assignment.pdf), in Portuguese).
 
 **Requirements:** Python 3.9 or later, with `numpy`, `pandas` and `matplotlib` (see [`requirements.txt`](requirements.txt)).
 
@@ -125,7 +125,7 @@ pip install -r requirements.txt
 python gd_ccpp.py
 ```
 
-The Portuguese version of the script, [`gd_ccpp.pt.py`](gd_ccpp.pt.py), does the same calculations and writes the figures with Portuguese labels to `figures_pt/`.
+The Portuguese version of the script, [`gd_ccpp.pt.py`](gd_ccpp.pt.py), does the same calculations and writes the figures with Portuguese labels to `docs/figures/pt/`.
 
 ## Goal
 
@@ -138,9 +138,12 @@ It also aims to assess the influence of the hyperparameters on the learning proc
 ```text
 MMIA-projeto-1/
 ├── data/              CCPP dataset (CSV), UCI description and exports
-├── docs/              assignment, formulas, calculations, derivations and plot theme
-├── figures/           figures with English labels, by kind of plot
-├── figures_pt/        figures with Portuguese labels
+├── docs/
+│   ├── assignment/    assignment (Markdown and PDF)
+│   ├── derivations/   theory and standardisation derivations
+│   ├── figures/       figures (en, pt) and the plot theme
+│   ├── formulas/      formula catalogue and calculations
+│   └── logo/          images of the README header
 ├── presentation/      slides (PowerPoint)
 ├── reports/           full and summary reports (PDF)
 ├── gd_ccpp.py         code of the project
@@ -148,11 +151,11 @@ MMIA-projeto-1/
 └── requirements.txt
 ```
 
-The figure style is described in [`docs/plot_theme.md`](docs/plot_theme.md).
+The figure style is described in [`docs/figures/plot_theme.md`](docs/figures/plot_theme.md). The colours are in [`plot_theme.py`](docs/figures/plot_theme.py), shared by both scripts.
 
 ## Introduction
 
-The formulas of the report are gathered in [`docs/formulas.md`](docs/formulas.md), each with an identifier (F01, F02, …). In the text, each formula is written in full, followed by its identifier, which links to the entry in the catalogue. The numerical calculations, step by step, are in [`docs/calculations.md`](docs/calculations.md).
+The formulas of the report are gathered in [`docs/formulas/formulas.md`](docs/formulas/formulas.md), each with an identifier (F01, F02, …). In the text, each formula is written in full, followed by its identifier, which links to the entry in the catalogue. The numerical calculations, step by step, are in [`docs/formulas/calculations.md`](docs/formulas/calculations.md).
 
 ### Dataset preparation and validation
 
@@ -162,7 +165,7 @@ During validation we found **41 duplicated rows**, about **0.43% of the observat
 
 We decided **not to remove the duplicated observations**, since, according to the assignment, removing them changes the means and standard deviations by less than 0.03. This variation is negligible, so keeping every observation does not meaningfully affect the results.
 
-Sources: [assignment](docs/assignment.md), section 2; data [[6]](#references).
+Sources: [assignment](docs/assignment/assignment.md), section 2; data [[6]](#references).
 
 ### Analysis of the descriptive statistics
 
@@ -171,23 +174,23 @@ We compute the descriptive statistics, the distributions of the 5 variables and 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures/boxplots/01_boxplot_ap.png" alt="Boxplot of AP (ambient pressure, mbar) with the distribution behind, the mean, the median, the outliers and the descriptive statistics" width="100%">
+      <img src="docs/figures/en/boxplots/01_boxplot_ap.png" alt="Boxplot of AP (ambient pressure, mbar) with the distribution behind, the mean, the median, the outliers and the descriptive statistics" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures/boxplots/01_boxplot_at.png" alt="Boxplot of AT (ambient temperature, °C) with the distribution behind, the mean, the median, the outliers and the descriptive statistics" width="100%">
+      <img src="docs/figures/en/boxplots/01_boxplot_at.png" alt="Boxplot of AT (ambient temperature, °C) with the distribution behind, the mean, the median, the outliers and the descriptive statistics" width="100%">
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures/boxplots/01_boxplot_v.png" alt="Boxplot of V (exhaust vacuum, cm Hg) with the distribution behind, the mean, the median, the outliers and the descriptive statistics" width="100%">
+      <img src="docs/figures/en/boxplots/01_boxplot_v.png" alt="Boxplot of V (exhaust vacuum, cm Hg) with the distribution behind, the mean, the median, the outliers and the descriptive statistics" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures/boxplots/01_boxplot_rh.png" alt="Boxplot of RH (relative humidity, %) with the distribution behind, the mean, the median, the outliers and the descriptive statistics" width="100%">
+      <img src="docs/figures/en/boxplots/01_boxplot_rh.png" alt="Boxplot of RH (relative humidity, %) with the distribution behind, the mean, the median, the outliers and the descriptive statistics" width="100%">
     </td>
   </tr>
 <tr>
   <td colspan="2" align="center" valign="top">
-    <img src="figures/boxplots/01_boxplot_pe.png" alt="Boxplot of PE (net electrical energy output, MW) with the distribution behind, the mean, the median, the outliers and the descriptive statistics" width="50%">
+    <img src="docs/figures/en/boxplots/01_boxplot_pe.png" alt="Boxplot of PE (net electrical energy output, MW) with the distribution behind, the mean, the median, the outliers and the descriptive statistics" width="50%">
   </td>
 </tr>
 </table>
@@ -219,14 +222,14 @@ We measure the linear relation between each pair of variables with the Pearson c
 r_{xy} = \frac{\sum_i (x_i - \bar x)(y_i - \bar y)}{\sqrt{\sum_i (x_i - \bar x)^2}\,\sqrt{\sum_i (y_i - \bar y)^2}}, \qquad -1 \le r_{xy} \le 1.
 ```
 
-> Formula **[F01](docs/formulas.md#F01)**: Pearson correlation coefficient.
+> Formula **[F01](docs/formulas/formulas.md#F01)**: Pearson correlation coefficient.
 
 Close to 1, both variables rise together; close to −1, when one rises the other falls; close to 0, there is no linear relation. The correlation matrix of the five variables, computed over the 9568 observations, is:
 
 <table>
   <tr>
     <td align="center">
-      <img src="figures/heatmaps/02_correlation_matrix.png" alt="Heat map of the Pearson correlations between AT, V, AP, RH and PE, showing only the pairs below the diagonal" width="100%">
+      <img src="docs/figures/en/heatmaps/02_correlation_matrix.png" alt="Heat map of the Pearson correlations between AT, V, AP, RH and PE, showing only the pairs below the diagonal" width="100%">
     </td>
   </tr>
 </table>
@@ -240,18 +243,18 @@ The table classifies the correlation of each explanatory variable with PE. The s
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures/scatter_plots/03_correlation_pe_at.png" alt="Scatter of PE against AT, with the least squares line and the 95% prediction band" width="100%">
+      <img src="docs/figures/en/scatter_plots/03_correlation_pe_at.png" alt="Scatter of PE against AT, with the least squares line and the 95% prediction band" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures/scatter_plots/03_correlation_pe_v.png" alt="Scatter of PE against V, with the least squares line and the 95% prediction band" width="100%">
+      <img src="docs/figures/en/scatter_plots/03_correlation_pe_v.png" alt="Scatter of PE against V, with the least squares line and the 95% prediction band" width="100%">
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures/scatter_plots/03_correlation_pe_ap.png" alt="Scatter of PE against AP, with the least squares line and the 95% prediction band" width="100%">
+      <img src="docs/figures/en/scatter_plots/03_correlation_pe_ap.png" alt="Scatter of PE against AP, with the least squares line and the 95% prediction band" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures/scatter_plots/03_correlation_pe_rh.png" alt="Scatter of PE against RH, with the least squares line and the 95% prediction band" width="100%">
+      <img src="docs/figures/en/scatter_plots/03_correlation_pe_rh.png" alt="Scatter of PE against RH, with the least squares line and the 95% prediction band" width="100%">
     </td>
   </tr>
 </table>
@@ -262,7 +265,7 @@ Each plot shows the cloud of points of PE against one explanatory variable, the 
 \hat y(x) \pm t_{0.975;\,n-2}\; s\, \sqrt{1 + \frac{1}{n} + \frac{(x - \bar x)^2}{S_{xx}}}, \qquad s = \sqrt{\frac{\sum_i (y_i - \hat y_i)^2}{n - 2}}, \qquad S_{xx} = \sum_i (x_i - \bar x)^2,
 ```
 
-> Formula **[F02](docs/formulas.md#F02)**: 95% prediction band.
+> Formula **[F02](docs/formulas/formulas.md#F02)**: 95% prediction band.
 
 with $`t_{0.975;\,n-2} \approx 1.96`$, because $n = 9568$. The term $1$ inside the root is the noise of each observation; the other two are the uncertainty of the line itself.
 
@@ -284,7 +287,7 @@ with $`t_{0.975;\,n-2} \approx 1.96`$, because $n = 9568$. The term $1$ inside t
 
 The classification uses the limits |r| ≥ 0.7 (strong) and 0.3 ≤ |r| < 0.7 (moderate), a convention chosen by us.
 
-Sources: [assignment](docs/assignment.md), section 5.1; Aggarwal [[1]](#references), section 4.5.5.
+Sources: [assignment](docs/assignment/assignment.md), section 5.1; Aggarwal [[1]](#references), section 4.5.5.
 
 ### Dataset split
 
@@ -294,20 +297,20 @@ The 9568 observations were shuffled with `np.random.default_rng(42).permutation`
 n_{\text{train}} = \mathrm{round}(0.70\, n) = 6698, \qquad n_{\text{val}} = \mathrm{round}(0.15\, n) = 1435, \qquad n_{\text{test}} = n - n_{\text{train}} - n_{\text{val}} = 1435.
 ```
 
-> Formula **[F03](docs/formulas.md#F03)**: Sizes of the training, validation and test sets.
+> Formula **[F03](docs/formulas/formulas.md#F03)**: Sizes of the training, validation and test sets.
 
 <table>
   <tr>
     <td colspan="2" align="center" valign="top">
-      <img src="figures/boxplots/04_combined_boxplot_1_train.png" alt="Boxplots and violins of the five standardised variables in the training set" width="80%">
+      <img src="docs/figures/en/boxplots/04_combined_boxplot_1_train.png" alt="Boxplots and violins of the five standardised variables in the training set" width="80%">
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures/boxplots/04_combined_boxplot_2_validation.png" alt="Boxplots and violins of the five standardised variables in the validation set" width="100%">
+      <img src="docs/figures/en/boxplots/04_combined_boxplot_2_validation.png" alt="Boxplots and violins of the five standardised variables in the validation set" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures/boxplots/04_combined_boxplot_3_test.png" alt="Boxplots and violins of the five standardised variables in the test set" width="100%">
+      <img src="docs/figures/en/boxplots/04_combined_boxplot_3_test.png" alt="Boxplots and violins of the five standardised variables in the test set" width="100%">
     </td>
   </tr>
 </table>
@@ -326,7 +329,7 @@ Each plot shows the five variables of one set, standardised with the **training*
 - **Representative sets.** The mean and standard deviation of PE are almost equal in the three sets (maximum difference of 1.0 MW in the mean), so none gets an "easier" or "harder" part of the data.
 - **The test set is kept aside until the end.** No decision (standardisation, η, B, decay) uses it; only then does the test error estimate the performance on new data.
 
-Sources: [assignment](docs/assignment.md), section 5.2.
+Sources: [assignment](docs/assignment/assignment.md), section 5.2.
 
 ## Standardisation and matrix X̃
 
@@ -342,7 +345,7 @@ The column of 1s of the intercept was added after standardisation, so it was not
 
 ### Theoretical background
 
-Before running any algorithm, it helps to know the "terrain" it will cross. This section shows that the cost function of linear regression has the shape of a bowl: it has a single lowest point and no secondary holes where gradient descent could get stuck. The full proofs, step by step and tested on a small example, are in [`docs/theory_derivation.md`](docs/theory_derivation.md).
+Before running any algorithm, it helps to know the "terrain" it will cross. This section shows that the cost function of linear regression has the shape of a bowl: it has a single lowest point and no secondary holes where gradient descent could get stuck. The full proofs, step by step and tested on a small example, are in [`docs/derivations/theory_derivation.md`](docs/derivations/theory_derivation.md).
 
 **The cost function.** For each observation, the residual $r_i$ is the difference between the PE predicted by the model and the actual PE. The cost function J is the mean of the squared residuals divided by 2. The ½ only simplifies the derivative.
 
@@ -350,7 +353,7 @@ Before running any algorithm, it helps to know the "terrain" it will cross. This
 J(w, b) = \frac{1}{2N}\sum_{i=1}^{N}\left(w^\top x_i + b - y_i\right)^2 = \frac{1}{2N}\sum_{i=1}^{N} r_i^2, \qquad r_i = w^\top x_i + b - y_i
 ```
 
-> Formula **[F06](docs/formulas.md#F06)**: Cost function J(w, b).
+> Formula **[F06](docs/formulas/formulas.md#F06)**: Cost function J(w, b).
 
 Gathering the intercept b and the weights w in a single vector θ, the same function can be written compactly with the matrix X̃:
 
@@ -358,7 +361,7 @@ Gathering the intercept b and the weights w in a single vector θ, the same func
 J(\theta) = \frac{1}{2N}\left\lVert \tilde X\theta - y \right\rVert_2^2
 ```
 
-> Formula **[F07](docs/formulas.md#F07)**: Cost function in matrix form.
+> Formula **[F07](docs/formulas/formulas.md#F07)**: Cost function in matrix form.
 
 **The gradient.** The gradient says, for each parameter, in which direction J increases and how fast. Gradient descent takes a step in the opposite direction. Differentiating the sum term by term:
 
@@ -366,13 +369,13 @@ J(\theta) = \frac{1}{2N}\left\lVert \tilde X\theta - y \right\rVert_2^2
 \frac{\partial J}{\partial w_j} = \frac{1}{2N}\sum_{i=1}^{N} 2\, r_i\, x_{ij} = \frac{1}{N}\sum_{i=1}^{N} r_i\, x_{ij}, \qquad \frac{\partial J}{\partial b} = \frac{1}{2N}\sum_{i=1}^{N} 2\, r_i = \frac{1}{N}\sum_{i=1}^{N} r_i
 ```
 
-> Formula **[F08](docs/formulas.md#F08)**: Partial derivatives of J.
+> Formula **[F08](docs/formulas/formulas.md#F08)**: Partial derivatives of J.
 
 ```math
 \boxed{\nabla_w J(w, b) = \frac{1}{N}\sum_{i=1}^{N} r_i\, x_i, \qquad \frac{\partial J}{\partial b} = \frac{1}{N}\sum_{i=1}^{N} r_i}
 ```
 
-> Formula **[F09](docs/formulas.md#F09)**: Gradient of J with respect to w and b.
+> Formula **[F09](docs/formulas/formulas.md#F09)**: Gradient of J with respect to w and b.
 
 The formulas read directly. The derivative with respect to b is the mean of the residuals: if the model predicts above the actual value on average, b must go down. The derivative with respect to each weight $w_j$ is the mean of the residuals multiplied by the variable $x_j$, so observations with a larger error and a larger $x_j$ weigh more in the correction.
 
@@ -382,13 +385,13 @@ In matrix form, expanding the square and differentiating gives the same result. 
 \left\lVert \tilde X\theta - y \right\rVert^2 = \theta^\top \tilde X^\top \tilde X\, \theta - 2\, y^\top \tilde X\, \theta + y^\top y
 ```
 
-> Formula **[F10](docs/formulas.md#F10)**: Expansion of the squared residual.
+> Formula **[F10](docs/formulas/formulas.md#F10)**: Expansion of the squared residual.
 
 ```math
 \nabla \left\lVert \tilde X\theta - y \right\rVert^2 = 2\tilde X^\top \tilde X\,\theta - 2\tilde X^\top y \qquad\Longrightarrow\qquad \boxed{\nabla J(\theta) = \frac{1}{N}\tilde X^\top\left(\tilde X\theta - y\right)}
 ```
 
-> Formula **[F11](docs/formulas.md#F11)**: Gradient in matrix form.
+> Formula **[F11](docs/formulas/formulas.md#F11)**: Gradient in matrix form.
 
 **The Hessian.** The Hessian H gathers the second derivatives of J. It measures the curvature of the bowl, that is, how fast the gradient changes when the parameters change:
 
@@ -396,9 +399,9 @@ In matrix form, expanding the square and differentiating gives the same result. 
 \boxed{H = \nabla^2 J(\theta) = \frac{1}{N}\tilde X^\top \tilde X}, \qquad H_{jk} = \frac{\partial^2 J}{\partial\theta_j\,\partial\theta_k} = \frac{1}{N}\sum_{i=1}^{N}\tilde x_{ij}\,\tilde x_{ik}
 ```
 
-> Formula **[F12](docs/formulas.md#F12)**: Hessian of J.
+> Formula **[F12](docs/formulas/formulas.md#F12)**: Hessian of J.
 
-H does not depend on θ, only on the data: the curvature is the same at every point, as in a parabola. With standardised data, the diagonal of H holds only 1s and, off the diagonal, the correlations between the explanatory variables appear ([proof](docs/standardisation_derivation.md)).
+H does not depend on θ, only on the data: the curvature is the same at every point, as in a parabola. With standardised data, the diagonal of H holds only 1s and, off the diagonal, the correlations between the explanatory variables appear ([proof](docs/derivations/standardisation_derivation.md)).
 
 **Convexity.** The curvature in any direction $v$ is a sum of squares, so it is never negative:
 
@@ -406,7 +409,7 @@ H does not depend on θ, only on the data: the curvature is the same at every po
 v^\top H\, v = \frac{1}{N}\, v^\top\tilde X^\top\tilde X\, v = \frac{1}{N}\,(\tilde X v)^\top(\tilde X v) = \frac{1}{N}\left\lVert \tilde X v \right\rVert_2^2 \;\ge\; 0
 ```
 
-> Formula **[F13](docs/formulas.md#F13)**: Positive semidefinite Hessian.
+> Formula **[F13](docs/formulas/formulas.md#F13)**: Positive semidefinite Hessian.
 
 This means J is convex: the surface does not curve downwards in any direction. It holds for any data.
 
@@ -416,7 +419,7 @@ The curvature can only be zero in a direction if one column of X̃ can be writte
 \mathrm{rank}(\tilde X) = 5 \;\Longrightarrow\; v^\top H v > 0 \ \ \forall\, v \ne 0 \;\Longrightarrow\; H \text{ positive definite} \;\Longrightarrow\; J \text{ strictly convex} \;\Longrightarrow\; \theta^* \text{ unique}
 ```
 
-> Formula **[F14](docs/formulas.md#F14)**: Strict convexity and uniqueness of the minimum.
+> Formula **[F14](docs/formulas/formulas.md#F14)**: Strict convexity and uniqueness of the minimum.
 
 On raw data, the smallest eigenvalue is very close to zero. AP varies little compared with its mean, so its column is almost a multiple of the column of 1s. The bowl is almost flat in that direction and looks more like a long ravine than a round bowl. This is the origin of the bad conditioning studied in the next section.
 
@@ -426,7 +429,7 @@ On raw data, the smallest eigenvalue is very close to zero. AP varies little com
 J(\theta) \ge J(\theta_0) + \nabla J(\theta_0)^\top (\theta - \theta_0) \quad \text{for any } \theta, \theta_0.
 ```
 
-> Formula **[F15](docs/formulas.md#F15)**: Convexity inequality.
+> Formula **[F15](docs/formulas/formulas.md#F15)**: Convexity inequality.
 
 At a point where the gradient is zero, the tangent plane is horizontal, and J cannot go below it anywhere. Three practical consequences follow:
 
@@ -434,11 +437,11 @@ At a point where the gradient is zero, the tangent plane is horizontal, and J ca
 2. **The initialisation does not change the destination.** Since the minimum is unique, every initialisation leads to the same θ\*, if the algorithm converges. Only the number of iterations changes.
 3. **Stopping when the gradient is small makes sense, but with care.** The gradient is zero only at θ\*, so the criterion $\lVert\nabla J(\theta)\rVert < \varepsilon$ is reasonable. But in an almost flat region the gradient is small even far from the bottom. The distance to the minimum is bounded by $`\lVert\theta - \theta^*\rVert \le \lVert\nabla J(\theta)\rVert / \lambda_{\min}`$: about 9.8·ε on standardised data, but about 4.3 × 10⁴·ε on raw data.
 
-Sources: [assignment](docs/assignment.md), section 3.1; Aggarwal [[1]](#references), sections 3.3.7 (symmetric matrices), 4.3 (convexity) and 4.7 (linear regression).
+Sources: [assignment](docs/assignment/assignment.md), section 3.1; Aggarwal [[1]](#references), sections 3.3.7 (symmetric matrices), 4.3 (convexity) and 4.7 (linear regression).
 
 ## Reference solution θ\*
 
-The reference solution θ\* is the exact minimum of J on the training set. It is used to measure how far GD, SGD and mini-batch get, through the distance ‖θ − θ\*‖. We computed it by QR decomposition, without forming or inverting X̃ᵀX̃, and confirmed it with the pseudoinverse. The numerical calculations of this section are in [`docs/calculations.md`](docs/calculations.md).
+The reference solution θ\* is the exact minimum of J on the training set. It is used to measure how far GD, SGD and mini-batch get, through the distance ‖θ − θ\*‖. We computed it by QR decomposition, without forming or inverting X̃ᵀX̃, and confirmed it with the pseudoinverse. The numerical calculations of this section are in [`docs/formulas/calculations.md`](docs/formulas/calculations.md).
 
 **Normal equations.** At the minimum, the gradient vanishes. Multiplying by $N > 0$ and distributing:
 
@@ -446,7 +449,7 @@ The reference solution θ\* is the exact minimum of J on the training set. It is
 \nabla J(\theta^*) = \frac{1}{N}\tilde X^\top\left(\tilde X\theta^* - y\right) = 0 \;\Longrightarrow\; \tilde X^\top\tilde X\theta^* - \tilde X^\top y = 0 \;\Longrightarrow\; \boxed{\tilde X^\top\tilde X\,\theta^* = \tilde X^\top y}
 ```
 
-> Formula **[F16](docs/formulas.md#F16)**: Normal equations.
+> Formula **[F16](docs/formulas/formulas.md#F16)**: Normal equations.
 
 These are 5 linear equations in 5 unknowns. Geometrically, $`\tilde X^\top r^* = 0`$: at the optimum, the residual vector is perpendicular to every column of $\tilde X$.
 
@@ -460,7 +463,7 @@ With X̃ = QR, where Q (6698 × 5) has orthonormal columns, QᵀQ = I, and R (5 
 (QR)^\top(QR)\,\theta^* = (QR)^\top y \;\Longrightarrow\; R^\top \underbrace{Q^\top Q}_{=\,I} R\,\theta^* = R^\top Q^\top y \;\Longrightarrow\; R^\top\left(R\theta^* - Q^\top y\right) = 0 \;\Longrightarrow\; \boxed{R\,\theta^* = Q^\top y}
 ```
 
-> Formula **[F17](docs/formulas.md#F17)**: Solution by QR decomposition.
+> Formula **[F17](docs/formulas/formulas.md#F17)**: Solution by QR decomposition.
 
 Since Rᵀ is invertible, Rᵀv = 0 implies v = 0, leaving only the triangular system Rθ\* = Qᵀy. It is solved by back substitution, from the last equation to the first, without computing any inverse:
 
@@ -468,7 +471,7 @@ Since Rᵀ is invertible, Rᵀv = 0 implies v = 0, leaving only the triangular s
 \theta_k = \frac{\left(Q^\top y\right)_k - \sum_{l > k} R_{kl}\,\theta_l}{R_{kk}}, \qquad k = 5, 4, \dots, 1
 ```
 
-> Formula **[F18](docs/formulas.md#F18)**: Back substitution.
+> Formula **[F18](docs/formulas/formulas.md#F18)**: Back substitution.
 
 In the code, `np.linalg.qr` computes Q and R, and `np.linalg.solve(R, Qt_y)` solves the triangular system.
 
@@ -482,7 +485,7 @@ The vector Qᵀy has 5 values, one per column of Q, each the projection of y on 
 
 Qᵀy = (−37,189.35; −1328.96; −180.11; 58.93; −145.14).
 
-These values are not yet the parameters of the model. The matrix R links the columns of Q to the columns of X̃, and the parameters come from solving Rθ = Qᵀy. The first value already shows what the intercept will be. The first column of Q is the normalised column of 1s, so this value is √N times the mean of PE, with the sign flipped by NumPy's convention. Since the standardised columns are perpendicular to the column of 1s, the first equation involves only b, and b\* equals the mean of PE in the training set ([calculation](docs/calculations.md)).
+These values are not yet the parameters of the model. The matrix R links the columns of Q to the columns of X̃, and the parameters come from solving Rθ = Qᵀy. The first value already shows what the intercept will be. The first column of Q is the normalised column of 1s, so this value is √N times the mean of PE, with the sign flipped by NumPy's convention. Since the standardised columns are perpendicular to the column of 1s, the first equation involves only b, and b\* equals the mean of PE in the training set ([calculation](docs/formulas/calculations.md)).
 
 ### Computing and checking θ\*
 
@@ -495,7 +498,7 @@ Since R is upper triangular, `np.linalg.solve` solves Rθ = Qᵀy by substitutio
 
 To confirm, we computed θ\* again with `np.linalg.lstsq`, which solves least squares by another method, the singular value decomposition (the pseudoinverse route). The two vectors coincide (`np.allclose` returns `True`), and X̃ has rank 5: the five columns are linearly independent, the uniqueness condition of the [Theoretical background](#theoretical-background).
 
-The two rows of the table describe the same model. The raw weights are the standardised ones divided by the standard deviation of each variable, for example −14.8587/7.4629 = −1.991 MW per °C, and the predictions are equal ([calculation](docs/calculations.md)). As a final test, the prediction for the first training row, computed by hand with θ\*, is 469.01 MW, for an actual PE of 463.99 MW ([calculation](docs/calculations.md)).
+The two rows of the table describe the same model. The raw weights are the standardised ones divided by the standard deviation of each variable, for example −14.8587/7.4629 = −1.991 MW per °C, and the predictions are equal ([calculation](docs/formulas/calculations.md)). As a final test, the prediction for the first training row, computed by hand with θ\*, is 469.01 MW, for an actual PE of 463.99 MW ([calculation](docs/formulas/calculations.md)).
 
 ### Checking QR and θ\*
 
@@ -507,7 +510,7 @@ A zero gradient guarantees a stationary point. That this point is the only globa
 J(\theta^* + d) = \frac{1}{2N}\left\lVert r^* + \tilde X d \right\rVert^2 = \underbrace{\frac{1}{2N}\lVert r^*\rVert^2}_{J(\theta^*)} + \underbrace{d^\top\left(\tfrac{1}{N}\tilde X^\top r^*\right)}_{=\,0} + \frac{1}{2N}\lVert\tilde X d\rVert^2 \;\Longrightarrow\; \boxed{J(\theta^* + d) = J(\theta^*) + \tfrac{1}{2}\, d^\top H\, d}
 ```
 
-> Formula **[F19](docs/formulas.md#F19)**: Expansion of J around θ*.
+> Formula **[F19](docs/formulas/formulas.md#F19)**: Expansion of J around θ*.
 
 Since all eigenvalues of H are positive (the smallest is 0.1021), $d^\top H d > 0$ for any $d \ne 0$: any move away from θ\* increases J. The equality is exact, not an approximation, because J is quadratic. Substituting X̃ᵀy = X̃ᵀX̃θ\* in the gradient also gives a form used in the implementation:
 
@@ -515,7 +518,7 @@ Since all eigenvalues of H are positive (the smallest is 0.1021), $d^\top H d > 
 \boxed{\nabla J(\theta) = H\,(\theta - \theta^*)}
 ```
 
-> Formula **[F20](docs/formulas.md#F20)**: Gradient in terms of θ − θ*.
+> Formula **[F20](docs/formulas/formulas.md#F20)**: Gradient in terms of θ − θ*.
 
 ### Formulas for the Hessian and the conditioning
 
@@ -525,17 +528,17 @@ The eigenvalues λ of H solve Hv = λv and are the curvatures of J along the pri
 \kappa = \frac{\lambda_{\max}}{\lambda_{\min}}, \qquad 0 < \eta < \frac{2}{\lambda_{\max}}, \qquad \frac{\text{major axis}}{\text{minor axis}} = \sqrt{\kappa}
 ```
 
-> Formula **[F21](docs/formulas.md#F21)**: Condition number and limit of the learning rate.
+> Formula **[F21](docs/formulas/formulas.md#F21)**: Condition number and limit of the learning rate.
 
 The limit on η comes from the one-dimensional case. In $J(\theta) = \frac{\lambda}{2}\theta^2$, a GD step gives $`\theta_{\text{new}} = (1 - \eta\lambda)\,\theta`$, which only converges if $\lvert 1 - \eta\lambda\rvert < 1$, that is, $0 < \eta < 2/\lambda$. With several directions, the one with the largest curvature rules. The level curves J = c are ellipses with semi-axes proportional to $1/\sqrt{\lambda}$, hence the ratio √κ between the major and minor axes.
 
-On standardised data, H is the correlation matrix of the explanatory variables in the training set, with the row and column of b apart ([proof](docs/standardisation_derivation.md)):
+On standardised data, H is the correlation matrix of the explanatory variables in the training set, with the row and column of b apart ([proof](docs/derivations/standardisation_derivation.md)):
 
 ```math
 H_{\text{std}} \approx \begin{bmatrix} 1 & 0 & 0 & 0 & 0 \\ 0 & 1 & 0.8456 & -0.5029 & -0.5407 \\ 0 & 0.8456 & 1 & -0.4121 & -0.3096 \\ 0 & -0.5029 & -0.4121 & 1 & 0.1020 \\ 0 & -0.5407 & -0.3096 & 0.1020 & 1 \end{bmatrix}
 ```
 
-> Formula **[F22](docs/formulas.md#F22)**: Hessian with standardised data.
+> Formula **[F22](docs/formulas/formulas.md#F22)**: Hessian with standardised data.
 
 The first row and column only hold the 1 of the diagonal: the column of 1s is perpendicular to the centred variables, so b does not interact with the weights. The largest off-diagonal value, 0.8456, is the correlation between AT and V in the training set.
 
@@ -554,13 +557,13 @@ The first row and column only hold the 1 of the diagonal: the column of 1s is pe
 
 On standardised data, the eigenvalues go from 0.1021 to 2.4354 and κ = 23.84: the bowl is slightly oval, with axes in the ratio 4.9 : 1, and GD converges with any η < 0.821. The eigenvalue 1 corresponds to the direction of b. The smallest is in the direction where AT and V move in opposite ways (eigenvector with −0.77 in AT and +0.57 in V). Since the two variables have correlation 0.85, moving one against the other barely changes the predictions, and J is almost flat there.
 
-On raw data, the eigenvalues go from 2.35 × 10⁻⁵ to 1.04 × 10⁶ and κ = 4.41 × 10¹⁰. The largest comes from AP: $H_{44} = \frac{1}{N}\sum_i AP_i^2 \approx 1013^2 \approx 1.03 \times 10^{6}$. The smallest comes from the direction where b and w_AP compensate each other, because the AP column is almost 1013 times the column of 1s. GD only converges with η < 1.93 × 10⁻⁶ and, with that step, the flattest direction shrinks per iteration by a factor 1 − 4.5 × 10⁻¹¹: in practice, it does not move ([calculations](docs/calculations.md)).
+On raw data, the eigenvalues go from 2.35 × 10⁻⁵ to 1.04 × 10⁶ and κ = 4.41 × 10¹⁰. The largest comes from AP: $H_{44} = \frac{1}{N}\sum_i AP_i^2 \approx 1013^2 \approx 1.03 \times 10^{6}$. The smallest comes from the direction where b and w_AP compensate each other, because the AP column is almost 1013 times the column of 1s. GD only converges with η < 1.93 × 10⁻⁶ and, with that step, the flattest direction shrinks per iteration by a factor 1 − 4.5 × 10⁻¹¹: in practice, it does not move ([calculations](docs/formulas/calculations.md)).
 
 ### Visualising J in ℝ³
 
 Since J depends on 5 parameters, the plots show a cut: only b and w_AP vary, and the other three are fixed at θ\*.
 
-Without standardisation, the surface is a ravine. The level curves are almost parallel lines: ellipses so elongated that they do not close inside the window. The bottom of the ravine follows the direction in which raising b by about 1013 and lowering w_AP by 1 leaves the predictions almost equal, because AP varies little around 1013 mbar. With ±300 in b and only ±0.3 in w_AP, J reaches 182,401 at one corner of the window and stays close to the minimum at the opposite corner ([calculation](docs/calculations.md)).
+Without standardisation, the surface is a ravine. The level curves are almost parallel lines: ellipses so elongated that they do not close inside the window. The bottom of the ravine follows the direction in which raising b by about 1013 and lowering w_AP by 1 leaves the predictions almost equal, because AP varies little around 1013 mbar. With ±300 in b and only ±0.3 in w_AP, J reaches 182,401 at one corner of the window and stays close to the minimum at the opposite corner ([calculation](docs/formulas/calculations.md)).
 
 With standardisation, the surface is a bowl and the level curves are circles centred at θ\*. In this cut, both curvatures are 1, because the column of 1s and that of standardised AP are perpendicular and have the same scale. With a window of ±20 in both parameters, J only reaches 410. The κ = 23.84 of the full model comes from other directions, mostly the pair AT and V, which this cut does not show.
 
@@ -569,18 +572,18 @@ In the bowl, the gradient points to θ\*. In the ravine, it points almost perpen
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures/surfaces/05_surface_unstandardised.png" alt="Surface of J without standardisation" width="100%">
+      <img src="docs/figures/en/surfaces/05_surface_unstandardised.png" alt="Surface of J without standardisation" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures/surfaces/05_level_curves_unstandardised.png" alt="Level curves of J without standardisation" width="100%">
+      <img src="docs/figures/en/surfaces/05_level_curves_unstandardised.png" alt="Level curves of J without standardisation" width="100%">
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures/surfaces/05_surface_standardised.png" alt="Surface of J with standardisation" width="100%">
+      <img src="docs/figures/en/surfaces/05_surface_standardised.png" alt="Surface of J with standardisation" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures/surfaces/05_level_curves_standardised.png" alt="Level curves of J with standardisation" width="100%">
+      <img src="docs/figures/en/surfaces/05_level_curves_standardised.png" alt="Level curves of J with standardisation" width="100%">
     </td>
   </tr>
 </table>
@@ -593,17 +596,17 @@ In the bowl, the gradient points to θ\*. In the ravine, it points almost perpen
 
 **The gradient stopping criterion.** Since ∇J(θ) = H(θ − θ\*), any θ satisfies ‖θ − θ\*‖ ≤ ‖∇J(θ)‖/λmin ≈ 9.8·‖∇J(θ)‖ on standardised data: stopping with ‖∇J‖ < ε leaves θ within about 10ε of θ\*. θ\* itself has a gradient of order 10⁻¹³ (10⁻¹⁰ on raw data), so tolerances below 10⁻¹² are not attainable.
 
-**The number of iterations.** With η = 1/λmax, the error in the flattest direction shrinks by a factor 1 − 1/κ at each iteration. Reducing it a million times takes about 320 iterations on standardised data and about 6 × 10¹¹ on raw data ([calculation](docs/calculations.md)):
+**The number of iterations.** With η = 1/λmax, the error in the flattest direction shrinks by a factor 1 − 1/κ at each iteration. Reducing it a million times takes about 320 iterations on standardised data and about 6 × 10¹¹ on raw data ([calculation](docs/formulas/calculations.md)):
 
 ```math
 k = \frac{\ln\left(10^{-6}\right)}{\ln\left(1 - 1/\kappa\right)}: \qquad k_{\text{std}} = \frac{-13.82}{\ln(1 - 1/23.84)} = \frac{-13.82}{-0.0429} \approx 322, \qquad k_{\text{raw}} \approx 4.41 \times 10^{10} \times 13.82 \approx 6 \times 10^{11}
 ```
 
-> Formula **[F23](docs/formulas.md#F23)**: Iterations needed as a function of κ.
+> Formula **[F23](docs/formulas/formulas.md#F23)**: Iterations needed as a function of κ.
 
 **The setup of the experiments.** The experiments use standardised data, where every step of the grid suggested in the assignment, from 10⁻⁵ to 10⁻¹, is below the limit 0.82. On raw data, all those steps are above 1.93 × 10⁻⁶ and GD diverges. The comparison requested in the assignment requires smaller steps there, and even with them convergence is not expected in a reasonable number of epochs.
 
-Sources: [assignment](docs/assignment.md), section 3.2; Aggarwal [[1]](#references), sections 2.7.2 (QR decomposition), 2.8.1 (pseudoinverse), 2.9 (ill-conditioned matrices), 3.3.7 (symmetric matrices) and 4.7 (linear regression).
+Sources: [assignment](docs/assignment/assignment.md), section 3.2; Aggarwal [[1]](#references), sections 2.7.2 (QR decomposition), 2.8.1 (pseudoinverse), 2.9 (ill-conditioned matrices), 3.3.7 (symmetric matrices) and 4.7 (linear regression).
 
 ## Implementation of GD, SGD and mini-batch
 
@@ -615,7 +618,7 @@ We implemented the three algorithms from scratch in NumPy, without ready-made op
 g_{\mathcal{B}}(\theta) = \frac{1}{B}\sum_{i \in \mathcal{B}} \tilde x_i\left(\tilde x_i^\top\theta - y_i\right) = \frac{1}{B}\,\tilde X_{\mathcal{B}}^\top\left(\tilde X_{\mathcal{B}}\theta - y_{\mathcal{B}}\right)
 ```
 
-> Formula **[F24](docs/formulas.md#F24)**: Gradient of a mini-batch.
+> Formula **[F24](docs/formulas/formulas.md#F24)**: Gradient of a mini-batch.
 
 | Variant | Batch | Updates per epoch |
 | --- | --- | --- |
@@ -631,7 +634,7 @@ In each epoch, the training rows are shuffled with the given seed and split into
 e_{k+1} = \theta_k - \eta\, H e_k - \theta^* = (I - \eta H)\, e_k
 ```
 
-> Formula **[F25](docs/formulas.md#F25)**: Error of GD at each iteration.
+> Formula **[F25](docs/formulas/formulas.md#F25)**: Error of GD at each iteration.
 
 Writing $H = V\Lambda V^\top$ (spectral theorem, $V$ orthogonal) and $c_k = V^\top e_k$, each component evolves independently:
 
@@ -639,7 +642,7 @@ Writing $H = V\Lambda V^\top$ (spectral theorem, $V$ orthogonal) and $c_k = V^\t
 \boxed{c_{k+1,\,j} = (1 - \eta\lambda_j)\, c_{k,\,j}} \qquad\Longrightarrow\qquad c_{k,\,j} = (1 - \eta\lambda_j)^k\, c_{0,\,j}
 ```
 
-> Formula **[F26](docs/formulas.md#F26)**: Error along the eigendirections of the Hessian.
+> Formula **[F26](docs/formulas/formulas.md#F26)**: Error along the eigendirections of the Hessian.
 
 The error shrinks in every direction if $\lvert 1 - \eta\lambda_j\rvert < 1$ for all $j$, that is, $0 < \eta\lambda_j < 2$. The most demanding condition is that of the largest eigenvalue:
 
@@ -647,7 +650,7 @@ The error shrinks in every direction if $\lvert 1 - \eta\lambda_j\rvert < 1$ for
 \boxed{0 < \eta < \frac{2}{\lambda_{\max}}}
 ```
 
-> Formula **[F27](docs/formulas.md#F27)**: Convergence condition of GD.
+> Formula **[F27](docs/formulas/formulas.md#F27)**: Convergence condition of GD.
 
 With $\eta = 1/\lambda_{\max}$, the slowest direction shrinks by $1 - \lambda_{\min}/\lambda_{\max} = 1 - 1/\kappa$ at each step: this is why the condition number controls the speed. This recursion explains the first test below, the limit on η in [Learning rate](#learning-rate) and the effect of the [Initialisation](#initialisation).
 
@@ -658,30 +661,30 @@ Each plot shows how J varies when a single parameter changes and the other four 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures/line_charts/06_b.png" alt="b: gradient = -454.41" width="100%">
+      <img src="docs/figures/en/line_charts/06_b.png" alt="b: gradient = -454.41" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures/line_charts/06_w_at.png" alt="w_AT: gradient = 16.24" width="100%">
+      <img src="docs/figures/en/line_charts/06_w_at.png" alt="w_AT: gradient = 16.24" width="100%">
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures/line_charts/06_w_v.png" alt="w_V: gradient = 14.91" width="100%">
+      <img src="docs/figures/en/line_charts/06_w_v.png" alt="w_V: gradient = 14.91" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures/line_charts/06_w_ap.png" alt="w_AP: gradient = -8.73" width="100%">
+      <img src="docs/figures/en/line_charts/06_w_ap.png" alt="w_AP: gradient = -8.73" width="100%">
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center" valign="top">
-      <img src="figures/line_charts/06_w_rh.png" alt="w_RH: gradient = -6.66" width="50%">
+      <img src="docs/figures/en/line_charts/06_w_rh.png" alt="w_RH: gradient = -6.66" width="50%">
     </td>
   </tr>
 </table>
 
 The b component is about 28 times the largest of the others, and the cut of b is more than 700 times deeper (about −103,000, against at most −132). The first step therefore changes mostly the intercept.
 
-The minimum of the b cut, 454.41, coincides with the b of θ\*, because the column of 1s is perpendicular to the standardised columns. This does not happen with the weights: the minima of the cuts are −16.24, −14.91, 8.73 and 6.66, while in θ\* the same weights are −14.86, −2.94, 0.29 and −2.31; for RH even the sign changes. Each cut is a regression with a single variable, and the difference comes from the correlations between variables, mostly between AT and V. So adjusting each parameter once from θ = 0 does not reach θ\*: gradient descent updates all five together and repeats the step until convergence ([calculations](docs/calculations.md)).
+The minimum of the b cut, 454.41, coincides with the b of θ\*, because the column of 1s is perpendicular to the standardised columns. This does not happen with the weights: the minima of the cuts are −16.24, −14.91, 8.73 and 6.66, while in θ\* the same weights are −14.86, −2.94, 0.29 and −2.31; for RH even the sign changes. Each cut is a regression with a single variable, and the difference comes from the correlations between variables, mostly between AT and V. So adjusting each parameter once from θ = 0 does not reach θ\*: gradient descent updates all five together and repeats the step until convergence ([calculations](docs/formulas/calculations.md)).
 
 ### First test of gradient descent (full batch)
 
@@ -689,7 +692,7 @@ With θ₀ = 0, η = 0.5 and 200 epochs on standardised data, GD reaches ‖θ �
 
 The error recursion explains these numbers. In each epoch, the component of the error in each eigendirection is multiplied by 1 − ηλ. In the direction of b, with λ = 1, the factor is 0.5, and the initial error of 454 falls below 10⁻⁹ after about 40 epochs. In the direction of λmax = 2.4354, the factor is −0.22: this component changes sign at every epoch but shrinks, because η = 0.5 is below the limit 0.82. The slowest direction is that of λmin = 0.1021, linked mostly to the pair AT and V, with factor 0.949. After 200 epochs about 3 × 10⁻⁵ of the initial error remains in that direction, which is where the differences in the fourth decimal place come from.
 
-Applied to the initial error, the recursion predicts ‖θ₂₀₀ − θ\*‖ = 2.8698 × 10⁻⁴, equal to the measured value to ten significant digits ([calculations](docs/calculations.md)). The implementation therefore does exactly the GD step of the theory.
+Applied to the initial error, the recursion predicts ‖θ₂₀₀ − θ\*‖ = 2.8698 × 10⁻⁴, equal to the measured value to ten significant digits ([calculations](docs/formulas/calculations.md)). The implementation therefore does exactly the GD step of the theory.
 
 ### Test of the training function with mini-batches
 
@@ -703,7 +706,7 @@ This test validates the implementation. The comparison between algorithms, with 
 
 GD stays far from θ\*. Almost all the initial error is in the intercept, and each step reduces that part by 1%: 20 steps still leave 454.4 × 0.99²⁰ ≈ 372. Mini-batch reaches J = 10.2845, 0.006 from the minimum of 10.2788.
 
-SGD makes 32 times more updates than mini-batch and ends further away. After the first epoch it was already 0.82 from θ\*, but in the following 19 the distance stayed between 0.26 and 1.28, with no downward trend ([calculations](docs/calculations.md)). With a fixed η, the gradient of each single row pushes θ in a different direction, and the method oscillates around the minimum. SGD was also the slowest, about 20 times the time of mini-batch, because the Python loop runs once per row.
+SGD makes 32 times more updates than mini-batch and ends further away. After the first epoch it was already 0.82 from θ\*, but in the following 19 the distance stayed between 0.26 and 1.28, with no downward trend ([calculations](docs/formulas/calculations.md)). With a fixed η, the gradient of each single row pushes θ in a different direction, and the method oscillates around the minimum. SGD was also the slowest, about 20 times the time of mini-batch, because the Python loop runs once per row.
 
 ### Stopping criteria and metrics
 
@@ -713,7 +716,7 @@ The function ends the training at the end of the epoch in which the first of thr
 \left\lvert J(\theta_k) - J(\theta_{k-1}) \right\rvert < \varepsilon_J, \qquad \left\lVert \nabla J(\theta_k) \right\rVert_2 < \varepsilon_g, \qquad k = k_{\max}
 ```
 
-> Formula **[F28](docs/formulas.md#F28)**: Stopping criteria.
+> Formula **[F28](docs/formulas/formulas.md#F28)**: Stopping criteria.
 
 In the experiments, ε_J = 10⁻⁶ and ε_g = 10⁻³. The gradient of the second criterion is always computed on the full training set, because the gradient of a small batch is noisy and does not vanish at θ\*. Each criterion can be turned off by passing `None`, and the function returns the reason for stopping.
 
@@ -731,11 +734,11 @@ Both criteria are turned on. In a GD step, J(θₖ) − J(θₖ₊₁) ≈ η‖
 \lVert\nabla J(\theta)\rVert^2 = \lVert H d\rVert^2 = d^\top H^2 d = d^\top V\Lambda^2 V^\top d = \sum_k \lambda_k^2\, c_k^2 \;\ge\; \lambda_{\min}^2\,\lVert d\rVert^2 \qquad\Longrightarrow\qquad \boxed{\lVert\theta - \theta^*\rVert \le \frac{\lVert\nabla J(\theta)\rVert}{\lambda_{\min}}}
 ```
 
-> Formula **[F29](docs/formulas.md#F29)**: Distance to θ* from the gradient norm.
+> Formula **[F29](docs/formulas/formulas.md#F29)**: Distance to θ* from the gradient norm.
 
 With ε_g = 10⁻³, the distance is below 10⁻³/0.1021 ≈ 0.0098. The measured distance, 0.00962, was almost on the limit, because the remaining error is almost all in the direction of λmin.
 
-The J criterion has a risk: with small steps, J changes little from one epoch to the next, even far from the minimum. With η = 10⁻⁴ and ε_J = 10⁻⁶, training would stop with ‖∇J‖ ≈ 0.1, up to about 1 away from θ\* ([calculations](docs/calculations.md)). That is why we use both criteria together. We chose ε_g = 10⁻³ because it guarantees a distance to θ\* of the order of a hundredth, and ε_J = 10⁻⁶ because, on a cost near 10, it is a change of about one part in ten million.
+The J criterion has a risk: with small steps, J changes little from one epoch to the next, even far from the minimum. With η = 10⁻⁴ and ε_J = 10⁻⁶, training would stop with ‖∇J‖ ≈ 0.1, up to about 1 away from θ\* ([calculations](docs/formulas/calculations.md)). That is why we use both criteria together. We chose ε_g = 10⁻³ because it guarantees a distance to θ\* of the order of a hundredth, and ε_J = 10⁻⁶ because, on a cost near 10, it is a change of about one part in ten million.
 
 ### Logs and learning rate decay
 
@@ -747,7 +750,7 @@ The learning rate may decay over the epochs, where k is the epoch number and γ 
 \eta_k = \frac{\eta_0}{1 + \gamma k}
 ```
 
-> Formula **[F30](docs/formulas.md#F30)**: Learning rate decay.
+> Formula **[F30](docs/formulas/formulas.md#F30)**: Learning rate decay.
 
 With γ = 0, the default, the step is constant. The logs do not touch θ and, with γ = 0, the calculations are the same, so these additions do not change the algorithm when unused. They serve the experiments: the time allows comparing the algorithms by running time, the validation cost allows choosing the hyperparameters without using the test set, and the decay reduces the oscillation of SGD around the minimum.
 
@@ -759,7 +762,7 @@ The function `metrics` takes a vector θ and a dataset and returns the four quan
 \text{MSE} = \frac{1}{n}\sum_{i=1}^{n}\left(y_i - \hat y_i\right)^2, \qquad \text{RMSE} = \sqrt{\text{MSE}}, \qquad R^2 = 1 - \frac{\sum_i\left(y_i - \hat y_i\right)^2}{\sum_i\left(y_i - \bar y\right)^2}, \qquad \left\lVert\theta - \theta^*\right\rVert_2
 ```
 
-> Formula **[F31](docs/formulas.md#F31)**: MSE, RMSE and R² metrics.
+> Formula **[F31](docs/formulas/formulas.md#F31)**: MSE, RMSE and R² metrics.
 
 The function is separate from the training function so that it can be applied to any set: training and validation while choosing hyperparameters, and test only in the final evaluation. Applied to θ\* itself:
 
@@ -783,9 +786,9 @@ The three algorithms are in a single function, `train_mixed_gd_with_criteria`: B
 
 GD stopped on the change in J and reached the validation RMSE of θ\*. In mini-batch and in SGD with constant η, the noise of small batches keeps θ oscillating around the minimum, and neither the change in J nor the gradient norm reach the tolerances. The decay ηₖ = 0.005/(1 + 0.2k) left SGD four times closer to θ\*.
 
-On raw data, with η = 0.01, GD diverges: J is multiplied by about 1.07 × 10⁸ at each epoch, the value of (1 − ηλmax)² computed from the largest eigenvalue of the Hessian ([calculation](docs/calculations.md)). The training function, the `metrics` function and θ\* are then ready for the experiments.
+On raw data, with η = 0.01, GD diverges: J is multiplied by about 1.07 × 10⁸ at each epoch, the value of (1 − ηλmax)² computed from the largest eigenvalue of the Hessian ([calculation](docs/formulas/calculations.md)). The training function, the `metrics` function and θ\* are then ready for the experiments.
 
-Sources: [assignment](docs/assignment.md), sections 4 and 4.1; Aggarwal [[1]](#references), sections 4.2.1.2 (convergence of gradient descent), 4.5.2 and 4.7.2 (stochastic gradient descent).
+Sources: [assignment](docs/assignment/assignment.md), sections 4 and 4.1; Aggarwal [[1]](#references), sections 4.2.1.2 (convergence of gradient descent), 4.5.2 and 4.7.2 (stochastic gradient descent).
 
 ## Learning rate
 
@@ -811,32 +814,32 @@ The grids were chosen to cross the theoretical limit: η ∈ {0.001, 0.01, 0.1, 
 | SGD (B = 1) | 0.0001: 1.32 from θ\* after 30 epochs | 0.001: validation RMSE of 4.7431 MW | 0.05: the std of the RMSE across seeds rises to 0.112 |
 | Raw data (all three) | all that converge: the best validation RMSE is 6.30 MW | none | 2 × 10⁻⁶: all three diverge |
 
-The adequate rate for GD is 0.5. GD follows the theoretical limit η < 2/λmax ≈ 0.821: with η = 0.8 it converges and reaches θ\* (‖θ − θ\*‖ ≈ 10⁻⁶), and with η = 1.0 it diverges. In the latter case, the component of the error in the direction of λmax is multiplied by −1.435 at each epoch and J by 2.06, which over 300 epochs takes J from 10⁵ to 10⁹⁶, as the calculation predicts ([calculation](docs/calculations.md)). η = 0.8 is not faster than 0.5: the slowest factor is 0.949 with η = 0.5 and 0.948 with η = 0.8, because the gain in the direction of λmin is lost in that of λmax. With 0.5 the speed is the same and the margin to the limit is larger. Small rates converge slowly: with η = 0.001, the error in the intercept only shrinks by 26% in 300 epochs and the validation RMSE stays at 337 MW; with η = 0.1 it already reaches 4.74 MW.
+The adequate rate for GD is 0.5. GD follows the theoretical limit η < 2/λmax ≈ 0.821: with η = 0.8 it converges and reaches θ\* (‖θ − θ\*‖ ≈ 10⁻⁶), and with η = 1.0 it diverges. In the latter case, the component of the error in the direction of λmax is multiplied by −1.435 at each epoch and J by 2.06, which over 300 epochs takes J from 10⁵ to 10⁹⁶, as the calculation predicts ([calculation](docs/formulas/calculations.md)). η = 0.8 is not faster than 0.5: the slowest factor is 0.949 with η = 0.5 and 0.948 with η = 0.8, because the gain in the direction of λmin is lost in that of λmax. With 0.5 the speed is the same and the margin to the limit is larger. Small rates converge slowly: with η = 0.001, the error in the intercept only shrinks by 26% in 300 epochs and the validation RMSE stays at 337 MW; with η = 0.1 it already reaches 4.74 MW.
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures/line_charts/07_learning_rate_standardised_gd.png" alt="GD: learning rate, standardised data" width="100%">
+      <img src="docs/figures/en/line_charts/07_learning_rate_standardised_gd.png" alt="GD: learning rate, standardised data" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures/line_charts/07_learning_rate_standardised_mini_batch.png" alt="Mini-batch: learning rate, standardised data" width="100%">
+      <img src="docs/figures/en/line_charts/07_learning_rate_standardised_mini_batch.png" alt="Mini-batch: learning rate, standardised data" width="100%">
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center" valign="top">
-      <img src="figures/line_charts/07_learning_rate_standardised_sgd.png" alt="SGD: learning rate, standardised data" width="50%">
+      <img src="docs/figures/en/line_charts/07_learning_rate_standardised_sgd.png" alt="SGD: learning rate, standardised data" width="50%">
     </td>
   </tr>
 </table>
 
 Mini-batch (B = 32) and SGD (B = 1) need smaller rates, because the gradient of few examples is noisy. With 5 seeds, the best mini-batch has η = 0.01 (validation RMSE of 4.7404 MW; ‖θ − θ\*‖ = 0.065 ± 0.025) and the best SGD has η = 0.001 (4.7431 MW; ‖θ − θ\*‖ = 0.17 ± 0.07). In the tested grid, the larger rates do not diverge but increase the variation across seeds: in SGD, the std of the validation RMSE goes from 0.0064 with η = 0.001 to 0.1121 with η = 0.05.
 
-Without standardisation, λmax ≈ 1.0 × 10⁶ forces η < 1.9 × 10⁻⁶, and the rate η = 0.5, which converges on standardised data, diverges. In the grid from 10⁻⁸ to 2 × 10⁻⁶, the three variants diverge with η = 2 × 10⁻⁶, above the limit, and below it none gets close to the solution. The best validation RMSE is 15.0 MW for GD (η = 10⁻⁶), 6.62 MW for mini-batch (η = 10⁻⁶) and 6.30 MW for SGD (η = 5 × 10⁻⁷), against 4.74 MW with standardisation. All stay about 469 from θ\*, almost the value of the intercept b\* = 469.17: with κ ≈ 4.4 × 10¹⁰, the rate has to be so small that b hardly leaves 0. J still goes down, because AP, which is about 1013 in every row, takes over the role of the intercept ([calculation](docs/calculations.md)).
+Without standardisation, λmax ≈ 1.0 × 10⁶ forces η < 1.9 × 10⁻⁶, and the rate η = 0.5, which converges on standardised data, diverges. In the grid from 10⁻⁸ to 2 × 10⁻⁶, the three variants diverge with η = 2 × 10⁻⁶, above the limit, and below it none gets close to the solution. The best validation RMSE is 15.0 MW for GD (η = 10⁻⁶), 6.62 MW for mini-batch (η = 10⁻⁶) and 6.30 MW for SGD (η = 5 × 10⁻⁷), against 4.74 MW with standardisation. All stay about 469 from θ\*, almost the value of the intercept b\* = 469.17: with κ ≈ 4.4 × 10¹⁰, the rate has to be so small that b hardly leaves 0. J still goes down, because AP, which is about 1013 in every row, takes over the role of the intercept ([calculation](docs/formulas/calculations.md)).
 
 <table>
   <tr>
     <td align="center">
-      <img src="figures/line_charts/08_standardised_vs_raw.png" alt="Standardised vs raw data (GD, θ0 = 0)" width="100%">
+      <img src="docs/figures/en/line_charts/08_standardised_vs_raw.png" alt="Standardised vs raw data (GD, θ0 = 0)" width="100%">
     </td>
   </tr>
 </table>
@@ -844,20 +847,20 @@ Without standardisation, λmax ≈ 1.0 × 10⁶ forces η < 1.9 × 10⁻⁶, and
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures/line_charts/09_learning_rate_raw_gd.png" alt="GD: learning rate, raw data" width="100%">
+      <img src="docs/figures/en/line_charts/09_learning_rate_raw_gd.png" alt="GD: learning rate, raw data" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures/line_charts/09_learning_rate_raw_mini_batch.png" alt="Mini-batch: learning rate, raw data" width="100%">
+      <img src="docs/figures/en/line_charts/09_learning_rate_raw_mini_batch.png" alt="Mini-batch: learning rate, raw data" width="100%">
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center" valign="top">
-      <img src="figures/line_charts/09_learning_rate_raw_sgd.png" alt="SGD: learning rate, raw data" width="50%">
+      <img src="docs/figures/en/line_charts/09_learning_rate_raw_sgd.png" alt="SGD: learning rate, raw data" width="50%">
     </td>
   </tr>
 </table>
 
-Sources: [assignment](docs/assignment.md), sections 5.3 and 6.1; Aggarwal [[1]](#references), sections 4.2.1.2, 4.2.1.3 (divergence) and 4.5.5.
+Sources: [assignment](docs/assignment/assignment.md), sections 5.3 and 6.1; Aggarwal [[1]](#references), sections 4.2.1.2, 4.2.1.3 (divergence) and 4.5.5.
 
 ## Mini-batch size
 
@@ -869,7 +872,7 @@ We tested B ∈ {1, 8, 32, 128, N_train}, where B = 1 is SGD and B = N_train is 
 g_{\mathcal{B}}(\theta) = \frac{1}{B}\sum_{i \in \mathcal{B}} \nabla J_i(\theta), \qquad \mathbb{E}\left[g_{\mathcal{B}}(\theta)\right] = \nabla J(\theta)
 ```
 
-> Formula **[F32](docs/formulas.md#F32)**: Unbiased mini-batch gradient.
+> Formula **[F32](docs/formulas/formulas.md#F32)**: Unbiased mini-batch gradient.
 
 It is an unbiased estimator, and its variance decreases as B grows, roughly in proportion to 1/B when B is much smaller than N. With E epochs, the total number of updates is:
 
@@ -877,7 +880,7 @@ It is an unbiased estimator, and its variance decreases as B grows, roughly in p
 U = E \cdot \left\lceil \frac{N_{\text{train}}}{B} \right\rceil
 ```
 
-> Formula **[F33](docs/formulas.md#F33)**: Number of updates.
+> Formula **[F33](docs/formulas/formulas.md#F33)**: Number of updates.
 
 In GD the batch is always the whole training set, so shuffling does not change the sum and the result is the same for every seed.
 
@@ -896,17 +899,17 @@ The times are those of one run and change slightly from run to run.
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures/line_charts/10_mini_batch_size_per_epoch.png" alt="Mini-batch size: J per epoch" width="100%">
+      <img src="docs/figures/en/line_charts/10_mini_batch_size_per_epoch.png" alt="Mini-batch size: J per epoch" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures/line_charts/10_mini_batch_size_per_update.png" alt="Mini-batch size: J per update" width="100%">
+      <img src="docs/figures/en/line_charts/10_mini_batch_size_per_update.png" alt="Mini-batch size: J per update" width="100%">
     </td>
   </tr>
 </table>
 
 Per epoch, small batches go down much faster: after 100 epochs, SGD has a validation RMSE of 4.77 MW and GD, with only 100 steps, stays at 166 MW. This advantage comes only from small batches making more updates per epoch. Per update, the five curves overlap: with η = 0.01, each step reduces J almost the same, whatever B is.
 
-Per time, the order changes. An update costs almost the same with B = 1, 8 or 32 (between 3 and 3.5 µs), because the time goes mostly into the Python loop; that of GD costs about 30 times more, for 6698 times more rows ([calculations](docs/calculations.md)). So SGD took 2.1 s for the 100 epochs, and mini-batch with B = 128 only 0.025 s, with a lower final J.
+Per time, the order changes. An update costs almost the same with B = 1, 8 or 32 (between 3 and 3.5 µs), because the time goes mostly into the Python loop; that of GD costs about 30 times more, for 6698 times more rows ([calculations](docs/formulas/calculations.md)). So SGD took 2.1 s for the 100 epochs, and mini-batch with B = 128 only 0.025 s, with a lower final J.
 
 Larger batches reduce the noise: the std of the validation RMSE across the 5 seeds goes down from 0.021 with B = 1 to 0.0005 with B = 128, and GD is deterministic. With B = 32 and B = 128, training ends the 100 epochs with a lower J than SGD, in less time and with less variation across seeds.
 
@@ -921,7 +924,7 @@ The figure illustrates this idea with simulated data: it is not a result of this
 <table>
   <tr>
     <td align="center">
-      <img src="figures_pt/scatter_plots/10_dimensao_mini_batch_multiplos_minimos.png" alt="Mini-batch size: final MSE by batch size, with several minima (simulated data, labels in Portuguese)" width="100%">
+      <img src="docs/figures/pt/scatter_plots/10_dimensao_mini_batch_multiplos_minimos.png" alt="Mini-batch size: final MSE by batch size, with several minima (simulated data, labels in Portuguese)" width="100%">
     </td>
   </tr>
 </table>
@@ -939,7 +942,7 @@ The figure illustrates this idea with simulated data: it is not a result of this
 
 In neural networks the same noise can be an advantage. Keskar et al. [[3]](#references) observed that training with large batches tends to stop in sharp minima, which give worse results on new data, and that the noise of small batches helps to leave those valleys and reach wider minima. The figure shows the idea in a simplified way: in that study, both kinds of batch reached similar results in training, and the difference appeared on the test data.
 
-Sources: [assignment](docs/assignment.md), section 6.2; Aggarwal [[1]](#references), section 4.5.2; Keskar et al. [[3]](#references).
+Sources: [assignment](docs/assignment/assignment.md), section 6.2; Aggarwal [[1]](#references), section 4.5.2; Keskar et al. [[3]](#references).
 
 ## Initialisation
 
@@ -951,7 +954,7 @@ We compared three starting points: θ₀ = 0, a random point of small amplitude 
 \theta_0 = 0, \qquad \theta_0 \sim \mathcal{N}\left(0;\ 0.01^2\, I\right), \qquad \theta_0 \sim \mathcal{N}\left(0;\ 100^2\, I\right)
 ```
 
-> Formula **[F34](docs/formulas.md#F34)**: Initialisations of θ₀.
+> Formula **[F34](docs/formulas/formulas.md#F34)**: Initialisations of θ₀.
 
 By the exact expansion in the [Reference solution θ\*](#reference-solution-θ), J has a single global minimum, because H is positive definite. In GD, each component of the error evolves as $`c_{k,\,j} = (1 - \eta\lambda_j)^k\, c_{0,\,j}`$ and tends to 0 whatever $c_0$ is: the starting point only changes the initial constant. The number of iterations needed to bring the error below a tolerance ε in the slowest direction grows only with the logarithm of the initial error in that direction:
 
@@ -959,7 +962,7 @@ By the exact expansion in the [Reference solution θ\*](#reference-solution-θ),
 k \approx \frac{\ln\left(\varepsilon / \lvert c_{0,\min}\rvert\right)}{\ln\left\lvert 1 - \eta\lambda_{\min}\right\rvert}
 ```
 
-> Formula **[F35](docs/formulas.md#F35)**: Iterations as a function of the initialisation.
+> Formula **[F35](docs/formulas/formulas.md#F35)**: Iterations as a function of the initialisation.
 
 So a more distant initialisation asks for more epochs but reaches the same θ\*.
 
@@ -978,24 +981,24 @@ GD stops on the change in J; mini-batch and SGD stop at the maximum number of ep
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures/line_charts/11_initialisation_gd.png" alt="GD: different initialisations, same minimum" width="100%">
+      <img src="docs/figures/en/line_charts/11_initialisation_gd.png" alt="GD: different initialisations, same minimum" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures/line_charts/11_initialisation_mini_batch.png" alt="Mini-batch: different initialisations, same minimum" width="100%">
+      <img src="docs/figures/en/line_charts/11_initialisation_mini_batch.png" alt="Mini-batch: different initialisations, same minimum" width="100%">
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center" valign="top">
-      <img src="figures/line_charts/11_initialisation_sgd.png" alt="SGD: different initialisations, same minimum" width="50%">
+      <img src="docs/figures/en/line_charts/11_initialisation_sgd.png" alt="SGD: different initialisations, same minimum" width="50%">
     </td>
   </tr>
 </table>
 
-The three initialisations converge to the same minimum, as strict convexity predicts. In GD, all reach J = 10.28. The large initialisation starts from a slightly lower J, because its random intercept (12.57) is a little closer to b\* = 454.41, but needs 30 more epochs (157 against 127). F35 predicts exactly this difference. In the slowest direction, the initial error is 48.5 with the large initialisation and 10.3 with zeros, and each epoch multiplies it by 0.949. So ln(48.5/10.3)/(−ln 0.949) ≈ 30 more epochs are needed ([calculation](docs/calculations.md)).
+The three initialisations converge to the same minimum, as strict convexity predicts. In GD, all reach J = 10.28. The large initialisation starts from a slightly lower J, because its random intercept (12.57) is a little closer to b\* = 454.41, but needs 30 more epochs (157 against 127). F35 predicts exactly this difference. In the slowest direction, the initial error is 48.5 with the large initialisation and 10.3 with zeros, and each epoch multiplies it by 0.949. So ln(48.5/10.3)/(−ln 0.949) ≈ 30 more epochs are needed ([calculation](docs/formulas/calculations.md)).
 
 In mini-batch and SGD, after 60 and 40 epochs the starting point is no longer noticeable: for each seed, the three initialisations end at practically the same θ (in SGD, exactly the same; in mini-batch, with differences of at most 1.2 × 10⁻⁴ in each component). What makes the result vary is the order of the examples, not the starting point.
 
-Sources: [assignment](docs/assignment.md), section 6.3; Aggarwal [[1]](#references), sections 4.3 and 4.4.4 (initialisation).
+Sources: [assignment](docs/assignment/assignment.md), section 6.3; Aggarwal [[1]](#references), sections 4.3 and 4.4.4 (initialisation).
 
 ## Learning rate decay
 
@@ -1007,7 +1010,7 @@ We compared, in SGD, a constant η with the decay ηₖ = η₀/(1 + γk), with 
 \nabla J(\theta^*) = \frac{1}{N}\sum_{i=1}^{N}\nabla J_i(\theta^*) = 0, \qquad \nabla J_i(\theta^*) = \tilde x_i\, r_i^* \ne 0
 ```
 
-> Formula **[F36](docs/formulas.md#F36)**: Individual gradients at the minimum.
+> Formula **[F36](docs/formulas/formulas.md#F36)**: Individual gradients at the minimum.
 
 The residuals $`r_i^*`$ only cancel out on average. Even at θ\*, SGD takes a step $`-\eta\,\nabla J_i(\theta^*) \ne 0`$ and moves away, oscillating in a region of radius proportional to η. Decay reduces that radius during training:
 
@@ -1015,7 +1018,7 @@ The residuals $`r_i^*`$ only cancel out on average. Even at θ\*, SGD takes a st
 \eta_k = \frac{\eta_0}{1 + \gamma k}, \qquad \eta_0 = 0.01, \qquad \gamma \in \lbrace 0;\ 0.1;\ 0.5 \rbrace
 ```
 
-> Formula **[F37](docs/formulas.md#F37)**: Decay used in the experiments.
+> Formula **[F37](docs/formulas/formulas.md#F37)**: Decay used in the experiments.
 
 In the first epochs ηₖ ≈ η₀, so the initial speed does not change; later, the step shrinks and the oscillation decreases. Since $\sum_k \eta_k = \infty$ (harmonic series), the accumulated step still allows reaching the minimum.
 
@@ -1030,10 +1033,10 @@ In the first epochs ηₖ ≈ η₀, so the initial speed does not change; later
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures/line_charts/12_decay_full_view.png" alt="Rate decay (SGD, 5 seeds): full view" width="100%">
+      <img src="docs/figures/en/line_charts/12_decay_full_view.png" alt="Rate decay (SGD, 5 seeds): full view" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures/line_charts/12_decay_zoom_on_floor.png" alt="Rate decay (SGD, 5 seeds): zoom on the floor" width="100%">
+      <img src="docs/figures/en/line_charts/12_decay_zoom_on_floor.png" alt="Rate decay (SGD, 5 seeds): zoom on the floor" width="100%">
     </td>
   </tr>
 </table>
@@ -1043,7 +1046,7 @@ In the first epochs ηₖ ≈ η₀, so the initial speed does not change; later
 - **Stability.** The std of J across the 5 seeds goes down from 0.19 to 0.016 and 0.003: with smaller steps at the end of training, the order of the examples weighs less.
 - **Validation.** The validation RMSE improves from 4.80 MW to 4.74 MW with γ = 0.5, the value of θ\*.
 
-Sources: [assignment](docs/assignment.md), section 6.4; Aggarwal [[1]](#references), section 4.4.2.
+Sources: [assignment](docs/assignment/assignment.md), section 6.4; Aggarwal [[1]](#references), section 4.4.2.
 
 ## Experimental comparison
 
@@ -1065,7 +1068,7 @@ GD uses η = 0.5, which converges below the limit 0.82 in [Learning rate](#learn
 \text{epochs } E, \qquad \text{updates } U = E\left\lceil N/B \right\rceil, \qquad \text{time } t \approx U \cdot c(B)
 ```
 
-> Formula **[F38](docs/formulas.md#F38)**: Units of comparison: epochs, updates and time.
+> Formula **[F38](docs/formulas/formulas.md#F38)**: Units of comparison: epochs, updates and time.
 
 In the last one, c(B) is the cost of an update. One SGD epoch makes N updates and one GD epoch makes a single one, so the order of the variants changes with the unit. Over the 5 seeds $s = 1, \dots, 5$ we present the mean $\bar m = \frac{1}{5}\sum_s m_s$, the standard deviation $\sqrt{\frac{1}{5}\sum_s (m_s - \bar m)^2}$, the best $\min_s m_s$ and the worst $\max_s m_s$ of each metric $m$.
 
@@ -1074,15 +1077,15 @@ In the last one, c(B) is the cost of an update. One SGD epoch makes N updates an
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures/line_charts/13_comparison_per_epoch.png" alt="GD vs mini-batch vs SGD: J per epoch" width="100%">
+      <img src="docs/figures/en/line_charts/13_comparison_per_epoch.png" alt="GD vs mini-batch vs SGD: J per epoch" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures/line_charts/13_comparison_per_update.png" alt="GD vs mini-batch vs SGD: J per update" width="100%">
+      <img src="docs/figures/en/line_charts/13_comparison_per_update.png" alt="GD vs mini-batch vs SGD: J per update" width="100%">
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center" valign="top">
-      <img src="figures/line_charts/13_comparison_per_time.png" alt="GD vs mini-batch vs SGD: J per time" width="50%">
+      <img src="docs/figures/en/line_charts/13_comparison_per_time.png" alt="GD vs mini-batch vs SGD: J per time" width="50%">
     </td>
   </tr>
 </table>
@@ -1091,7 +1094,7 @@ The reading of the convergence changes with the scale of the axis:
 
 - **Per epoch**, mini-batch and SGD go down faster, because they make 210 and 6698 updates per epoch; GD needs 127 epochs.
 - **Per update**, GD is the most efficient: with the exact gradient it accepts η = 0.5 and converges in 127 updates, while mini-batch and SGD, with η = 0.01, make 31,500 and 401,880. During the descent, the curves of mini-batch and SGD coincide, as in [Mini-batch size](#mini-batch-size), because they use the same η = 0.01 (the decay of SGD only reduces the step from the second epoch on).
-- **Per time**, GD wins again: 0.012 s, against 0.11 s for mini-batch and 1.3 s for SGD. It makes far fewer updates, and each one, vectorised, costs only about 28 times one of SGD ([calculations](docs/calculations.md)).
+- **Per time**, GD wins again: 0.012 s, against 0.11 s for mini-batch and 1.3 s for SGD. It makes far fewer updates, and each one, vectorised, costs only about 28 times one of SGD ([calculations](docs/formulas/calculations.md)).
 
 | Algorithm | Set | MSE | RMSE (MW) | R² | ‖θ − θ\*‖ |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -1115,7 +1118,7 @@ Means over the 5 seeds. Variability of the test RMSE across the seeds:
 
 The three algorithms reach practically the same solution: test RMSE of 4.48 MW and R² of 0.93, the values of θ\*. The mean distances to θ\* are 0.013 for GD, 0.056 for SGD and 0.088 for mini-batch. GD is deterministic; SGD and mini-batch vary little across seeds, with a std of at most 0.0021 MW in the test RMSE. In all three, the validation RMSE (4.74 MW) is the highest of the three sets and the test one (4.48 MW) the lowest, the same order observed with θ\*: these are differences between the datasets, not from training.
 
-Sources: [assignment](docs/assignment.md), section 7.
+Sources: [assignment](docs/assignment/assignment.md), section 7.
 
 ## Required results
 
@@ -1139,7 +1142,7 @@ The assignment asks for nine results. The table shows where each one is; the las
 e_i = \hat y_i - y_i, \qquad \bar e = \frac{1}{n}\sum_{i=1}^{n} e_i, \qquad s_e = \sqrt{\frac{1}{n}\sum_{i=1}^{n}\left(e_i - \bar e\right)^2}
 ```
 
-> Formula **[F39](docs/formulas.md#F39)**: Statistics of the residuals.
+> Formula **[F39](docs/formulas/formulas.md#F39)**: Statistics of the residuals.
 
 The residual has the same sign as in the [Theoretical background](#theoretical-background): positive when the model predicts above the actual value. A well-fitted model has $\bar e \approx 0$, residuals with no pattern against $\hat y$ and points $(y_i, \hat y_i)$ close to the line $\hat y = y$. When $\bar e \approx 0$, $s_e$ practically coincides with the test RMSE.
 
@@ -1150,7 +1153,7 @@ The residual has the same sign as in the [Theoretical background](#theoretical-b
 <table>
   <tr>
     <td align="center">
-      <img src="figures/boxplots/14_rmse_seed_variability.png" alt="Variability of the validation RMSE over 5 seeds" width="70%">
+      <img src="docs/figures/en/boxplots/14_rmse_seed_variability.png" alt="Variability of the validation RMSE over 5 seeds" width="70%">
     </td>
   </tr>
 </table>
@@ -1162,7 +1165,7 @@ Each algorithm has 5 values of validation RMSE, one per seed. GD appears as a li
 <table>
   <tr>
     <td align="center">
-      <img src="figures/scatter_plots/15_observed_vs_predicted_test.png" alt="Observed vs predicted (test)" width="70%">
+      <img src="docs/figures/en/scatter_plots/15_observed_vs_predicted_test.png" alt="Observed vs predicted (test)" width="70%">
     </td>
   </tr>
 </table>
@@ -1174,17 +1177,17 @@ The final model is GD, which converges to θ\*. On the test set it has an RMSE o
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures/scatter_plots/16_residuals_vs_prediction.png" alt="Residual vs prediction (test)" width="100%">
+      <img src="docs/figures/en/scatter_plots/16_residuals_vs_prediction.png" alt="Residual vs prediction (test)" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures/boxplots/16_boxplot_test_residuals.png" alt="Test residuals (ŷ − y)" width="100%">
+      <img src="docs/figures/en/boxplots/16_boxplot_test_residuals.png" alt="Test residuals (ŷ − y)" width="100%">
     </td>
   </tr>
 </table>
 
 The residuals ŷ − y have a mean of 0.006 MW and a standard deviation of 4.48 MW, the same value as the test RMSE, as it should be when the mean is almost zero. The distribution is almost symmetric (skewness −0.06 and median 0.25 MW), and 96% of the residuals are within two standard deviations of the mean, close to the 95% of a normal distribution. The extremes go from −16.8 to 23.3 MW.
 
-The plot of residual against prediction shows a slight curvature: the mean residual is −2.2 MW for predictions below 435 MW, about +1 MW between 435 and 465 MW and −1.6 MW above 475 MW ([table](docs/calculations.md)). The model underestimates PE at the extremes and overestimates it in the middle. The relation between the variables and PE is not exactly linear, and this is a limit of the linear model with these four variables.
+The plot of residual against prediction shows a slight curvature: the mean residual is −2.2 MW for predictions below 435 MW, about +1 MW between 435 and 465 MW and −1.6 MW above 475 MW ([table](docs/formulas/calculations.md)). The model underestimates PE at the extremes and overestimates it in the middle. The relation between the variables and PE is not exactly linear, and this is a limit of the linear model with these four variables.
 
 **Summary table of the settings and final results.**
 
@@ -1198,11 +1201,11 @@ The plot of residual against prediction shows a slight curvature: the mean resid
 
 RMSE values are in MW and times are those of one run, which vary slightly between runs. GD, mini-batch and SGD show the mean over the 5 seeds; the reference and GD on raw data run once. On standardised data, the three algorithms are within 0.1 of θ\* and have the same errors as the reference on the three sets. On raw data, GD with the largest stable rate falls far short: test RMSE of 14.85 MW and R² of 0.23, 469 from θ\*.
 
-Sources: [assignment](docs/assignment.md), section 8.
+Sources: [assignment](docs/assignment/assignment.md), section 8.
 
 ## Integration and validation
 
-The script [`gd_ccpp.py`](gd_ccpp.py) runs from start to end without manual changes or errors, from any folder, as described in [How to Run](#how-to-run). It prints the tables to the console and saves the 43 figures in `figures/`, organised by kind of plot. The illustration of the [side note on mini-batch](#a-side-note-batch-size-when-there-are-several-minima), with simulated data, is the only figure the script does not generate. A full run took about 90 s, with Python 3.9.6, NumPy 2.0.2, pandas 2.3.3 and matplotlib 3.9.4. The time was measured without windows, with `MPLBACKEND=Agg python gd_ccpp.py`: in matplotlib's interactive mode, each figure opens in a window and the script only continues when it is closed.
+The script [`gd_ccpp.py`](gd_ccpp.py) runs from start to end without manual changes or errors, from any folder, as described in [How to Run](#how-to-run). It prints the tables to the console and saves the 43 figures in `docs/figures/en/`, organised by kind of plot. The illustration of the [side note on mini-batch](#a-side-note-batch-size-when-there-are-several-minima), with simulated data, is the only figure the script does not generate. A full run took about 90 s, with Python 3.9.6, NumPy 2.0.2, pandas 2.3.3 and matplotlib 3.9.4. The time was measured without windows, with `MPLBACKEND=Agg python gd_ccpp.py`: in matplotlib's interactive mode, each figure opens in a window and the script only continues when it is closed.
 
 **Reproducibility.**
 
@@ -1257,4 +1260,4 @@ The code, texts, figures, reports and slides of this project are under the [MIT 
 The MIT license does not cover the third-party material included in the repository:
 
 - **CCPP data** (`data/ccpp.csv`, `data/uci_description.txt` and the derived data in `data/exports/`): dataset by Tüfekci and Kaya, distributed by the [UCI Machine Learning Repository](https://doi.org/10.24432/C5002N) under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. The CSV was obtained from the first sheet of the original file.
-- **ISEL logo** (`docs/logo/logo_isel.png`, also where it appears in other documents) and **assignment** (`docs/assignment.pdf` and its translation `docs/assignment.md`): they belong to their respective owners.
+- **ISEL logo** (`docs/logo/logo_isel.png`, also where it appears in other documents) and **assignment** (`docs/assignment/assignment.pdf` and its translation `docs/assignment/assignment.md`): they belong to their respective owners.

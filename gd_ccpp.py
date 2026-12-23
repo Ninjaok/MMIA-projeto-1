@@ -18,10 +18,10 @@ How to run (from any folder):
 The file is split into "# %%" cells: in VS Code or Spyder each cell can be run on
 its own, as in a notebook. The cell titles follow the sections of README.md, which
 holds the explanation and conclusions for every result. The formulas cited in the
-comments (F01, F02, …) are in docs/formulas.md.
+comments (F01, F02, …) are in docs/formulas/formulas.md.
 
 The script reads data/ccpp.csv, prints the tables to the console and saves the
-figures in figures/<kind of plot>/. The train, validation and test split uses seed
+figures in docs/figures/en/<kind of plot>/. The train, validation and test split uses seed
 42 and the random experiments use seeds 0 to 4 (SEEDS).
 A full run takes about a minute and a half (machine dependent).
 """
@@ -29,6 +29,7 @@ A full run takes about a minute and a half (machine dependent).
 
 # %% Setup: project folders and figure helper functions
 import os
+import sys
 
 # Folder of this file: the data is read from data/ relative to it,
 # so the script runs from any folder.
@@ -38,8 +39,8 @@ DATA_PATH = os.path.join(PROJECT_DIR, "data", "ccpp.csv")
 print("Project folder:", PROJECT_DIR)
 print("Data file:", DATA_PATH)
 
-# Every figure is saved in figures/<kind of plot>/ (PNG) before being shown.
-FIGURES_DIR = os.path.join(PROJECT_DIR, "figures")
+# Every figure is saved in docs/figures/en/<kind of plot>/ (PNG) before being shown.
+FIGURES_DIR = os.path.join(PROJECT_DIR, "docs", "figures", "en")
 os.makedirs(FIGURES_DIR, exist_ok=True)
 
 
@@ -98,6 +99,13 @@ import pandas as pd
 import matplotlib.colors
 import matplotlib.pyplot as plt
 
+# Shared plot theme, kept with the figures.
+sys.path.insert(0, os.path.join(PROJECT_DIR, "docs", "figures"))
+from plot_theme import VARIABLE_COLORS
+from plot_theme import SERIES_COLORS
+from plot_theme import ALGORITHM_COLORS
+from plot_theme import CORRELATION_COLORS
+
 
 df = pd.read_csv(DATA_PATH)
 
@@ -146,19 +154,12 @@ print(exploratory)
 # One boxplot per variable, with the descriptive statistics below the plot.
 # Whiskers follow Tukey's rule (1.5·IQR); points beyond them are the outliers.
 # The background of each boxplot shows the distribution, instead of histograms.
-VARIABLE_COLORS = {"AT": "#e09b00",   # yellow
-                   "V": "#e4572e",    # reddish orange
-                   "AP": "#9467bd",   # medium purple
-                   "RH": "#257de0",   # blue
-                   "PE": "#008a17"}   # green
 UNITS = {"AT": "°C", "V": "cm Hg", "AP": "mbar", "RH": "%", "PE": "MW"}
 VARIABLE_NAMES = {"AT": "Ambient temperature", "V": "Exhaust vacuum",
                    "AP": "Ambient pressure", "RH": "Relative humidity",
                    "PE": "Net electrical energy output"}
 
-# Common theme of line, surface and scatter plots (see docs/plot_theme.md).
-SERIES_COLORS = ["#257de0", "#e4572e", "#008a17", "#9467bd", "#e09b00", "#666666"]
-ALGORITHM_COLORS = {"GD": "#257de0", "Mini-batch": "#008a17", "SGD": "#e4572e"}
+# Common theme of line, surface and scatter plots (see docs/figures/plot_theme.md).
 
 
 def apply_theme(axis_, title=None, x_label=None, y_label=None, grid_="both", legend_=True,
@@ -339,9 +340,6 @@ from matplotlib.offsetbox import TextArea
 from mpl_toolkits.axes_grid1 import make_axes_locatable
 
 # Colour scale from −1 to +1, going through yellow at 0.
-CORRELATION_COLORS = ["#f52b2b",   # -1: red
-                    "#fffa96",   #  0: light yellow
-                    "#008a17"]   # +1: green
 correlation_map = matplotlib.colors.LinearSegmentedColormap.from_list("correlation", CORRELATION_COLORS)
 
 corr_names = list(corr_matrix.columns)
@@ -658,7 +656,7 @@ print(y_train_np[:3])
 
 # %% Theoretical background
 # This part of the README has no code: it derives the gradient and Hessian of J and shows
-# that J is strictly convex. The proofs are in docs/theory_derivation.md.
+# that J is strictly convex. The proofs are in docs/derivations/theory_derivation.md.
 
 
 # %% Reference solution θ*

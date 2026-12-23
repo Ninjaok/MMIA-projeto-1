@@ -2,7 +2,7 @@
 
 [Português](calculations.pt.md)
 
-Numerical calculations behind the results of the [README](../README.md), from the [Reference solution θ\*](../README.md#reference-solution-θ) onwards. The README presents the results and the formulas; this document shows how each number is obtained. The formulas are in the catalogue [`formulas.md`](formulas.md) and are cited by identifier (F16, F21, …). All values come from a run of [`gd_ccpp.py`](../gd_ccpp.py) (split with seed 42, experiments with seeds 0 to 4). Intermediate values are rounded; the calculations were made with all decimal places, so the last digit shown may differ. Running times change from run to run and from machine to machine; the other values repeat.
+Numerical calculations behind the results of the [README](../../README.md), from the [Reference solution θ\*](../../README.md#reference-solution-θ) onwards. The README presents the results and the formulas; this document shows how each number is obtained. The formulas are in the catalogue [`formulas.md`](formulas.md) and are cited by identifier (F16, F21, …). All values come from a run of [`gd_ccpp.py`](../../gd_ccpp.py) (split with seed 42, experiments with seeds 0 to 4). Intermediate values are rounded; the calculations were made with all decimal places, so the last digit shown may differ. Running times change from run to run and from machine to machine; the other values repeat.
 
 ## Contents
 
@@ -69,7 +69,7 @@ The first training row has AT = 13.70 °C, V = 43.22 cm Hg, AP = 1012.01 mbar, R
 
 ### 1.4 Weights in original units
 
-Standardising does not change the model, only the way it is written ([proof](standardisation_derivation.md#7-proof-standardising-does-not-change-the-model-only-its-parametrisation)). The weights in original units are the standardised weights divided by the standard deviation of each variable:
+Standardising does not change the model, only the way it is written ([proof](../derivations/standardisation_derivation.md#7-proof-standardising-does-not-change-the-model-only-its-parametrisation)). The weights in original units are the standardised weights divided by the standard deviation of each variable:
 
 | Variable | Calculation | Raw weight |
 | --- | --- | ---: |

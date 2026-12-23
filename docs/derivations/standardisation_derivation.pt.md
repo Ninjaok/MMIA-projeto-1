@@ -2,7 +2,7 @@
 
 [English](standardisation_derivation.md)
 
-Este documento guarda a construção matemática da secção [Padronização e matriz X̃](../README.pt.md#padronização-e-matriz-x̃) do README: porque padronizámos, o que a padronização faz, as provas das suas propriedades e o efeito no gradiente descendente.
+Este documento guarda a construção matemática da secção [Padronização e matriz X̃](../../README.pt.md#padronização-e-matriz-x̃) do README: porque padronizámos, o que a padronização faz, as provas das suas propriedades e o efeito no gradiente descendente.
 
 **Como está escrito.** Cada transformação tem um número (**T1, T2, …**) e três partes:
 
@@ -438,7 +438,7 @@ Os valores próprios de $R$ são 0,1021; 0,5555; 0,9069 e 2,4354 (soma 4,0, como
 
 ### O que isto significa para o gradiente descendente
 
-Na [Implementação de GD, SGD e mini-batch](../README.pt.md#implementação-de-gd-sgd-e-mini-batch) mostrámos que, no GD, o erro em cada direção própria evolui como $`c_{k+1,\,j} = (1 - \eta\lambda_j)\, c_{k,\,j}`$, e que é preciso $\eta < 2/\lambda_{\max}$ para não divergir.
+Na [Implementação de GD, SGD e mini-batch](../../README.pt.md#implementação-de-gd-sgd-e-mini-batch) mostrámos que, no GD, o erro em cada direção própria evolui como $`c_{k+1,\,j} = (1 - \eta\lambda_j)\, c_{k,\,j}`$, e que é preciso $\eta < 2/\lambda_{\max}$ para não divergir.
 
 - **Dados brutos.** O $\lambda_{\max} \approx 10^6$ obriga a $\eta < 1{,}93 \times 10^{-6}$. Com esse $\eta$, a direção mais plana ($\lambda_{\min} = 2{,}35 \times 10^{-5}$) encolhe por passo um fator $1 - \eta\lambda_{\min} \approx 1 - 4{,}5 \times 10^{-11}$, na prática 1: o GD não sai do sítio nessa direção.
 - **Dados padronizados.** Pode usar-se $\eta$ até 0,82, e a direção mais lenta encolhe por um fator $1 - \eta\lambda_{\min}$ que, com $\eta = 0{,}5$, é $0{,}949$ por passo. Reduzir o erro por $10^{6}$ nessa direção leva cerca de $\ln(10^{-6}) / \ln(1 - 1/\kappa) \approx 322$ iterações (com $\eta = 1/\lambda_{\max}$).
@@ -461,4 +461,4 @@ Na [Implementação de GD, SGD e mini-batch](../README.pt.md#implementação-de-
 | Com dados padronizados, $`H = \begin{bmatrix} 1 & 0 \\ 0 & R \end{bmatrix}`$: $b$ desacopla-se dos pesos | T11 a T14 |
 | $\kappa$ passa de $4{,}41 \times 10^{10}$ para 23,84, e o limite de $\eta$ de $1{,}93 \times 10^{-6}$ para 0,82 | T15 e secção 9 |
 
-Fontes: [enunciado](assignment.pdf), secções 2 e 5.3; Aggarwal [[1]](../README.pt.md#referências), secções 2.9 (matrizes mal condicionadas) e 4.5.5; [`theory_derivation.pt.md`](theory_derivation.pt.md) (gradiente e Hessiana de $J$).
+Fontes: [enunciado](../assignment/assignment.pdf), secções 2 e 5.3; Aggarwal [[1]](../../README.pt.md#referências), secções 2.9 (matrizes mal condicionadas) e 4.5.5; [`theory_derivation.pt.md`](theory_derivation.pt.md) (gradiente e Hessiana de $J$).

@@ -2,7 +2,7 @@
 
 [English](theory_derivation.md)
 
-Este documento guarda as provas completas da secção [Fundamentação teórica](../README.pt.md#fundamentação-teórica) do README. Responde às cinco alíneas da secção 3.1 do enunciado:
+Este documento guarda as provas completas da secção [Fundamentação teórica](../../README.pt.md#fundamentação-teórica) do README. Responde às cinco alíneas da secção 3.1 do enunciado:
 
 1. $\nabla_w J(w,b)$ e $\partial J/\partial b$ → secção 2;
 2. $\nabla J(\theta)$ na forma matricial → secções 3 e 4;
@@ -580,4 +580,4 @@ Seja $`d = \theta - \theta^*`$ e $H = V\Lambda V^\top$ (P14), com $c = V^\top d$
 | $\mathrm{rank}(\tilde X) = p+1$ ⇒ $H$ definida positiva ⇒ minimizador único | 4 | T19, T20 |
 | Mínimo local = mínimo global; $`\nabla J = H(\theta - \theta^*)`$; $`\lVert\theta - \theta^*\rVert \le \lVert\nabla J\rVert/\lambda_{\min}`$ | 5 | T21 a T23 |
 
-Fontes: [enunciado](assignment.pdf), secção 3.1; Aggarwal [[1]](../README.pt.md#referências), secções 3.3.8 (matrizes semidefinidas positivas), 4.3 (funções convexas) e 4.6.2 (identidades de cálculo matricial); Bishop [[2]](../README.pt.md#referências), secção 3.1.1.
+Fontes: [enunciado](../assignment/assignment.pdf), secção 3.1; Aggarwal [[1]](../../README.pt.md#referências), secções 3.3.8 (matrizes semidefinidas positivas), 4.3 (funções convexas) e 4.6.2 (identidades de cálculo matricial); Bishop [[2]](../../README.pt.md#referências), secção 3.1.1.

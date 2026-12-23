@@ -83,7 +83,7 @@ O projeto de [MMIA-projeto-1](https://github.com/Ninjaok/MMIA-projeto-1) tem com
 
 ## Como Executar o Projeto
 
-O projeto corre localmente, sem Google Colab nem Jupyter. Todo o código está em [`gd_ccpp.pt.py`](gd_ccpp.pt.py), dividido em células `# %%` que também se podem correr uma a uma no VS Code ou no Spyder. As anotações e conclusões de cada secção estão na [Introducao](#introducao). O enunciado está em [`docs/assignment.pdf`](docs/assignment.pdf).
+O projeto corre localmente, sem Google Colab nem Jupyter. Todo o código está em [`gd_ccpp.pt.py`](gd_ccpp.pt.py), dividido em células `# %%` que também se podem correr uma a uma no VS Code ou no Spyder. As anotações e conclusões de cada secção estão na [Introducao](#introducao). O enunciado está em [`docs/assignment/assignment.pdf`](docs/assignment/assignment.pdf).
 
 **Requisitos:** Python 3.9 ou superior, com `numpy`, `pandas` e `matplotlib` (ver [`requirements.txt`](requirements.txt)).
 
@@ -132,7 +132,7 @@ Adicionalmente, procura-se avaliar a influência dos diferentes hiperparâmetros
 
 ## Introducao
 
-As fórmulas do relatório estão reunidas em [`docs/formulas.pt.md`](docs/formulas.pt.md), cada uma com um identificador (F01, F02, …). No texto, cada fórmula aparece por extenso, seguida do identificador, que liga à entrada correspondente do catálogo. As contas numéricas, passo a passo, estão em [`docs/calculations.pt.md`](docs/calculations.pt.md).
+As fórmulas do relatório estão reunidas em [`docs/formulas/formulas.pt.md`](docs/formulas/formulas.pt.md), cada uma com um identificador (F01, F02, …). No texto, cada fórmula aparece por extenso, seguida do identificador, que liga à entrada correspondente do catálogo. As contas numéricas, passo a passo, estão em [`docs/formulas/calculations.pt.md`](docs/formulas/calculations.pt.md).
 
 ### Preparação e validação do dataset
 
@@ -142,7 +142,7 @@ Durante o processo de validação, identificámos **41 linhas duplicadas**, corr
 
 Optámos por **não remover as observações duplicadas**, uma vez que, de acordo com o enunciado, a sua remoção altera as médias e os desvios-padrão em menos de 0,03. Esta variação é considerada pouco significativa, pelo que a manutenção de todas as observações não compromete de forma relevante os resultados da análise.
 
-Fontes: [enunciado](docs/assignment.pdf), secção 2; dados [[6]](#referências).
+Fontes: [enunciado](docs/assignment/assignment.pdf), secção 2; dados [[6]](#referências).
 
 ### Análise das estatísticas descritivas
 
@@ -151,23 +151,23 @@ Calculamos as estatísticas descritivas, as distribuições das 5 variáveis e a
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures_pt/boxplots/01_boxplot_ap.png" alt="Boxplot da AP (pressão ambiente, mbar) com a distribuição ao fundo, a média, a mediana, os outliers e as estatísticas descritivas" width="100%">
+      <img src="docs/figures/pt/boxplots/01_boxplot_ap.png" alt="Boxplot da AP (pressão ambiente, mbar) com a distribuição ao fundo, a média, a mediana, os outliers e as estatísticas descritivas" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures_pt/boxplots/01_boxplot_at.png" alt="Boxplot da AT (temperatura ambiente, °C) com a distribuição ao fundo, a média, a mediana, os outliers e as estatísticas descritivas" width="100%">
+      <img src="docs/figures/pt/boxplots/01_boxplot_at.png" alt="Boxplot da AT (temperatura ambiente, °C) com a distribuição ao fundo, a média, a mediana, os outliers e as estatísticas descritivas" width="100%">
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures_pt/boxplots/01_boxplot_v.png" alt="Boxplot do V (vácuo de exaustão, cm Hg) com a distribuição ao fundo, a média, a mediana, os outliers e as estatísticas descritivas" width="100%">
+      <img src="docs/figures/pt/boxplots/01_boxplot_v.png" alt="Boxplot do V (vácuo de exaustão, cm Hg) com a distribuição ao fundo, a média, a mediana, os outliers e as estatísticas descritivas" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures_pt/boxplots/01_boxplot_rh.png" alt="Boxplot da RH (humidade relativa, %) com a distribuição ao fundo, a média, a mediana, os outliers e as estatísticas descritivas" width="100%">
+      <img src="docs/figures/pt/boxplots/01_boxplot_rh.png" alt="Boxplot da RH (humidade relativa, %) com a distribuição ao fundo, a média, a mediana, os outliers e as estatísticas descritivas" width="100%">
     </td>
   </tr>
 <tr>
   <td colspan="2" align="center" valign="top">
-    <img src="figures_pt/boxplots/01_boxplot_pe.png" alt="Boxplot da PE (produção líquida de energia elétrica, MW) com a distribuição ao fundo, a média, a mediana, os outliers e as estatísticas descritivas" width="50%">
+    <img src="docs/figures/pt/boxplots/01_boxplot_pe.png" alt="Boxplot da PE (produção líquida de energia elétrica, MW) com a distribuição ao fundo, a média, a mediana, os outliers e as estatísticas descritivas" width="50%">
   </td>
 </tr>
 </table>
@@ -199,14 +199,14 @@ Medimos a relação linear entre cada par de variáveis com o coeficiente de cor
 r_{xy} = \frac{\sum_i (x_i - \bar x)(y_i - \bar y)}{\sqrt{\sum_i (x_i - \bar x)^2}\,\sqrt{\sum_i (y_i - \bar y)^2}}, \qquad -1 \le r_{xy} \le 1.
 ```
 
-> Fórmula **[F01](docs/formulas.pt.md#f01-coeficiente-de-correlação-de-pearson)**: Coeficiente de correlação de Pearson.
+> Fórmula **[F01](docs/formulas/formulas.pt.md#f01-coeficiente-de-correlação-de-pearson)**: Coeficiente de correlação de Pearson.
 
 Perto de 1, as duas variáveis sobem juntas; perto de −1, quando uma sobe a outra desce; perto de 0, não há relação linear. A matriz de correlações das cinco variáveis, calculada nas 9568 observações, é:
 
 <table>
   <tr>
     <td align="center">
-      <img src="figures_pt/heatmaps/02_matriz_correlacoes.png" alt="Mapa de calor das correlações de Pearson entre AT, V, AP, RH e PE, só com os pares abaixo da diagonal" width="100%">
+      <img src="docs/figures/pt/heatmaps/02_matriz_correlacoes.png" alt="Mapa de calor das correlações de Pearson entre AT, V, AP, RH e PE, só com os pares abaixo da diagonal" width="100%">
     </td>
   </tr>
 </table>
@@ -220,18 +220,18 @@ A tabela classifica a correlação de cada variável explicativa com a PE. O qua
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures_pt/scatter_plots/03_correlacao_pe_at.png" alt="Dispersão da PE em função da AT, com a reta dos mínimos quadrados e a banda de predição de 95 %" width="100%">
+      <img src="docs/figures/pt/scatter_plots/03_correlacao_pe_at.png" alt="Dispersão da PE em função da AT, com a reta dos mínimos quadrados e a banda de predição de 95 %" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures_pt/scatter_plots/03_correlacao_pe_v.png" alt="Dispersão da PE em função do V, com a reta dos mínimos quadrados e a banda de predição de 95 %" width="100%">
+      <img src="docs/figures/pt/scatter_plots/03_correlacao_pe_v.png" alt="Dispersão da PE em função do V, com a reta dos mínimos quadrados e a banda de predição de 95 %" width="100%">
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures_pt/scatter_plots/03_correlacao_pe_ap.png" alt="Dispersão da PE em função da AP, com a reta dos mínimos quadrados e a banda de predição de 95 %" width="100%">
+      <img src="docs/figures/pt/scatter_plots/03_correlacao_pe_ap.png" alt="Dispersão da PE em função da AP, com a reta dos mínimos quadrados e a banda de predição de 95 %" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures_pt/scatter_plots/03_correlacao_pe_rh.png" alt="Dispersão da PE em função da RH, com a reta dos mínimos quadrados e a banda de predição de 95 %" width="100%">
+      <img src="docs/figures/pt/scatter_plots/03_correlacao_pe_rh.png" alt="Dispersão da PE em função da RH, com a reta dos mínimos quadrados e a banda de predição de 95 %" width="100%">
     </td>
   </tr>
 </table>
@@ -242,7 +242,7 @@ Cada gráfico mostra a nuvem de pontos da PE contra uma variável explicativa, a
 \hat y(x) \pm t_{0{,}975;\,n-2}\; s\, \sqrt{1 + \frac{1}{n} + \frac{(x - \bar x)^2}{S_{xx}}}, \qquad s = \sqrt{\frac{\sum_i (y_i - \hat y_i)^2}{n - 2}}, \qquad S_{xx} = \sum_i (x_i - \bar x)^2,
 ```
 
-> Fórmula **[F02](docs/formulas.pt.md#f02-banda-de-predição-de-95-)**: Banda de predição de 95 %.
+> Fórmula **[F02](docs/formulas/formulas.pt.md#f02-banda-de-predição-de-95-)**: Banda de predição de 95 %.
 
 com $`t_{0{,}975;\,n-2} \approx 1{,}96`$, porque $n = 9568$. O termo $1$ dentro da raiz é o ruído de cada observação; os outros dois são a incerteza da própria reta.
 
@@ -264,7 +264,7 @@ com $`t_{0{,}975;\,n-2} \approx 1{,}96`$, porque $n = 9568$. O termo $1$ dentro 
 
 A classificação usa os limites |r| ≥ 0,7 (forte) e 0,3 ≤ |r| < 0,7 (moderada), escolhidos por nós como convenção.
 
-Fontes: [enunciado](docs/assignment.pdf), secção 5.1; Aggarwal [[1]](#referências), secção 4.5.5.
+Fontes: [enunciado](docs/assignment/assignment.pdf), secção 5.1; Aggarwal [[1]](#referências), secção 4.5.5.
 
 ### Divisão do dataset
 
@@ -274,20 +274,20 @@ As 9568 observações foram baralhadas com `np.random.default_rng(42).permutatio
 n_{\text{treino}} = \mathrm{round}(0{,}70\, n) = 6698, \qquad n_{\text{validação}} = \mathrm{round}(0{,}15\, n) = 1435, \qquad n_{\text{teste}} = n - n_{\text{treino}} - n_{\text{validação}} = 1435.
 ```
 
-> Fórmula **[F03](docs/formulas.pt.md#f03-tamanhos-dos-conjuntos-de-treino-validação-e-teste)**: Tamanhos dos conjuntos de treino, validação e teste.
+> Fórmula **[F03](docs/formulas/formulas.pt.md#f03-tamanhos-dos-conjuntos-de-treino-validação-e-teste)**: Tamanhos dos conjuntos de treino, validação e teste.
 
 <table>
   <tr>
     <td colspan="2" align="center" valign="top">
-      <img src="figures_pt/boxplots/04_boxplot_combinado_1_treino.png" alt="Boxplots e violinos das cinco variáveis padronizadas no conjunto de treino" width="80%">
+      <img src="docs/figures/pt/boxplots/04_boxplot_combinado_1_treino.png" alt="Boxplots e violinos das cinco variáveis padronizadas no conjunto de treino" width="80%">
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures_pt/boxplots/04_boxplot_combinado_2_validacao.png" alt="Boxplots e violinos das cinco variáveis padronizadas no conjunto de validação" width="100%">
+      <img src="docs/figures/pt/boxplots/04_boxplot_combinado_2_validacao.png" alt="Boxplots e violinos das cinco variáveis padronizadas no conjunto de validação" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures_pt/boxplots/04_boxplot_combinado_3_teste.png" alt="Boxplots e violinos das cinco variáveis padronizadas no conjunto de teste" width="100%">
+      <img src="docs/figures/pt/boxplots/04_boxplot_combinado_3_teste.png" alt="Boxplots e violinos das cinco variáveis padronizadas no conjunto de teste" width="100%">
     </td>
   </tr>
 </table>
@@ -306,7 +306,7 @@ Cada gráfico mostra as cinco variáveis de um conjunto, padronizadas com μ e �
 - **Conjuntos representativos.** A média e o desvio-padrão da PE são quase iguais nos três conjuntos (diferença máxima de 1,0 MW na média), por isso nenhum fica com uma parte "mais fácil" ou "mais difícil" dos dados.
 - **O teste fica de fora até ao fim.** Nenhuma decisão (padronização, η, B, decaimento) usa o teste; só assim o erro de teste estima o desempenho em dados novos.
 
-Fontes: [enunciado](docs/assignment.pdf), secção 5.2.
+Fontes: [enunciado](docs/assignment/assignment.pdf), secção 5.2.
 
 ## Padronização e matriz X̃
 
@@ -322,7 +322,7 @@ A coluna de 1s do termo independente foi acrescentada depois da padronização, 
 
 ### Fundamentação teórica
 
-Antes de correr qualquer algoritmo, convém conhecer o "terreno" que ele vai percorrer. Esta secção mostra que a função de custo da regressão linear tem a forma de uma taça: tem um único ponto mais baixo e nenhum buraco secundário onde o gradiente descendente possa ficar preso. As provas completas, passo a passo e testadas num exemplo pequeno, estão em [`docs/theory_derivation.pt.md`](docs/theory_derivation.pt.md).
+Antes de correr qualquer algoritmo, convém conhecer o "terreno" que ele vai percorrer. Esta secção mostra que a função de custo da regressão linear tem a forma de uma taça: tem um único ponto mais baixo e nenhum buraco secundário onde o gradiente descendente possa ficar preso. As provas completas, passo a passo e testadas num exemplo pequeno, estão em [`docs/derivations/theory_derivation.pt.md`](docs/derivations/theory_derivation.pt.md).
 
 **A função de custo.** Para cada observação, o resíduo $r_i$ é a diferença entre a PE prevista pelo modelo e a PE real. A função de custo J é a média dos quadrados dos resíduos, a dividir por 2. O ½ serve só para simplificar a derivada.
 
@@ -330,7 +330,7 @@ Antes de correr qualquer algoritmo, convém conhecer o "terreno" que ele vai per
 J(w, b) = \frac{1}{2N}\sum_{i=1}^{N}\left(w^\top x_i + b - y_i\right)^2 = \frac{1}{2N}\sum_{i=1}^{N} r_i^2, \qquad r_i = w^\top x_i + b - y_i
 ```
 
-> Fórmula **[F06](docs/formulas.pt.md#f06-função-de-custo-jw-b)**: Função de custo J(w, b).
+> Fórmula **[F06](docs/formulas/formulas.pt.md#f06-função-de-custo-jw-b)**: Função de custo J(w, b).
 
 Juntando o termo independente b e os pesos w num único vetor θ, a mesma função escreve-se de forma compacta com a matriz X̃:
 
@@ -338,7 +338,7 @@ Juntando o termo independente b e os pesos w num único vetor θ, a mesma funç�
 J(\theta) = \frac{1}{2N}\left\lVert \tilde X\theta - y \right\rVert_2^2
 ```
 
-> Fórmula **[F07](docs/formulas.pt.md#f07-função-de-custo-na-forma-matricial)**: Função de custo na forma matricial.
+> Fórmula **[F07](docs/formulas/formulas.pt.md#f07-função-de-custo-na-forma-matricial)**: Função de custo na forma matricial.
 
 **O gradiente.** O gradiente indica, para cada parâmetro, para que lado J aumenta e com que rapidez. O gradiente descendente dá um passo no sentido contrário. Derivando a soma termo a termo:
 
@@ -346,13 +346,13 @@ J(\theta) = \frac{1}{2N}\left\lVert \tilde X\theta - y \right\rVert_2^2
 \frac{\partial J}{\partial w_j} = \frac{1}{2N}\sum_{i=1}^{N} 2\, r_i\, x_{ij} = \frac{1}{N}\sum_{i=1}^{N} r_i\, x_{ij}, \qquad \frac{\partial J}{\partial b} = \frac{1}{2N}\sum_{i=1}^{N} 2\, r_i = \frac{1}{N}\sum_{i=1}^{N} r_i
 ```
 
-> Fórmula **[F08](docs/formulas.pt.md#f08-derivadas-parciais-de-j)**: Derivadas parciais de J.
+> Fórmula **[F08](docs/formulas/formulas.pt.md#f08-derivadas-parciais-de-j)**: Derivadas parciais de J.
 
 ```math
 \boxed{\nabla_w J(w, b) = \frac{1}{N}\sum_{i=1}^{N} r_i\, x_i, \qquad \frac{\partial J}{\partial b} = \frac{1}{N}\sum_{i=1}^{N} r_i}
 ```
 
-> Fórmula **[F09](docs/formulas.pt.md#f09-gradiente-de-j-em-relação-a-w-e-b)**: Gradiente de J em relação a w e b.
+> Fórmula **[F09](docs/formulas/formulas.pt.md#f09-gradiente-de-j-em-relação-a-w-e-b)**: Gradiente de J em relação a w e b.
 
 As fórmulas têm uma leitura direta. A derivada em ordem a b é a média dos resíduos: se o modelo prevê, em média, acima do real, b deve descer. A derivada em ordem a cada peso $w_j$ é a média dos resíduos multiplicados pela variável $x_j$, por isso as observações com maior erro e maior valor de $x_j$ pesam mais na correção.
 
@@ -362,13 +362,13 @@ Em forma matricial, abrindo o quadrado e derivando, chega-se ao mesmo resultado.
 \left\lVert \tilde X\theta - y \right\rVert^2 = \theta^\top \tilde X^\top \tilde X\, \theta - 2\, y^\top \tilde X\, \theta + y^\top y
 ```
 
-> Fórmula **[F10](docs/formulas.pt.md#f10-expansão-do-quadrado-do-resíduo)**: Expansão do quadrado do resíduo.
+> Fórmula **[F10](docs/formulas/formulas.pt.md#f10-expansão-do-quadrado-do-resíduo)**: Expansão do quadrado do resíduo.
 
 ```math
 \nabla \left\lVert \tilde X\theta - y \right\rVert^2 = 2\tilde X^\top \tilde X\,\theta - 2\tilde X^\top y \qquad\Longrightarrow\qquad \boxed{\nabla J(\theta) = \frac{1}{N}\tilde X^\top\left(\tilde X\theta - y\right)}
 ```
 
-> Fórmula **[F11](docs/formulas.pt.md#f11-gradiente-na-forma-matricial)**: Gradiente na forma matricial.
+> Fórmula **[F11](docs/formulas/formulas.pt.md#f11-gradiente-na-forma-matricial)**: Gradiente na forma matricial.
 
 **A Hessiana.** A Hessiana H reúne as segundas derivadas de J. Mede a curvatura da taça, ou seja, quão depressa o gradiente muda quando os parâmetros mudam:
 
@@ -376,9 +376,9 @@ Em forma matricial, abrindo o quadrado e derivando, chega-se ao mesmo resultado.
 \boxed{H = \nabla^2 J(\theta) = \frac{1}{N}\tilde X^\top \tilde X}, \qquad H_{jk} = \frac{\partial^2 J}{\partial\theta_j\,\partial\theta_k} = \frac{1}{N}\sum_{i=1}^{N}\tilde x_{ij}\,\tilde x_{ik}
 ```
 
-> Fórmula **[F12](docs/formulas.pt.md#f12-hessiana-de-j)**: Hessiana de J.
+> Fórmula **[F12](docs/formulas/formulas.pt.md#f12-hessiana-de-j)**: Hessiana de J.
 
-H não depende de θ, só dos dados: a curvatura é a mesma em todos os pontos, como numa parábola. Com dados padronizados, a diagonal de H tem só 1s e, fora da diagonal, aparecem as correlações entre as variáveis explicativas ([prova](docs/standardisation_derivation.pt.md#8-prova-com-dados-padronizados-a-hessiana-é-a-matriz-de-correlações)).
+H não depende de θ, só dos dados: a curvatura é a mesma em todos os pontos, como numa parábola. Com dados padronizados, a diagonal de H tem só 1s e, fora da diagonal, aparecem as correlações entre as variáveis explicativas ([prova](docs/derivations/standardisation_derivation.pt.md#8-prova-com-dados-padronizados-a-hessiana-é-a-matriz-de-correlações)).
 
 **Convexidade.** A curvatura numa direção qualquer $v$ é uma soma de quadrados, por isso nunca é negativa:
 
@@ -386,7 +386,7 @@ H não depende de θ, só dos dados: a curvatura é a mesma em todos os pontos, 
 v^\top H\, v = \frac{1}{N}\, v^\top\tilde X^\top\tilde X\, v = \frac{1}{N}\,(\tilde X v)^\top(\tilde X v) = \frac{1}{N}\left\lVert \tilde X v \right\rVert_2^2 \;\ge\; 0
 ```
 
-> Fórmula **[F13](docs/formulas.pt.md#f13-hessiana-semidefinida-positiva)**: Hessiana semidefinida positiva.
+> Fórmula **[F13](docs/formulas/formulas.pt.md#f13-hessiana-semidefinida-positiva)**: Hessiana semidefinida positiva.
 
 Isto quer dizer que J é convexa: em nenhuma direção a superfície se curva para baixo. Vale para quaisquer dados.
 
@@ -396,7 +396,7 @@ A curvatura só pode ser zero numa direção se uma das colunas de X̃ se puder 
 \mathrm{rank}(\tilde X) = 5 \;\Longrightarrow\; v^\top H v > 0 \ \ \forall\, v \ne 0 \;\Longrightarrow\; H \text{ definida positiva} \;\Longrightarrow\; J \text{ estritamente convexa} \;\Longrightarrow\; \theta^* \text{ único}
 ```
 
-> Fórmula **[F14](docs/formulas.pt.md#f14-convexidade-estrita-e-unicidade-do-mínimo)**: Convexidade estrita e unicidade do mínimo.
+> Fórmula **[F14](docs/formulas/formulas.pt.md#f14-convexidade-estrita-e-unicidade-do-mínimo)**: Convexidade estrita e unicidade do mínimo.
 
 Nos dados brutos, o menor valor próprio está muito perto de zero. O AP varia pouco em relação ao seu valor médio, por isso a sua coluna é quase um múltiplo da coluna de 1s. A taça fica quase plana nessa direção e parece mais uma ravina comprida do que uma taça redonda. É esta a origem do mau condicionamento estudado na secção seguinte.
 
@@ -406,7 +406,7 @@ Nos dados brutos, o menor valor próprio está muito perto de zero. O AP varia p
 J(\theta) \ge J(\theta_0) + \nabla J(\theta_0)^\top (\theta - \theta_0) \quad \text{para quaisquer } \theta, \theta_0.
 ```
 
-> Fórmula **[F15](docs/formulas.pt.md#f15-desigualdade-de-convexidade)**: Desigualdade de convexidade.
+> Fórmula **[F15](docs/formulas/formulas.pt.md#f15-desigualdade-de-convexidade)**: Desigualdade de convexidade.
 
 Num ponto onde o gradiente é zero, o plano tangente é horizontal, e J não pode descer abaixo dele em parte nenhuma. Daqui saem três consequências práticas:
 
@@ -414,11 +414,11 @@ Num ponto onde o gradiente é zero, o plano tangente é horizontal, e J não pod
 2. **A inicialização não muda o destino.** Como o mínimo é único, todas as inicializações levam ao mesmo θ\*, se o algoritmo convergir. Só muda o número de iterações.
 3. **Parar quando o gradiente é pequeno faz sentido, mas com cuidado.** O gradiente só é zero em θ\*, por isso o critério $\lVert\nabla J(\theta)\rVert < \varepsilon$ é razoável. Mas numa zona quase plana o gradiente é pequeno mesmo longe do fundo. A distância ao mínimo fica limitada por $`\lVert\theta - \theta^*\rVert \le \lVert\nabla J(\theta)\rVert / \lambda_{\min}`$: cerca de 9,8·ε nos dados padronizados, mas cerca de 4,3 × 10⁴·ε nos brutos.
 
-Fontes: [enunciado](docs/assignment.pdf), secção 3.1; Aggarwal [[1]](#referências), secções 3.3.7 (matrizes simétricas), 4.3 (convexidade) e 4.7 (regressão linear).
+Fontes: [enunciado](docs/assignment/assignment.pdf), secção 3.1; Aggarwal [[1]](#referências), secções 3.3.7 (matrizes simétricas), 4.3 (convexidade) e 4.7 (regressão linear).
 
 ## Solução de referência θ\*
 
-A solução de referência θ\* é o mínimo exato de J no treino. Serve para medir até onde chegam o GD, o SGD e o mini-batch, através da distância ‖θ − θ\*‖. Calculámo-la por decomposição QR, sem formar nem inverter X̃ᵀX̃, e confirmámo-la pela pseudoinversa. As contas numéricas desta secção estão em [`docs/calculations.pt.md`](docs/calculations.pt.md#1-solução-de-referência).
+A solução de referência θ\* é o mínimo exato de J no treino. Serve para medir até onde chegam o GD, o SGD e o mini-batch, através da distância ‖θ − θ\*‖. Calculámo-la por decomposição QR, sem formar nem inverter X̃ᵀX̃, e confirmámo-la pela pseudoinversa. As contas numéricas desta secção estão em [`docs/formulas/calculations.pt.md`](docs/formulas/calculations.pt.md#1-solução-de-referência).
 
 **Equações normais.** No mínimo, o gradiente anula-se. Multiplicando por $N > 0$ e distribuindo:
 
@@ -426,7 +426,7 @@ A solução de referência θ\* é o mínimo exato de J no treino. Serve para me
 \nabla J(\theta^*) = \frac{1}{N}\tilde X^\top\left(\tilde X\theta^* - y\right) = 0 \;\Longrightarrow\; \tilde X^\top\tilde X\theta^* - \tilde X^\top y = 0 \;\Longrightarrow\; \boxed{\tilde X^\top\tilde X\,\theta^* = \tilde X^\top y}
 ```
 
-> Fórmula **[F16](docs/formulas.pt.md#f16-equações-normais)**: Equações normais.
+> Fórmula **[F16](docs/formulas/formulas.pt.md#f16-equações-normais)**: Equações normais.
 
 São 5 equações lineares em 5 incógnitas. Geometricamente, $`\tilde X^\top r^* = 0`$: no ótimo, o vetor dos resíduos é perpendicular a todas as colunas de $\tilde X$.
 
@@ -440,7 +440,7 @@ Com X̃ = QR, em que Q (6698 × 5) tem colunas ortonormais, QᵀQ = I, e R (5 ×
 (QR)^\top(QR)\,\theta^* = (QR)^\top y \;\Longrightarrow\; R^\top \underbrace{Q^\top Q}_{=\,I} R\,\theta^* = R^\top Q^\top y \;\Longrightarrow\; R^\top\left(R\theta^* - Q^\top y\right) = 0 \;\Longrightarrow\; \boxed{R\,\theta^* = Q^\top y}
 ```
 
-> Fórmula **[F17](docs/formulas.pt.md#f17-resolução-por-decomposição-qr)**: Resolução por decomposição QR.
+> Fórmula **[F17](docs/formulas/formulas.pt.md#f17-resolução-por-decomposição-qr)**: Resolução por decomposição QR.
 
 Como Rᵀ é invertível, Rᵀv = 0 implica v = 0, e fica só o sistema triangular Rθ\* = Qᵀy. Resolve-se por substituição regressiva, da última equação para a primeira, sem calcular nenhuma inversa:
 
@@ -448,7 +448,7 @@ Como Rᵀ é invertível, Rᵀv = 0 implica v = 0, e fica só o sistema triangul
 \theta_k = \frac{\left(Q^\top y\right)_k - \sum_{l > k} R_{kl}\,\theta_l}{R_{kk}}, \qquad k = 5, 4, \dots, 1
 ```
 
-> Fórmula **[F18](docs/formulas.pt.md#f18-substituição-regressiva)**: Substituição regressiva.
+> Fórmula **[F18](docs/formulas/formulas.pt.md#f18-substituição-regressiva)**: Substituição regressiva.
 
 No código, `np.linalg.qr` calcula Q e R, e `np.linalg.solve(R, Qt_y)` resolve o sistema triangular.
 
@@ -462,7 +462,7 @@ O vetor Qᵀy tem 5 valores, um por coluna de Q, e cada um é a projeção de y 
 
 Qᵀy = (−37 189,35; −1328,96; −180,11; 58,93; −145,14).
 
-Estes valores ainda não são os parâmetros do modelo. É a matriz R que liga as colunas de Q às colunas de X̃, e os parâmetros saem da resolução de Rθ = Qᵀy. O primeiro valor já mostra qual vai ser o termo independente. A primeira coluna de Q é a coluna de 1s normalizada, por isso esse valor é √N vezes a média da PE, com o sinal trocado pela convenção do NumPy. Como as colunas padronizadas são perpendiculares à coluna de 1s, a primeira equação do sistema só envolve b, e b\* sai igual à média da PE no treino ([conta](docs/calculations.pt.md#11-matriz-r-e-lado-direito)).
+Estes valores ainda não são os parâmetros do modelo. É a matriz R que liga as colunas de Q às colunas de X̃, e os parâmetros saem da resolução de Rθ = Qᵀy. O primeiro valor já mostra qual vai ser o termo independente. A primeira coluna de Q é a coluna de 1s normalizada, por isso esse valor é √N vezes a média da PE, com o sinal trocado pela convenção do NumPy. Como as colunas padronizadas são perpendiculares à coluna de 1s, a primeira equação do sistema só envolve b, e b\* sai igual à média da PE no treino ([conta](docs/formulas/calculations.pt.md#11-matriz-r-e-lado-direito)).
 
 ### Cálculo e verificação de θ\*
 
@@ -475,7 +475,7 @@ Como R é triangular superior, `np.linalg.solve` resolve Rθ = Qᵀy por substit
 
 Para confirmar, calculámos θ\* de novo com `np.linalg.lstsq`, que resolve os mínimos quadrados por outro método, a decomposição em valores singulares (a via da pseudoinversa). Os dois vetores coincidem (`np.allclose` devolve `True`), e X̃ tem característica 5: as cinco colunas são linearmente independentes, a condição de unicidade da [Fundamentação teórica](#fundamentação-teórica).
 
-As duas linhas da tabela descrevem o mesmo modelo. Os pesos brutos são os padronizados a dividir pelo desvio-padrão de cada variável, por exemplo −14,8587/7,4629 = −1,991 MW por °C, e as previsões são iguais ([conta](docs/calculations.pt.md#14-pesos-em-unidades-originais)). Como teste final, a previsão da primeira linha do treino, feita à mão com θ\*, é 469,01 MW, para uma PE real de 463,99 MW ([conta](docs/calculations.pt.md#13-previsão-da-primeira-linha-do-treino)).
+As duas linhas da tabela descrevem o mesmo modelo. Os pesos brutos são os padronizados a dividir pelo desvio-padrão de cada variável, por exemplo −14,8587/7,4629 = −1,991 MW por °C, e as previsões são iguais ([conta](docs/formulas/calculations.pt.md#14-pesos-em-unidades-originais)). Como teste final, a previsão da primeira linha do treino, feita à mão com θ\*, é 469,01 MW, para uma PE real de 463,99 MW ([conta](docs/formulas/calculations.pt.md#13-previsão-da-primeira-linha-do-treino)).
 
 ### Verificação do QR e de θ\*
 
@@ -487,7 +487,7 @@ Um gradiente nulo garante um ponto estacionário. Que esse ponto é o único mí
 J(\theta^* + d) = \frac{1}{2N}\left\lVert r^* + \tilde X d \right\rVert^2 = \underbrace{\frac{1}{2N}\lVert r^*\rVert^2}_{J(\theta^*)} + \underbrace{d^\top\left(\tfrac{1}{N}\tilde X^\top r^*\right)}_{=\,0} + \frac{1}{2N}\lVert\tilde X d\rVert^2 \;\Longrightarrow\; \boxed{J(\theta^* + d) = J(\theta^*) + \tfrac{1}{2}\, d^\top H\, d}
 ```
 
-> Fórmula **[F19](docs/formulas.pt.md#f19-expansão-de-j-em-torno-de-θ)**: Expansão de J em torno de θ*.
+> Fórmula **[F19](docs/formulas/formulas.pt.md#f19-expansão-de-j-em-torno-de-θ)**: Expansão de J em torno de θ*.
 
 Como todos os valores próprios de H são positivos (o menor é 0,1021), $d^\top H d > 0$ para qualquer $d \ne 0$: qualquer afastamento de θ\* aumenta J. A igualdade é exata, e não uma aproximação, porque J é quadrática. Substituindo X̃ᵀy = X̃ᵀX̃θ\* no gradiente, obtém-se ainda uma forma que vai ser usada na implementação:
 
@@ -495,7 +495,7 @@ Como todos os valores próprios de H são positivos (o menor é 0,1021), $d^\top
 \boxed{\nabla J(\theta) = H\,(\theta - \theta^*)}
 ```
 
-> Fórmula **[F20](docs/formulas.pt.md#f20-gradiente-em-função-de-θ--θ)**: Gradiente em função de θ − θ*.
+> Fórmula **[F20](docs/formulas/formulas.pt.md#f20-gradiente-em-função-de-θ--θ)**: Gradiente em função de θ − θ*.
 
 ### Fórmulas da Hessiana e do condicionamento
 
@@ -505,17 +505,17 @@ Os valores próprios λ de H resolvem Hv = λv e são as curvaturas de J nas dir
 \kappa = \frac{\lambda_{\max}}{\lambda_{\min}}, \qquad 0 < \eta < \frac{2}{\lambda_{\max}}, \qquad \frac{\text{eixo maior}}{\text{eixo menor}} = \sqrt{\kappa}
 ```
 
-> Fórmula **[F21](docs/formulas.pt.md#f21-número-de-condição-e-limite-da-taxa-de-aprendizagem)**: Número de condição e limite da taxa de aprendizagem.
+> Fórmula **[F21](docs/formulas/formulas.pt.md#f21-número-de-condição-e-limite-da-taxa-de-aprendizagem)**: Número de condição e limite da taxa de aprendizagem.
 
 O limite de η vem do caso a uma dimensão. Em $J(\theta) = \frac{\lambda}{2}\theta^2$, um passo de GD dá $`\theta_{\text{novo}} = (1 - \eta\lambda)\,\theta`$, que só converge se $\lvert 1 - \eta\lambda\rvert < 1$, ou seja, $0 < \eta < 2/\lambda$. Com várias direções, manda a de maior curvatura. As curvas de nível J = c são elipses com semieixos proporcionais a $1/\sqrt{\lambda}$, daí a razão √κ entre o eixo maior e o menor.
 
-Nos dados padronizados, H é a matriz de correlações das variáveis explicativas no treino, com a linha e a coluna de b à parte ([prova](docs/standardisation_derivation.pt.md#8-prova-com-dados-padronizados-a-hessiana-é-a-matriz-de-correlações)):
+Nos dados padronizados, H é a matriz de correlações das variáveis explicativas no treino, com a linha e a coluna de b à parte ([prova](docs/derivations/standardisation_derivation.pt.md#8-prova-com-dados-padronizados-a-hessiana-é-a-matriz-de-correlações)):
 
 ```math
 H_{\text{pad}} \approx \begin{bmatrix} 1 & 0 & 0 & 0 & 0 \\ 0 & 1 & 0{,}8456 & -0{,}5029 & -0{,}5407 \\ 0 & 0{,}8456 & 1 & -0{,}4121 & -0{,}3096 \\ 0 & -0{,}5029 & -0{,}4121 & 1 & 0{,}1020 \\ 0 & -0{,}5407 & -0{,}3096 & 0{,}1020 & 1 \end{bmatrix}
 ```
 
-> Fórmula **[F22](docs/formulas.pt.md#f22-hessiana-com-dados-padronizados)**: Hessiana com dados padronizados.
+> Fórmula **[F22](docs/formulas/formulas.pt.md#f22-hessiana-com-dados-padronizados)**: Hessiana com dados padronizados.
 
 A primeira linha e a primeira coluna só têm o 1 da diagonal: a coluna de 1s é perpendicular às variáveis centradas, por isso b não interage com os pesos. O maior valor fora da diagonal, 0,8456, é a correlação entre AT e V no treino.
 
@@ -534,13 +534,13 @@ A primeira linha e a primeira coluna só têm o 1 da diagonal: a coluna de 1s é
 
 Nos dados padronizados, os valores próprios vão de 0,1021 a 2,4354 e κ = 23,84: a taça é ligeiramente oval, com eixos na razão 4,9 : 1, e o GD converge com qualquer η < 0,821. O valor próprio 1 corresponde à direção de b. O menor está na direção em que AT e V variam em sentidos opostos (vetor próprio com −0,77 em AT e +0,57 em V). Como as duas variáveis têm correlação 0,85, mexer numa contra a outra quase não muda as previsões, e J é aí quase plana.
 
-Nos dados brutos, os valores próprios vão de 2,35 × 10⁻⁵ a 1,04 × 10⁶ e κ = 4,41 × 10¹⁰. O maior vem do AP: $H_{44} = \frac{1}{N}\sum_i AP_i^2 \approx 1013^2 \approx 1{,}03 \times 10^{6}$. O menor vem da direção em que b e w_AP se compensam, porque a coluna do AP é quase 1013 vezes a coluna de 1s. O GD só converge com η < 1,93 × 10⁻⁶ e, com esse passo, a direção mais plana encolhe por iteração um fator 1 − 4,5 × 10⁻¹¹: na prática, não se move ([contas](docs/calculations.pt.md#2-hessiana-e-condicionamento)).
+Nos dados brutos, os valores próprios vão de 2,35 × 10⁻⁵ a 1,04 × 10⁶ e κ = 4,41 × 10¹⁰. O maior vem do AP: $H_{44} = \frac{1}{N}\sum_i AP_i^2 \approx 1013^2 \approx 1{,}03 \times 10^{6}$. O menor vem da direção em que b e w_AP se compensam, porque a coluna do AP é quase 1013 vezes a coluna de 1s. O GD só converge com η < 1,93 × 10⁻⁶ e, com esse passo, a direção mais plana encolhe por iteração um fator 1 − 4,5 × 10⁻¹¹: na prática, não se move ([contas](docs/formulas/calculations.pt.md#2-hessiana-e-condicionamento)).
 
 ### Visualização de J em ℝ³
 
 Como J depende de 5 parâmetros, os gráficos mostram um corte: variam só b e w_AP, e os outros três parâmetros ficam fixos em θ\*.
 
-Sem padronização, a superfície é uma ravina. As curvas de nível são retas quase paralelas: elipses tão alongadas que não fecham dentro da janela. O fundo da ravina segue a direção em que subir b em cerca de 1013 e descer w_AP em 1 deixa as previsões quase iguais, porque o AP varia pouco em torno de 1013 mbar. Com ±300 em b e apenas ±0,3 em w_AP, J chega a 182 401 num canto da janela e fica perto do mínimo no canto oposto ([conta](docs/calculations.pt.md#24-valores-de-j-nas-janelas-dos-gráficos-3d)).
+Sem padronização, a superfície é uma ravina. As curvas de nível são retas quase paralelas: elipses tão alongadas que não fecham dentro da janela. O fundo da ravina segue a direção em que subir b em cerca de 1013 e descer w_AP em 1 deixa as previsões quase iguais, porque o AP varia pouco em torno de 1013 mbar. Com ±300 em b e apenas ±0,3 em w_AP, J chega a 182 401 num canto da janela e fica perto do mínimo no canto oposto ([conta](docs/formulas/calculations.pt.md#24-valores-de-j-nas-janelas-dos-gráficos-3d)).
 
 Com padronização, a superfície é uma taça e as curvas de nível são círculos centrados em θ\*. Neste corte, as duas curvaturas valem 1, porque a coluna de 1s e a do AP padronizado são perpendiculares e têm a mesma escala. Com uma janela de ±20 nos dois parâmetros, J só chega a 410. O κ = 23,84 do modelo completo vem de outras direções, sobretudo do par AT e V, que este corte não mostra.
 
@@ -549,18 +549,18 @@ Na taça, o gradiente aponta para θ\*. Na ravina, aponta quase perpendicularmen
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures_pt/surfaces/05_superficie_sem_padronizacao.png" alt="Superfície de J sem padronização" width="100%">
+      <img src="docs/figures/pt/surfaces/05_superficie_sem_padronizacao.png" alt="Superfície de J sem padronização" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures_pt/surfaces/05_curvas_de_nivel_sem_padronizacao.png" alt="Curvas de nível de J sem padronização" width="100%">
+      <img src="docs/figures/pt/surfaces/05_curvas_de_nivel_sem_padronizacao.png" alt="Curvas de nível de J sem padronização" width="100%">
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures_pt/surfaces/05_superficie_com_padronizacao.png" alt="Superfície de J com padronização" width="100%">
+      <img src="docs/figures/pt/surfaces/05_superficie_com_padronizacao.png" alt="Superfície de J com padronização" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures_pt/surfaces/05_curvas_de_nivel_com_padronizacao.png" alt="Curvas de nível de J com padronização" width="100%">
+      <img src="docs/figures/pt/surfaces/05_curvas_de_nivel_com_padronizacao.png" alt="Curvas de nível de J com padronização" width="100%">
     </td>
   </tr>
 </table>
@@ -573,17 +573,17 @@ Na taça, o gradiente aponta para θ\*. Na ravina, aponta quase perpendicularmen
 
 **O critério de paragem pelo gradiente.** Como ∇J(θ) = H(θ − θ\*), qualquer θ cumpre ‖θ − θ\*‖ ≤ ‖∇J(θ)‖/λmin ≈ 9,8·‖∇J(θ)‖ nos dados padronizados: parar com ‖∇J‖ < ε deixa θ a menos de cerca de 10ε de θ\*. O próprio θ\* tem gradiente da ordem de 10⁻¹³ (10⁻¹⁰ nos dados brutos), por isso tolerâncias abaixo de 10⁻¹² não são atingíveis.
 
-**O número de iterações.** Com η = 1/λmax, o erro na direção mais plana diminui por um fator 1 − 1/κ em cada iteração. Reduzi-lo um milhão de vezes exige cerca de 320 iterações nos dados padronizados e cerca de 6 × 10¹¹ nos brutos ([conta](docs/calculations.pt.md#23-iterações-necessárias)):
+**O número de iterações.** Com η = 1/λmax, o erro na direção mais plana diminui por um fator 1 − 1/κ em cada iteração. Reduzi-lo um milhão de vezes exige cerca de 320 iterações nos dados padronizados e cerca de 6 × 10¹¹ nos brutos ([conta](docs/formulas/calculations.pt.md#23-iterações-necessárias)):
 
 ```math
 k = \frac{\ln\left(10^{-6}\right)}{\ln\left(1 - 1/\kappa\right)}: \qquad k_{\text{pad}} = \frac{-13{,}82}{\ln(1 - 1/23{,}84)} = \frac{-13{,}82}{-0{,}0429} \approx 322, \qquad k_{\text{bruto}} \approx 4{,}41 \times 10^{10} \times 13{,}82 \approx 6 \times 10^{11}
 ```
 
-> Fórmula **[F23](docs/formulas.pt.md#f23-iterações-necessárias-em-função-de-κ)**: Iterações necessárias em função de κ.
+> Fórmula **[F23](docs/formulas/formulas.pt.md#f23-iterações-necessárias-em-função-de-κ)**: Iterações necessárias em função de κ.
 
 **A configuração das experiências.** As experiências usam os dados padronizados, em que todos os passos da grelha sugerida no enunciado, de 10⁻⁵ a 10⁻¹, ficam abaixo do limite 0,82. Nos dados brutos, esses passos estão todos acima de 1,93 × 10⁻⁶ e o GD diverge. A comparação pedida no enunciado exige aí passos menores, e mesmo com eles não se espera convergência num número razoável de épocas.
 
-Fontes: [enunciado](docs/assignment.pdf), secção 3.2; Aggarwal [[1]](#referências), secções 2.7.2 (decomposição QR), 2.8.1 (pseudoinversa), 2.9 (matrizes mal condicionadas), 3.3.7 (matrizes simétricas) e 4.7 (regressão linear).
+Fontes: [enunciado](docs/assignment/assignment.pdf), secção 3.2; Aggarwal [[1]](#referências), secções 2.7.2 (decomposição QR), 2.8.1 (pseudoinversa), 2.9 (matrizes mal condicionadas), 3.3.7 (matrizes simétricas) e 4.7 (regressão linear).
 
 ## Implementação de GD, SGD e mini-batch
 
@@ -595,7 +595,7 @@ Implementámos os três algoritmos de raiz em NumPy, sem otimizadores prontos. U
 g_{\mathcal{B}}(\theta) = \frac{1}{B}\sum_{i \in \mathcal{B}} \tilde x_i\left(\tilde x_i^\top\theta - y_i\right) = \frac{1}{B}\,\tilde X_{\mathcal{B}}^\top\left(\tilde X_{\mathcal{B}}\theta - y_{\mathcal{B}}\right)
 ```
 
-> Fórmula **[F24](docs/formulas.pt.md#f24-gradiente-de-um-mini-batch)**: Gradiente de um mini-batch.
+> Fórmula **[F24](docs/formulas/formulas.pt.md#f24-gradiente-de-um-mini-batch)**: Gradiente de um mini-batch.
 
 | Variante | Lote | Atualizações por época |
 | --- | --- | --- |
@@ -611,7 +611,7 @@ Em cada época, as linhas do treino são baralhadas com a semente indicada e div
 e_{k+1} = \theta_k - \eta\, H e_k - \theta^* = (I - \eta H)\, e_k
 ```
 
-> Fórmula **[F25](docs/formulas.pt.md#f25-erro-do-gd-a-cada-iteração)**: Erro do GD a cada iteração.
+> Fórmula **[F25](docs/formulas/formulas.pt.md#f25-erro-do-gd-a-cada-iteração)**: Erro do GD a cada iteração.
 
 Escrevendo $H = V\Lambda V^\top$ (teorema espectral, $V$ ortogonal) e $c_k = V^\top e_k$, cada componente evolui de forma independente:
 
@@ -619,7 +619,7 @@ Escrevendo $H = V\Lambda V^\top$ (teorema espectral, $V$ ortogonal) e $c_k = V^\
 \boxed{c_{k+1,\,j} = (1 - \eta\lambda_j)\, c_{k,\,j}} \qquad\Longrightarrow\qquad c_{k,\,j} = (1 - \eta\lambda_j)^k\, c_{0,\,j}
 ```
 
-> Fórmula **[F26](docs/formulas.pt.md#f26-erro-nas-direções-próprias-da-hessiana)**: Erro nas direções próprias da Hessiana.
+> Fórmula **[F26](docs/formulas/formulas.pt.md#f26-erro-nas-direções-próprias-da-hessiana)**: Erro nas direções próprias da Hessiana.
 
 O erro diminui em todas as direções se $\lvert 1 - \eta\lambda_j\rvert < 1$ para todo o $j$, ou seja, $0 < \eta\lambda_j < 2$. A condição mais exigente é a do maior valor próprio:
 
@@ -627,7 +627,7 @@ O erro diminui em todas as direções se $\lvert 1 - \eta\lambda_j\rvert < 1$ pa
 \boxed{0 < \eta < \frac{2}{\lambda_{\max}}}
 ```
 
-> Fórmula **[F27](docs/formulas.pt.md#f27-condição-de-convergência-do-gd)**: Condição de convergência do GD.
+> Fórmula **[F27](docs/formulas/formulas.pt.md#f27-condição-de-convergência-do-gd)**: Condição de convergência do GD.
 
 Com $\eta = 1/\lambda_{\max}$, a direção mais lenta encolhe por $1 - \lambda_{\min}/\lambda_{\max} = 1 - 1/\kappa$ em cada passo: é por isso que o número de condição controla a velocidade. Esta recursão explica o primeiro teste abaixo, o limite de η na [Taxa de aprendizagem](#taxa-de-aprendizagem) e o efeito da [Inicialização](#inicialização).
 
@@ -638,30 +638,30 @@ Cada gráfico mostra como varia J quando muda um só parâmetro e os outros quat
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures_pt/line_charts/06_b.png" alt="b: gradiente = -454.41" width="100%">
+      <img src="docs/figures/pt/line_charts/06_b.png" alt="b: gradiente = -454.41" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures_pt/line_charts/06_w_at.png" alt="w_AT: gradiente = 16.24" width="100%">
+      <img src="docs/figures/pt/line_charts/06_w_at.png" alt="w_AT: gradiente = 16.24" width="100%">
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures_pt/line_charts/06_w_v.png" alt="w_V: gradiente = 14.91" width="100%">
+      <img src="docs/figures/pt/line_charts/06_w_v.png" alt="w_V: gradiente = 14.91" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures_pt/line_charts/06_w_ap.png" alt="w_AP: gradiente = -8.73" width="100%">
+      <img src="docs/figures/pt/line_charts/06_w_ap.png" alt="w_AP: gradiente = -8.73" width="100%">
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center" valign="top">
-      <img src="figures_pt/line_charts/06_w_rh.png" alt="w_RH: gradiente = -6.66" width="50%">
+      <img src="docs/figures/pt/line_charts/06_w_rh.png" alt="w_RH: gradiente = -6.66" width="50%">
     </td>
   </tr>
 </table>
 
 A componente de b é cerca de 28 vezes a maior das outras, e o corte de b é mais de 700 vezes mais profundo (cerca de −103 000, contra no máximo −132). O primeiro passo altera, por isso, sobretudo o termo independente.
 
-O mínimo do corte de b, 454,41, coincide com o b de θ\*, porque a coluna de 1s é perpendicular às colunas padronizadas. Nos pesos isso não acontece: os mínimos dos cortes são −16,24, −14,91, 8,73 e 6,66, e em θ\* os mesmos pesos valem −14,86, −2,94, 0,29 e −2,31; no RH até o sinal muda. Cada corte equivale a uma regressão com uma só variável, e a diferença vem das correlações entre as variáveis, sobretudo entre AT e V. Por isso, ajustar cada parâmetro uma vez a partir de θ = 0 não chega a θ\*: o gradiente descendente atualiza os cinco em conjunto e repete o passo até convergir ([contas](docs/calculations.pt.md#31-cortes-de-j-em-θ--0)).
+O mínimo do corte de b, 454,41, coincide com o b de θ\*, porque a coluna de 1s é perpendicular às colunas padronizadas. Nos pesos isso não acontece: os mínimos dos cortes são −16,24, −14,91, 8,73 e 6,66, e em θ\* os mesmos pesos valem −14,86, −2,94, 0,29 e −2,31; no RH até o sinal muda. Cada corte equivale a uma regressão com uma só variável, e a diferença vem das correlações entre as variáveis, sobretudo entre AT e V. Por isso, ajustar cada parâmetro uma vez a partir de θ = 0 não chega a θ\*: o gradiente descendente atualiza os cinco em conjunto e repete o passo até convergir ([contas](docs/formulas/calculations.pt.md#31-cortes-de-j-em-θ--0)).
 
 ### Primeiro teste do gradiente descendente (lote completo)
 
@@ -669,7 +669,7 @@ Com θ₀ = 0, η = 0,5 e 200 épocas nos dados padronizados, o GD chega a ‖θ
 
 A recursão do erro explica estes números. Em cada época, a componente do erro em cada direção própria é multiplicada por 1 − ηλ. Na direção de b, com λ = 1, o fator é 0,5, e o erro inicial de 454 fica abaixo de 10⁻⁹ ao fim de cerca de 40 épocas. Na direção de λmax = 2,4354, o fator é −0,22: essa componente troca de sinal em cada época, mas encolhe, porque η = 0,5 está abaixo do limite 0,82. A direção mais lenta é a de λmin = 0,1021, ligada sobretudo ao par AT e V, com fator 0,949. Ao fim de 200 épocas resta cerca de 3 × 10⁻⁵ do erro inicial nessa direção, e é daí que vêm as diferenças na quarta casa decimal.
 
-Aplicada ao erro inicial, a recursão prevê ‖θ₂₀₀ − θ\*‖ = 2,8698 × 10⁻⁴, igual ao valor medido em dez algarismos significativos ([contas](docs/calculations.pt.md#32-primeiro-teste-do-gd)). A implementação faz, portanto, exatamente o passo de GD da teoria.
+Aplicada ao erro inicial, a recursão prevê ‖θ₂₀₀ − θ\*‖ = 2,8698 × 10⁻⁴, igual ao valor medido em dez algarismos significativos ([contas](docs/formulas/calculations.pt.md#32-primeiro-teste-do-gd)). A implementação faz, portanto, exatamente o passo de GD da teoria.
 
 ### Teste da função de treino com mini-batches
 
@@ -683,7 +683,7 @@ Este teste valida a implementação. A comparação entre algoritmos, com η aju
 
 O GD fica longe de θ\*. Quase todo o erro inicial está no termo independente, e cada passo reduz essa parte em 1 %: 20 passos deixam ainda 454,4 × 0,99²⁰ ≈ 372. O mini-batch chega a J = 10,2845, a 0,006 do mínimo de 10,2788.
 
-O SGD faz 32 vezes mais atualizações do que o mini-batch e termina mais longe. Ao fim da primeira época já estava a 0,82 de θ\*, mas nas 19 seguintes a distância andou entre 0,26 e 1,28, sem tendência para descer ([contas](docs/calculations.pt.md#33-teste-com-mini-batches)). Com η fixo, o gradiente de cada linha isolada empurra θ em direções diferentes, e o método oscila à volta do mínimo. O SGD foi também o mais lento, cerca de 20 vezes o tempo do mini-batch, porque o ciclo em Python corre uma vez por linha.
+O SGD faz 32 vezes mais atualizações do que o mini-batch e termina mais longe. Ao fim da primeira época já estava a 0,82 de θ\*, mas nas 19 seguintes a distância andou entre 0,26 e 1,28, sem tendência para descer ([contas](docs/formulas/calculations.pt.md#33-teste-com-mini-batches)). Com η fixo, o gradiente de cada linha isolada empurra θ em direções diferentes, e o método oscila à volta do mínimo. O SGD foi também o mais lento, cerca de 20 vezes o tempo do mini-batch, porque o ciclo em Python corre uma vez por linha.
 
 ### Critérios de paragem e métricas
 
@@ -693,7 +693,7 @@ A função termina o treino no fim da época em que se cumpre o primeiro de trê
 \left\lvert J(\theta_k) - J(\theta_{k-1}) \right\rvert < \varepsilon_J, \qquad \left\lVert \nabla J(\theta_k) \right\rVert_2 < \varepsilon_g, \qquad k = k_{\max}
 ```
 
-> Fórmula **[F28](docs/formulas.pt.md#f28-critérios-de-paragem)**: Critérios de paragem.
+> Fórmula **[F28](docs/formulas/formulas.pt.md#f28-critérios-de-paragem)**: Critérios de paragem.
 
 Nas experiências, ε_J = 10⁻⁶ e ε_g = 10⁻³. O gradiente do segundo critério é calculado sempre com o treino completo, porque o gradiente de um lote pequeno tem ruído e não se anula em θ\*. Cada critério pode ser desligado passando `None`, e a função devolve o motivo da paragem.
 
@@ -711,11 +711,11 @@ Os dois critérios estão ligados. Num passo de GD, J(θₖ) − J(θₖ₊₁) 
 \lVert\nabla J(\theta)\rVert^2 = \lVert H d\rVert^2 = d^\top H^2 d = d^\top V\Lambda^2 V^\top d = \sum_k \lambda_k^2\, c_k^2 \;\ge\; \lambda_{\min}^2\,\lVert d\rVert^2 \qquad\Longrightarrow\qquad \boxed{\lVert\theta - \theta^*\rVert \le \frac{\lVert\nabla J(\theta)\rVert}{\lambda_{\min}}}
 ```
 
-> Fórmula **[F29](docs/formulas.pt.md#f29-distância-a-θ-a-partir-da-norma-do-gradiente)**: Distância a θ* a partir da norma do gradiente.
+> Fórmula **[F29](docs/formulas/formulas.pt.md#f29-distância-a-θ-a-partir-da-norma-do-gradiente)**: Distância a θ* a partir da norma do gradiente.
 
 Com ε_g = 10⁻³, a distância fica abaixo de 10⁻³/0,1021 ≈ 0,0098. A distância medida, 0,00962, ficou quase sobre o limite, porque o erro que resta está quase todo na direção de λmin.
 
-O critério de J tem um risco: com passos pequenos, J varia pouco de uma época para a outra, mesmo longe do mínimo. Com η = 10⁻⁴ e ε_J = 10⁻⁶, o treino pararia com ‖∇J‖ ≈ 0,1, a até cerca de 1 de θ\* ([contas](docs/calculations.pt.md#34-critérios-de-paragem)). Por isso usamos os dois critérios em conjunto. Escolhemos ε_g = 10⁻³ porque garante uma distância a θ\* da ordem do centésimo, e ε_J = 10⁻⁶ porque, num custo perto de 10, é uma variação de cerca de uma parte em dez milhões.
+O critério de J tem um risco: com passos pequenos, J varia pouco de uma época para a outra, mesmo longe do mínimo. Com η = 10⁻⁴ e ε_J = 10⁻⁶, o treino pararia com ‖∇J‖ ≈ 0,1, a até cerca de 1 de θ\* ([contas](docs/formulas/calculations.pt.md#34-critérios-de-paragem)). Por isso usamos os dois critérios em conjunto. Escolhemos ε_g = 10⁻³ porque garante uma distância a θ\* da ordem do centésimo, e ε_J = 10⁻⁶ porque, num custo perto de 10, é uma variação de cerca de uma parte em dez milhões.
 
 ### Registos e decaimento da taxa de aprendizagem
 
@@ -727,7 +727,7 @@ A taxa de aprendizagem pode decair ao longo das épocas, em que k é o número d
 \eta_k = \frac{\eta_0}{1 + \gamma k}
 ```
 
-> Fórmula **[F30](docs/formulas.pt.md#f30-decaimento-da-taxa-de-aprendizagem)**: Decaimento da taxa de aprendizagem.
+> Fórmula **[F30](docs/formulas/formulas.pt.md#f30-decaimento-da-taxa-de-aprendizagem)**: Decaimento da taxa de aprendizagem.
 
 Com γ = 0, o valor por omissão, o passo é constante. Os registos não mexem em θ e, com γ = 0, as contas são as mesmas, por isso estes acrescentos não alteram o algoritmo quando não são usados. Servem as experiências: o tempo permite comparar os algoritmos em função do tempo de execução, o custo de validação permite escolher os hiperparâmetros sem usar o conjunto de teste, e o decaimento serve para reduzir a oscilação do SGD à volta do mínimo.
 
@@ -739,7 +739,7 @@ A função `metricas` recebe um vetor θ e um conjunto de dados e devolve as qua
 \text{MSE} = \frac{1}{n}\sum_{i=1}^{n}\left(y_i - \hat y_i\right)^2, \qquad \text{RMSE} = \sqrt{\text{MSE}}, \qquad R^2 = 1 - \frac{\sum_i\left(y_i - \hat y_i\right)^2}{\sum_i\left(y_i - \bar y\right)^2}, \qquad \left\lVert\theta - \theta^*\right\rVert_2
 ```
 
-> Fórmula **[F31](docs/formulas.pt.md#f31-métricas-mse-rmse-e-r²)**: Métricas MSE, RMSE e R².
+> Fórmula **[F31](docs/formulas/formulas.pt.md#f31-métricas-mse-rmse-e-r²)**: Métricas MSE, RMSE e R².
 
 A função está separada da função de treino para poder ser aplicada a qualquer conjunto: ao treino e à validação durante a escolha dos hiperparâmetros, e ao teste só na avaliação final. Aplicada ao próprio θ\*:
 
@@ -763,9 +763,9 @@ Os três algoritmos estão numa só função, `treinar_mix_gd_c_criterios`: B = 
 
 O GD parou pela variação de J e ficou com o RMSE de validação de θ\*. No mini-batch e no SGD com η constante, o ruído dos lotes pequenos mantém θ a oscilar à volta do mínimo, e nem a variação de J nem a norma do gradiente descem até às tolerâncias. O decaimento ηₖ = 0,005/(1 + 0,2k) deixou o SGD quatro vezes mais perto de θ\*.
 
-Nos dados brutos, com η = 0,01, o GD diverge: J é multiplicado por cerca de 1,07 × 10⁸ em cada época, o valor de (1 − ηλmax)² calculado a partir do maior valor próprio da Hessiana ([conta](docs/calculations.pt.md#35-divergência-nos-dados-brutos)). A função de treino, a função `metricas` e θ\* ficam prontas para as experiências.
+Nos dados brutos, com η = 0,01, o GD diverge: J é multiplicado por cerca de 1,07 × 10⁸ em cada época, o valor de (1 − ηλmax)² calculado a partir do maior valor próprio da Hessiana ([conta](docs/formulas/calculations.pt.md#35-divergência-nos-dados-brutos)). A função de treino, a função `metricas` e θ\* ficam prontas para as experiências.
 
-Fontes: [enunciado](docs/assignment.pdf), secções 4 e 4.1; Aggarwal [[1]](#referências), secções 4.2.1.2 (convergência do gradiente descendente), 4.5.2 e 4.7.2 (gradiente descendente estocástico).
+Fontes: [enunciado](docs/assignment/assignment.pdf), secções 4 e 4.1; Aggarwal [[1]](#referências), secções 4.2.1.2 (convergência do gradiente descendente), 4.5.2 e 4.7.2 (gradiente descendente estocástico).
 
 ## Taxa de aprendizagem
 
@@ -791,32 +791,32 @@ As grelhas foram escolhidas para atravessar o limite teórico: η ∈ {0,001; 0,
 | SGD (B = 1) | 0,0001: a 1,32 de θ\* ao fim de 30 épocas | 0,001: RMSE de validação de 4,7431 MW | 0,05: o desvio do RMSE entre sementes sobe para 0,112 |
 | Dados brutos (as três) | todas as que convergem: o melhor RMSE de validação é 6,30 MW | nenhuma | 2 × 10⁻⁶: as três divergem |
 
-A taxa adequada para o GD é 0,5. O GD segue o limite teórico η < 2/λmax ≈ 0,821: com η = 0,8 converge e atinge θ\* (‖θ − θ\*‖ ≈ 10⁻⁶), e com η = 1,0 diverge. Neste último caso, a componente do erro na direção de λmax é multiplicada por −1,435 em cada época e J por 2,06, o que em 300 épocas leva J de 10⁵ a 10⁹⁶, como a conta prevê ([conta](docs/calculations.pt.md#42-crescimento-de-j-quando-o-gd-diverge)). O η = 0,8 não é mais rápido do que 0,5: o fator mais lento é 0,949 com η = 0,5 e 0,948 com η = 0,8, porque o ganho na direção de λmin se perde na de λmax. Com 0,5, a velocidade é a mesma e a margem até ao limite é maior. As taxas pequenas convergem devagar: com η = 0,001, o erro no termo independente só diminui 26 % em 300 épocas, e o RMSE de validação fica em 337 MW; com η = 0,1, já chega a 4,74 MW.
+A taxa adequada para o GD é 0,5. O GD segue o limite teórico η < 2/λmax ≈ 0,821: com η = 0,8 converge e atinge θ\* (‖θ − θ\*‖ ≈ 10⁻⁶), e com η = 1,0 diverge. Neste último caso, a componente do erro na direção de λmax é multiplicada por −1,435 em cada época e J por 2,06, o que em 300 épocas leva J de 10⁵ a 10⁹⁶, como a conta prevê ([conta](docs/formulas/calculations.pt.md#42-crescimento-de-j-quando-o-gd-diverge)). O η = 0,8 não é mais rápido do que 0,5: o fator mais lento é 0,949 com η = 0,5 e 0,948 com η = 0,8, porque o ganho na direção de λmin se perde na de λmax. Com 0,5, a velocidade é a mesma e a margem até ao limite é maior. As taxas pequenas convergem devagar: com η = 0,001, o erro no termo independente só diminui 26 % em 300 épocas, e o RMSE de validação fica em 337 MW; com η = 0,1, já chega a 4,74 MW.
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures_pt/line_charts/07_taxa_aprendizagem_padronizado_gd.png" alt="GD: taxa de aprendizagem, dados padronizados" width="100%">
+      <img src="docs/figures/pt/line_charts/07_taxa_aprendizagem_padronizado_gd.png" alt="GD: taxa de aprendizagem, dados padronizados" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures_pt/line_charts/07_taxa_aprendizagem_padronizado_mini_batch.png" alt="Mini-batch: taxa de aprendizagem, dados padronizados" width="100%">
+      <img src="docs/figures/pt/line_charts/07_taxa_aprendizagem_padronizado_mini_batch.png" alt="Mini-batch: taxa de aprendizagem, dados padronizados" width="100%">
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center" valign="top">
-      <img src="figures_pt/line_charts/07_taxa_aprendizagem_padronizado_sgd.png" alt="SGD: taxa de aprendizagem, dados padronizados" width="50%">
+      <img src="docs/figures/pt/line_charts/07_taxa_aprendizagem_padronizado_sgd.png" alt="SGD: taxa de aprendizagem, dados padronizados" width="50%">
     </td>
   </tr>
 </table>
 
 O mini-batch (B = 32) e o SGD (B = 1) precisam de taxas menores, porque o gradiente de poucos exemplos tem ruído. Com 5 sementes, o melhor mini-batch tem η = 0,01 (RMSE de validação de 4,7404 MW; ‖θ − θ\*‖ = 0,065 ± 0,025) e o melhor SGD tem η = 0,001 (4,7431 MW; ‖θ − θ\*‖ = 0,17 ± 0,07). Na grelha testada, as taxas maiores não divergem, mas aumentam a variação entre sementes: no SGD, o desvio do RMSE de validação passa de 0,0064 com η = 0,001 para 0,1121 com η = 0,05.
 
-Sem padronização, λmax ≈ 1,0 × 10⁶ obriga a η < 1,9 × 10⁻⁶, e a taxa η = 0,5, que converge nos dados padronizados, diverge. Na grelha de 10⁻⁸ a 2 × 10⁻⁶, as três variantes divergem com η = 2 × 10⁻⁶, acima do limite, e, abaixo dele, nenhuma chega perto da solução. O melhor RMSE de validação é 15,0 MW no GD (η = 10⁻⁶), 6,62 MW no mini-batch (η = 10⁻⁶) e 6,30 MW no SGD (η = 5 × 10⁻⁷), contra 4,74 MW com padronização. Todas ficam a cerca de 469 de θ\*, quase o valor do termo independente b\* = 469,17: com κ ≈ 4,4 × 10¹⁰, a taxa tem de ser tão pequena que b quase não sai de 0. J ainda desce, porque o AP, que vale cerca de 1013 em todas as linhas, passa a fazer o papel do termo independente ([conta](docs/calculations.pt.md#43-dados-brutos)).
+Sem padronização, λmax ≈ 1,0 × 10⁶ obriga a η < 1,9 × 10⁻⁶, e a taxa η = 0,5, que converge nos dados padronizados, diverge. Na grelha de 10⁻⁸ a 2 × 10⁻⁶, as três variantes divergem com η = 2 × 10⁻⁶, acima do limite, e, abaixo dele, nenhuma chega perto da solução. O melhor RMSE de validação é 15,0 MW no GD (η = 10⁻⁶), 6,62 MW no mini-batch (η = 10⁻⁶) e 6,30 MW no SGD (η = 5 × 10⁻⁷), contra 4,74 MW com padronização. Todas ficam a cerca de 469 de θ\*, quase o valor do termo independente b\* = 469,17: com κ ≈ 4,4 × 10¹⁰, a taxa tem de ser tão pequena que b quase não sai de 0. J ainda desce, porque o AP, que vale cerca de 1013 em todas as linhas, passa a fazer o papel do termo independente ([conta](docs/formulas/calculations.pt.md#43-dados-brutos)).
 
 <table>
   <tr>
     <td align="center">
-      <img src="figures_pt/line_charts/08_padronizado_vs_bruto.png" alt="Padronização vs dados brutos (GD, θ0 = 0)" width="100%">
+      <img src="docs/figures/pt/line_charts/08_padronizado_vs_bruto.png" alt="Padronização vs dados brutos (GD, θ0 = 0)" width="100%">
     </td>
   </tr>
 </table>
@@ -824,20 +824,20 @@ Sem padronização, λmax ≈ 1,0 × 10⁶ obriga a η < 1,9 × 10⁻⁶, e a ta
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures_pt/line_charts/09_taxa_aprendizagem_bruto_gd.png" alt="GD: taxa de aprendizagem, dados brutos" width="100%">
+      <img src="docs/figures/pt/line_charts/09_taxa_aprendizagem_bruto_gd.png" alt="GD: taxa de aprendizagem, dados brutos" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures_pt/line_charts/09_taxa_aprendizagem_bruto_mini_batch.png" alt="Mini-batch: taxa de aprendizagem, dados brutos" width="100%">
+      <img src="docs/figures/pt/line_charts/09_taxa_aprendizagem_bruto_mini_batch.png" alt="Mini-batch: taxa de aprendizagem, dados brutos" width="100%">
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center" valign="top">
-      <img src="figures_pt/line_charts/09_taxa_aprendizagem_bruto_sgd.png" alt="SGD: taxa de aprendizagem, dados brutos" width="50%">
+      <img src="docs/figures/pt/line_charts/09_taxa_aprendizagem_bruto_sgd.png" alt="SGD: taxa de aprendizagem, dados brutos" width="50%">
     </td>
   </tr>
 </table>
 
-Fontes: [enunciado](docs/assignment.pdf), secções 5.3 e 6.1; Aggarwal [[1]](#referências), secções 4.2.1.2, 4.2.1.3 (divergência) e 4.5.5.
+Fontes: [enunciado](docs/assignment/assignment.pdf), secções 5.3 e 6.1; Aggarwal [[1]](#referências), secções 4.2.1.2, 4.2.1.3 (divergência) e 4.5.5.
 
 ## Dimensão do mini-batch
 
@@ -849,7 +849,7 @@ Testámos B ∈ {1, 8, 32, 128, N_treino}, em que B = 1 é o SGD e B = N_treino 
 g_{\mathcal{B}}(\theta) = \frac{1}{B}\sum_{i \in \mathcal{B}} \nabla J_i(\theta), \qquad \mathbb{E}\left[g_{\mathcal{B}}(\theta)\right] = \nabla J(\theta)
 ```
 
-> Fórmula **[F32](docs/formulas.pt.md#f32-gradiente-do-mini-batch-não-enviesado)**: Gradiente do mini-batch não enviesado.
+> Fórmula **[F32](docs/formulas/formulas.pt.md#f32-gradiente-do-mini-batch-não-enviesado)**: Gradiente do mini-batch não enviesado.
 
 É um estimador sem enviesamento, e a sua variância diminui à medida que B aumenta, aproximadamente na proporção 1/B quando B é muito menor do que N. Com E épocas, o número total de atualizações é:
 
@@ -857,7 +857,7 @@ g_{\mathcal{B}}(\theta) = \frac{1}{B}\sum_{i \in \mathcal{B}} \nabla J_i(\theta)
 U = E \cdot \left\lceil \frac{N_{\text{treino}}}{B} \right\rceil
 ```
 
-> Fórmula **[F33](docs/formulas.pt.md#f33-número-de-atualizações)**: Número de atualizações.
+> Fórmula **[F33](docs/formulas/formulas.pt.md#f33-número-de-atualizações)**: Número de atualizações.
 
 No GD, o lote é sempre o treino inteiro, por isso o embaralhamento não muda a soma e o resultado é igual em todas as sementes.
 
@@ -876,17 +876,17 @@ Os tempos são os de uma execução e mudam ligeiramente de execução para exec
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures_pt/line_charts/10_dimensao_mini_batch_por_epoca.png" alt="Dimensão do mini-batch: J por época" width="100%">
+      <img src="docs/figures/pt/line_charts/10_dimensao_mini_batch_por_epoca.png" alt="Dimensão do mini-batch: J por época" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures_pt/line_charts/10_dimensao_mini_batch_por_atualizacao.png" alt="Dimensão do mini-batch: J por atualização" width="100%">
+      <img src="docs/figures/pt/line_charts/10_dimensao_mini_batch_por_atualizacao.png" alt="Dimensão do mini-batch: J por atualização" width="100%">
     </td>
   </tr>
 </table>
 
 Por época, os lotes pequenos descem muito mais depressa: ao fim de 100 épocas, o SGD tem um RMSE de validação de 4,77 MW, e o GD, com só 100 passos, fica em 166 MW. Esta vantagem vem só de os lotes pequenos fazerem mais atualizações em cada época. Por atualização, as cinco curvas sobrepõem-se: com η = 0,01, cada passo reduz J quase o mesmo, seja qual for B.
 
-Por tempo, a ordem muda. Uma atualização custa quase o mesmo com B = 1, 8 ou 32 (entre 3 e 3,5 µs), porque o tempo vai sobretudo para o ciclo em Python; a do GD custa cerca de 30 vezes mais, para 6698 vezes mais linhas ([contas](docs/calculations.pt.md#5-dimensão-do-mini-batch)). Assim, o SGD demorou 2,1 s nas 100 épocas, e o mini-batch com B = 128 apenas 0,025 s, com um J final mais baixo.
+Por tempo, a ordem muda. Uma atualização custa quase o mesmo com B = 1, 8 ou 32 (entre 3 e 3,5 µs), porque o tempo vai sobretudo para o ciclo em Python; a do GD custa cerca de 30 vezes mais, para 6698 vezes mais linhas ([contas](docs/formulas/calculations.pt.md#5-dimensão-do-mini-batch)). Assim, o SGD demorou 2,1 s nas 100 épocas, e o mini-batch com B = 128 apenas 0,025 s, com um J final mais baixo.
 
 Lotes maiores reduzem o ruído: o desvio-padrão do RMSE de validação entre as 5 sementes desce de 0,021 com B = 1 para 0,0005 com B = 128, e o GD é determinista. Com B = 32 e B = 128, o treino termina as 100 épocas com um J mais baixo do que o do SGD, em menos tempo e com menos variação entre sementes.
 
@@ -901,7 +901,7 @@ A figura ilustra esta ideia com dados simulados: não é um resultado deste trab
 <table>
   <tr>
     <td align="center">
-      <img src="figures_pt/scatter_plots/10_dimensao_mini_batch_multiplos_minimos.png" alt="Dimensão do mini-batch: MSE final por tamanho do lote, com vários mínimos (dados simulados)" width="100%">
+      <img src="docs/figures/pt/scatter_plots/10_dimensao_mini_batch_multiplos_minimos.png" alt="Dimensão do mini-batch: MSE final por tamanho do lote, com vários mínimos (dados simulados)" width="100%">
     </td>
   </tr>
 </table>
@@ -919,7 +919,7 @@ A figura ilustra esta ideia com dados simulados: não é um resultado deste trab
 
 Em redes neuronais, o mesmo ruído pode ser uma vantagem. Keskar et al. [[3]](#referências) observaram que o treino com lotes grandes tende a parar em mínimos estreitos, que dão piores resultados em dados novos, e que o ruído dos lotes pequenos ajuda a sair desses vales e a chegar a mínimos mais largos. A figura mostra a ideia de forma simplificada: nesse estudo, os dois tipos de lote chegavam a resultados parecidos no treino, e a diferença aparecia nos dados de teste.
 
-Fontes: [enunciado](docs/assignment.pdf), secção 6.2; Aggarwal [[1]](#referências), secção 4.5.2; Keskar et al. [[3]](#referências).
+Fontes: [enunciado](docs/assignment/assignment.pdf), secção 6.2; Aggarwal [[1]](#referências), secção 4.5.2; Keskar et al. [[3]](#referências).
 
 ## Inicialização
 
@@ -931,7 +931,7 @@ Comparámos três pontos de partida: θ₀ = 0, um ponto aleatório de pequena a
 \theta_0 = 0, \qquad \theta_0 \sim \mathcal{N}\left(0;\ 0{,}01^2\, I\right), \qquad \theta_0 \sim \mathcal{N}\left(0;\ 100^2\, I\right)
 ```
 
-> Fórmula **[F34](docs/formulas.pt.md#f34-inicializações-de-θ₀)**: Inicializações de θ₀.
+> Fórmula **[F34](docs/formulas/formulas.pt.md#f34-inicializações-de-θ₀)**: Inicializações de θ₀.
 
 Pela expansão exata da [Solução de referência θ\*](#solução-de-referência-θ), J tem um só mínimo global, porque H é definida positiva. No GD, cada componente do erro evolui como $`c_{k,\,j} = (1 - \eta\lambda_j)^k\, c_{0,\,j}`$ e tende para 0 qualquer que seja $c_0$: o ponto de partida só muda a constante inicial. O número de iterações necessário para levar o erro abaixo de uma tolerância ε na direção mais lenta cresce apenas com o logaritmo do erro inicial nessa direção:
 
@@ -939,7 +939,7 @@ Pela expansão exata da [Solução de referência θ\*](#solução-de-referênci
 k \approx \frac{\ln\left(\varepsilon / \lvert c_{0,\min}\rvert\right)}{\ln\left\lvert 1 - \eta\lambda_{\min}\right\rvert}
 ```
 
-> Fórmula **[F35](docs/formulas.pt.md#f35-iterações-em-função-da-inicialização)**: Iterações em função da inicialização.
+> Fórmula **[F35](docs/formulas/formulas.pt.md#f35-iterações-em-função-da-inicialização)**: Iterações em função da inicialização.
 
 Por isso, uma inicialização mais afastada pede mais épocas, mas chega ao mesmo θ\*.
 
@@ -958,24 +958,24 @@ O GD para pela variação de J; o mini-batch e o SGD param ao fim do máximo de 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures_pt/line_charts/11_inicializacao_gd.png" alt="GD: inicializações diferentes, mesmo mínimo" width="100%">
+      <img src="docs/figures/pt/line_charts/11_inicializacao_gd.png" alt="GD: inicializações diferentes, mesmo mínimo" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures_pt/line_charts/11_inicializacao_mini_batch.png" alt="Mini-batch: inicializações diferentes, mesmo mínimo" width="100%">
+      <img src="docs/figures/pt/line_charts/11_inicializacao_mini_batch.png" alt="Mini-batch: inicializações diferentes, mesmo mínimo" width="100%">
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center" valign="top">
-      <img src="figures_pt/line_charts/11_inicializacao_sgd.png" alt="SGD: inicializações diferentes, mesmo mínimo" width="50%">
+      <img src="docs/figures/pt/line_charts/11_inicializacao_sgd.png" alt="SGD: inicializações diferentes, mesmo mínimo" width="50%">
     </td>
   </tr>
 </table>
 
-As três inicializações convergem para o mesmo mínimo, como a convexidade estrita prevê. No GD, todas chegam a J = 10,28. A inicialização grande parte de um J ligeiramente mais baixo, porque o seu termo independente aleatório (12,57) fica um pouco mais perto de b\* = 454,41, mas precisa de mais 30 épocas (157 contra 127). A F35 prevê exatamente esta diferença. Na direção mais lenta, o erro inicial é 48,5 com a inicialização grande e 10,3 com zeros, e cada época multiplica esse erro por 0,949. São precisas, portanto, ln(48,5/10,3)/(−ln 0,949) ≈ 30 épocas a mais ([conta](docs/calculations.pt.md#6-inicialização)).
+As três inicializações convergem para o mesmo mínimo, como a convexidade estrita prevê. No GD, todas chegam a J = 10,28. A inicialização grande parte de um J ligeiramente mais baixo, porque o seu termo independente aleatório (12,57) fica um pouco mais perto de b\* = 454,41, mas precisa de mais 30 épocas (157 contra 127). A F35 prevê exatamente esta diferença. Na direção mais lenta, o erro inicial é 48,5 com a inicialização grande e 10,3 com zeros, e cada época multiplica esse erro por 0,949. São precisas, portanto, ln(48,5/10,3)/(−ln 0,949) ≈ 30 épocas a mais ([conta](docs/formulas/calculations.pt.md#6-inicialização)).
 
 No mini-batch e no SGD, ao fim de 60 e 40 épocas o ponto de partida já não se nota: para cada semente, as três inicializações terminam praticamente no mesmo θ (no SGD, exatamente no mesmo; no mini-batch, com diferenças de no máximo 1,2 × 10⁻⁴ em cada componente). O que faz variar o resultado é a ordem dos exemplos, e não o ponto de partida.
 
-Fontes: [enunciado](docs/assignment.pdf), secção 6.3; Aggarwal [[1]](#referências), secções 4.3 e 4.4.4 (inicialização).
+Fontes: [enunciado](docs/assignment/assignment.pdf), secção 6.3; Aggarwal [[1]](#referências), secções 4.3 e 4.4.4 (inicialização).
 
 ## Decaimento da taxa de aprendizagem
 
@@ -987,7 +987,7 @@ Comparámos, no SGD, η constante com o decaimento ηₖ = η₀/(1 + γk), com 
 \nabla J(\theta^*) = \frac{1}{N}\sum_{i=1}^{N}\nabla J_i(\theta^*) = 0, \qquad \nabla J_i(\theta^*) = \tilde x_i\, r_i^* \ne 0
 ```
 
-> Fórmula **[F36](docs/formulas.pt.md#f36-gradientes-individuais-no-mínimo)**: Gradientes individuais no mínimo.
+> Fórmula **[F36](docs/formulas/formulas.pt.md#f36-gradientes-individuais-no-mínimo)**: Gradientes individuais no mínimo.
 
 Os resíduos $`r_i^*`$ só se cancelam na média. Mesmo em θ\*, o SGD dá um passo $`-\eta\,\nabla J_i(\theta^*) \ne 0`$ e afasta-se, ficando a oscilar numa região de raio proporcional a η. O decaimento reduz esse raio ao longo do treino:
 
@@ -995,7 +995,7 @@ Os resíduos $`r_i^*`$ só se cancelam na média. Mesmo em θ\*, o SGD dá um pa
 \eta_k = \frac{\eta_0}{1 + \gamma k}, \qquad \eta_0 = 0{,}01, \qquad \gamma \in \lbrace 0;\ 0{,}1;\ 0{,}5 \rbrace
 ```
 
-> Fórmula **[F37](docs/formulas.pt.md#f37-decaimento-usado-nas-experiências)**: Decaimento usado nas experiências.
+> Fórmula **[F37](docs/formulas/formulas.pt.md#f37-decaimento-usado-nas-experiências)**: Decaimento usado nas experiências.
 
 Nas primeiras épocas, ηₖ ≈ η₀, pelo que a rapidez inicial não muda; mais tarde, o passo encolhe e a oscilação diminui. Como $\sum_k \eta_k = \infty$ (série harmónica), o passo acumulado continua a permitir chegar ao mínimo.
 
@@ -1010,10 +1010,10 @@ Nas primeiras épocas, ηₖ ≈ η₀, pelo que a rapidez inicial não muda; ma
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures_pt/line_charts/12_decaimento_vista_completa.png" alt="Decaimento da taxa (SGD, 5 sementes): vista completa" width="100%">
+      <img src="docs/figures/pt/line_charts/12_decaimento_vista_completa.png" alt="Decaimento da taxa (SGD, 5 sementes): vista completa" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures_pt/line_charts/12_decaimento_zoom_no_patamar.png" alt="Decaimento da taxa (SGD, 5 sementes): zoom no patamar" width="100%">
+      <img src="docs/figures/pt/line_charts/12_decaimento_zoom_no_patamar.png" alt="Decaimento da taxa (SGD, 5 sementes): zoom no patamar" width="100%">
     </td>
   </tr>
 </table>
@@ -1023,7 +1023,7 @@ Nas primeiras épocas, ηₖ ≈ η₀, pelo que a rapidez inicial não muda; ma
 - **Estabilidade.** O desvio de J entre as 5 sementes desce de 0,19 para 0,016 e 0,003: com passos menores no fim do treino, a ordem dos exemplos pesa menos.
 - **Validação.** O RMSE de validação melhora de 4,80 MW para 4,74 MW com γ = 0,5, o valor de θ\*.
 
-Fontes: [enunciado](docs/assignment.pdf), secção 6.4; Aggarwal [[1]](#referências), secção 4.4.2.
+Fontes: [enunciado](docs/assignment/assignment.pdf), secção 6.4; Aggarwal [[1]](#referências), secção 4.4.2.
 
 ## Comparação experimental
 
@@ -1045,7 +1045,7 @@ O GD usa η = 0,5, que converge abaixo do limite 0,82 na [Taxa de aprendizagem](
 \text{épocas } E, \qquad \text{atualizações } U = E\left\lceil N/B \right\rceil, \qquad \text{tempo } t \approx U \cdot c(B)
 ```
 
-> Fórmula **[F38](docs/formulas.pt.md#f38-unidades-de-comparação-épocas-atualizações-e-tempo)**: Unidades de comparação: épocas, atualizações e tempo.
+> Fórmula **[F38](docs/formulas/formulas.pt.md#f38-unidades-de-comparação-épocas-atualizações-e-tempo)**: Unidades de comparação: épocas, atualizações e tempo.
 
 Na última, c(B) é o custo de uma atualização. Uma época de SGD faz N atualizações e uma de GD faz uma só, por isso a ordem das variantes muda consoante a unidade. Para as 5 sementes $s = 1, \dots, 5$ apresentam-se a média $\bar m = \frac{1}{5}\sum_s m_s$, o desvio-padrão $\sqrt{\frac{1}{5}\sum_s (m_s - \bar m)^2}$, o melhor $\min_s m_s$ e o pior $\max_s m_s$ de cada métrica $m$.
 
@@ -1054,15 +1054,15 @@ Na última, c(B) é o custo de uma atualização. Uma época de SGD faz N atuali
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures_pt/line_charts/13_comparacao_por_epoca.png" alt="GD vs mini-batch vs SGD: J por época" width="100%">
+      <img src="docs/figures/pt/line_charts/13_comparacao_por_epoca.png" alt="GD vs mini-batch vs SGD: J por época" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures_pt/line_charts/13_comparacao_por_atualizacao.png" alt="GD vs mini-batch vs SGD: J por atualização" width="100%">
+      <img src="docs/figures/pt/line_charts/13_comparacao_por_atualizacao.png" alt="GD vs mini-batch vs SGD: J por atualização" width="100%">
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center" valign="top">
-      <img src="figures_pt/line_charts/13_comparacao_por_tempo.png" alt="GD vs mini-batch vs SGD: J por tempo" width="50%">
+      <img src="docs/figures/pt/line_charts/13_comparacao_por_tempo.png" alt="GD vs mini-batch vs SGD: J por tempo" width="50%">
     </td>
   </tr>
 </table>
@@ -1071,7 +1071,7 @@ A leitura da convergência muda com a escala do eixo:
 
 - **Por época**, o mini-batch e o SGD descem mais depressa, porque fazem 210 e 6698 atualizações em cada época; o GD precisa de 127 épocas.
 - **Por atualização**, o GD é o mais eficiente: com o gradiente exato aceita η = 0,5 e converge em 127 atualizações, enquanto o mini-batch e o SGD, com η = 0,01, fazem 31 500 e 401 880. Na descida, as curvas do mini-batch e do SGD coincidem, como na [Dimensão do mini-batch](#dimensão-do-mini-batch), porque usam o mesmo η = 0,01 (o decaimento do SGD só reduz o passo a partir da segunda época).
-- **Por tempo**, o GD volta a ganhar: 0,012 s, contra 0,11 s do mini-batch e 1,3 s do SGD. Faz muito menos atualizações, e cada uma, vetorizada, custa só cerca de 28 vezes uma do SGD ([contas](docs/calculations.pt.md#8-comparação-experimental)).
+- **Por tempo**, o GD volta a ganhar: 0,012 s, contra 0,11 s do mini-batch e 1,3 s do SGD. Faz muito menos atualizações, e cada uma, vetorizada, custa só cerca de 28 vezes uma do SGD ([contas](docs/formulas/calculations.pt.md#8-comparação-experimental)).
 
 | Algoritmo | Conjunto | MSE | RMSE (MW) | R² | ‖θ − θ\*‖ |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -1095,7 +1095,7 @@ Médias das 5 sementes. Variabilidade do RMSE de teste entre as sementes:
 
 Os três algoritmos chegam praticamente à mesma solução: RMSE de teste de 4,48 MW e R² de 0,93, os valores de θ\*. As distâncias médias a θ\* são 0,013 no GD, 0,056 no SGD e 0,088 no mini-batch. O GD é determinista; o SGD e o mini-batch variam pouco entre sementes, com desvio de no máximo 0,0021 MW no RMSE de teste. Nos três, o RMSE de validação (4,74 MW) é o mais alto dos três conjuntos e o de teste (4,48 MW) o mais baixo, a mesma ordem que se observa com θ\*: são diferenças entre os conjuntos de dados, e não do treino.
 
-Fontes: [enunciado](docs/assignment.pdf), secção 7.
+Fontes: [enunciado](docs/assignment/assignment.pdf), secção 7.
 
 ## Resultados obrigatórios
 
@@ -1119,7 +1119,7 @@ O enunciado pede nove resultados. A tabela indica onde está cada um; os último
 e_i = \hat y_i - y_i, \qquad \bar e = \frac{1}{n}\sum_{i=1}^{n} e_i, \qquad s_e = \sqrt{\frac{1}{n}\sum_{i=1}^{n}\left(e_i - \bar e\right)^2}
 ```
 
-> Fórmula **[F39](docs/formulas.pt.md#f39-estatísticas-dos-resíduos)**: Estatísticas dos resíduos.
+> Fórmula **[F39](docs/formulas/formulas.pt.md#f39-estatísticas-dos-resíduos)**: Estatísticas dos resíduos.
 
 O resíduo tem o mesmo sinal que na [Fundamentação teórica](#fundamentação-teórica): é positivo quando o modelo prevê acima do real. Um modelo bem ajustado tem $\bar e \approx 0$, resíduos sem padrão em relação a $\hat y$ e pontos $(y_i, \hat y_i)$ próximos da reta $\hat y = y$. Quando $\bar e \approx 0$, $s_e$ coincide praticamente com o RMSE de teste.
 
@@ -1130,7 +1130,7 @@ O resíduo tem o mesmo sinal que na [Fundamentação teórica](#fundamentação-
 <table>
   <tr>
     <td align="center">
-      <img src="figures_pt/boxplots/14_variabilidade_rmse_sementes.png" alt="Variabilidade do RMSE de validação entre 5 sementes" width="70%">
+      <img src="docs/figures/pt/boxplots/14_variabilidade_rmse_sementes.png" alt="Variabilidade do RMSE de validação entre 5 sementes" width="70%">
     </td>
   </tr>
 </table>
@@ -1142,7 +1142,7 @@ Cada algoritmo tem 5 valores de RMSE de validação, um por semente. O GD aparec
 <table>
   <tr>
     <td align="center">
-      <img src="figures_pt/scatter_plots/15_observado_vs_previsto_teste.png" alt="Observado vs previsto (teste)" width="70%">
+      <img src="docs/figures/pt/scatter_plots/15_observado_vs_previsto_teste.png" alt="Observado vs previsto (teste)" width="70%">
     </td>
   </tr>
 </table>
@@ -1154,17 +1154,17 @@ O modelo final é o GD, que converge para θ\*. No teste, tem RMSE de 4,48 MW e 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="figures_pt/scatter_plots/16_residuos_vs_previsao.png" alt="Resíduo vs previsão (teste)" width="100%">
+      <img src="docs/figures/pt/scatter_plots/16_residuos_vs_previsao.png" alt="Resíduo vs previsão (teste)" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="figures_pt/boxplots/16_boxplot_residuos_teste.png" alt="Resíduos no teste (ŷ − y)" width="100%">
+      <img src="docs/figures/pt/boxplots/16_boxplot_residuos_teste.png" alt="Resíduos no teste (ŷ − y)" width="100%">
     </td>
   </tr>
 </table>
 
 Os resíduos ŷ − y têm média de 0,006 MW e desvio-padrão de 4,48 MW, o mesmo valor do RMSE de teste, como deve acontecer quando a média é quase nula. A distribuição é quase simétrica (assimetria −0,06 e mediana 0,25 MW), e 96 % dos resíduos ficam a menos de dois desvios-padrão da média, perto dos 95 % de uma distribuição normal. Os extremos vão de −16,8 a 23,3 MW.
 
-No gráfico do resíduo contra a previsão há uma ligeira curvatura: o resíduo médio é −2,2 MW nas previsões abaixo de 435 MW, cerca de +1 MW entre 435 e 465 MW e −1,6 MW acima de 475 MW ([tabela](docs/calculations.pt.md#9-resíduos-no-teste)). O modelo subestima a PE nos extremos e sobrestima-a no meio. A relação entre as variáveis e a PE não é exatamente linear, e este é um limite do modelo linear com estas quatro variáveis.
+No gráfico do resíduo contra a previsão há uma ligeira curvatura: o resíduo médio é −2,2 MW nas previsões abaixo de 435 MW, cerca de +1 MW entre 435 e 465 MW e −1,6 MW acima de 475 MW ([tabela](docs/formulas/calculations.pt.md#9-resíduos-no-teste)). O modelo subestima a PE nos extremos e sobrestima-a no meio. A relação entre as variáveis e a PE não é exatamente linear, e este é um limite do modelo linear com estas quatro variáveis.
 
 **Tabela-resumo das configurações e resultados finais.**
 
@@ -1178,11 +1178,11 @@ No gráfico do resíduo contra a previsão há uma ligeira curvatura: o resíduo
 
 Os RMSE estão em MW e os tempos são os de uma execução, que variam ligeiramente de execução para execução. O GD, o mini-batch e o SGD mostram a média das 5 sementes; a referência e o GD com dados brutos correm uma vez. Nos dados padronizados, os três algoritmos ficam a menos de 0,1 de θ\* e têm os mesmos erros que a referência nos três conjuntos. Nos dados brutos, o GD com a maior taxa estável fica muito aquém: RMSE de teste de 14,85 MW e R² de 0,23, a 469 de θ\*.
 
-Fontes: [enunciado](docs/assignment.pdf), secção 8.
+Fontes: [enunciado](docs/assignment/assignment.pdf), secção 8.
 
 ## Integração e validação
 
-O script [`gd_ccpp.pt.py`](gd_ccpp.pt.py) corre do início ao fim sem alterações manuais e sem erros, a partir de qualquer pasta, como descrito em [Como Executar o Projeto](#como-executar-o-projeto). Mostra as tabelas na consola e guarda as 43 figuras em `figures_pt/`, organizadas por tipo de gráfico. A ilustração da [curiosidade sobre o mini-batch](#curiosidade-o-tamanho-do-lote-quando-há-vários-mínimos), com dados simulados, é a única figura da pasta que o script não gera. Uma execução completa demorou cerca de 90 s, com Python 3.9.6, NumPy 2.0.2, pandas 2.3.3 e matplotlib 3.9.4. O tempo foi medido sem janelas, com `MPLBACKEND=Agg python gd_ccpp.pt.py`: com o modo interativo do matplotlib, cada figura abre numa janela e o script só avança quando essa janela é fechada.
+O script [`gd_ccpp.pt.py`](gd_ccpp.pt.py) corre do início ao fim sem alterações manuais e sem erros, a partir de qualquer pasta, como descrito em [Como Executar o Projeto](#como-executar-o-projeto). Mostra as tabelas na consola e guarda as 43 figuras em `docs/figures/pt/`, organizadas por tipo de gráfico. A ilustração da [curiosidade sobre o mini-batch](#curiosidade-o-tamanho-do-lote-quando-há-vários-mínimos), com dados simulados, é a única figura da pasta que o script não gera. Uma execução completa demorou cerca de 90 s, com Python 3.9.6, NumPy 2.0.2, pandas 2.3.3 e matplotlib 3.9.4. O tempo foi medido sem janelas, com `MPLBACKEND=Agg python gd_ccpp.pt.py`: com o modo interativo do matplotlib, cada figura abre numa janela e o script só avança quando essa janela é fechada.
 
 **Reprodutibilidade.**
 
@@ -1237,4 +1237,4 @@ O código, os textos, as figuras, os relatórios e a apresentação deste projet
 A licença MIT não abrange os materiais de terceiros incluídos no repositório:
 
 - **Dados CCPP** (`data/ccpp.csv`, `data/uci_description.txt` e os dados derivados em `data/exports/`): conjunto de dados de Tüfekci e Kaya, distribuído pelo [UCI Machine Learning Repository](https://doi.org/10.24432/C5002N) sob a licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). O CSV foi obtido a partir da primeira folha do ficheiro original.
-- **Logótipo do ISEL** (`docs/logo/logo_isel.png`, também quando surge noutros documentos) e **enunciado do trabalho** (`docs/assignment.pdf`): pertencem aos respetivos titulares.
+- **Logótipo do ISEL** (`docs/logo/logo_isel.png`, também quando surge noutros documentos) e **enunciado do trabalho** (`docs/assignment/assignment.pdf`): pertencem aos respetivos titulares.

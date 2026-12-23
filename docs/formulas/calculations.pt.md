@@ -2,9 +2,9 @@
 
 [English](calculations.md)
 
-Contas numéricas que sustentam os resultados do [README](../README.pt.md), a partir da [Solução de referência θ\*](../README.pt.md#solução-de-referência-θ). O README apresenta os resultados e as fórmulas; este documento mostra como se chega a cada número. As fórmulas estão no catálogo [`formulas.pt.md`](formulas.pt.md) e são citadas pelo identificador (F16, F21, …).
+Contas numéricas que sustentam os resultados do [README](../../README.pt.md), a partir da [Solução de referência θ\*](../../README.pt.md#solução-de-referência-θ). O README apresenta os resultados e as fórmulas; este documento mostra como se chega a cada número. As fórmulas estão no catálogo [`formulas.pt.md`](formulas.pt.md) e são citadas pelo identificador (F16, F21, …).
 
-Todos os valores vêm de uma execução de [`gd_ccpp.pt.py`](../gd_ccpp.pt.py) (divisão com a semente 42, experiências com as sementes 0 a 4). Os valores intermédios estão arredondados; as contas foram feitas com todas as casas decimais, por isso pode haver diferenças na última casa mostrada. Os tempos de execução mudam de execução para execução e de máquina para máquina; os restantes valores repetem-se.
+Todos os valores vêm de uma execução de [`gd_ccpp.pt.py`](../../gd_ccpp.pt.py) (divisão com a semente 42, experiências com as sementes 0 a 4). Os valores intermédios estão arredondados; as contas foram feitas com todas as casas decimais, por isso pode haver diferenças na última casa mostrada. Os tempos de execução mudam de execução para execução e de máquina para máquina; os restantes valores repetem-se.
 
 ## Índice
 
@@ -71,7 +71,7 @@ A primeira linha do treino tem AT = 13,70 °C, V = 43,22 cm Hg, AP = 1012,01 mba
 
 ### 1.4 Pesos em unidades originais
 
-Padronizar não muda o modelo, só a forma de o escrever ([prova](standardisation_derivation.pt.md#7-prova-padronizar-não-muda-o-modelo-só-a-sua-parametrização)). Os pesos em unidades originais são os pesos padronizados a dividir pelo desvio-padrão de cada variável:
+Padronizar não muda o modelo, só a forma de o escrever ([prova](../derivations/standardisation_derivation.pt.md#7-prova-padronizar-não-muda-o-modelo-só-a-sua-parametrização)). Os pesos em unidades originais são os pesos padronizados a dividir pelo desvio-padrão de cada variável:
 
 | Variável | Conta | Peso bruto |
 | --- | --- | ---: |
